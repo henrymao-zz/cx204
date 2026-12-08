@@ -27,9 +27,11 @@ PE section hashes (SHA-256 prefixes):
 | `.reloc` | `9899ae53a1425283` | `9899ae53a1425283` |
 | `mods` | `0608a0254ed3bdd5` | `8b26ed219dbb2fd0` |
 
-`.text`, `.data` and `.reloc` are **byte-identical**; only the embedded module set
-(`mods`) differs. Both images were therefore produced from the same GRUB 2.04 core
-object with different module lists — i.e. the same build tree/toolchain.
+`.text`, `.data` and `.reloc` are **byte-identical**; only the `mods` section differs
+(module set + embedded memdisk/config). Both images were therefore produced from the
+same GRUB 2.04 core object — i.e. the same build tree/toolchain. The SONiC image's
+module set is the ONIE set minus `test` (68 vs 67 modules; see
+`grub-provenance/grub-module-sets.txt`).
 
 `EFI/SONiC-OS/grubaa64-test.efi` has completely different section hashes (a different
 core build) and carries the Ubuntu package version string `2.04-1ubuntu26`, which is

@@ -1,0 +1,8 @@
+ONIE BOOTAA64.EFI (68):
+archelp bitmap bitmap_scale boot btrfs bufio cat chain configfile crypto datetime disk diskfilter echo efi_gop efinet elf exfat ext2 extcmd fat fdt file font fshelp functional_test gcry_crc gettext gfxmenu gfxterm gfxterm_background gfxterm_menu gzio halt help hfs iso9660 jpeg linux loopback ls lzopio macho net normal ntfs offsetio part_gpt part_msdos png priority_queue procfs raid6rec reboot search search_fs_file search_fs_uuid search_label terminal test trig true verifiers video video_colors video_fb xfs zstd
+
+SONiC grubaa64.efi (67):
+archelp bitmap bitmap_scale boot btrfs bufio cat chain configfile crypto datetime disk diskfilter echo efi_gop efinet elf exfat ext2 extcmd fat fdt file font fshelp functional_test gcry_crc gettext gfxmenu gfxterm gfxterm_background gfxterm_menu gzio halt help hfs iso9660 jpeg linux loopback ls lzopio macho net normal ntfs offsetio part_gpt part_msdos png priority_queue procfs raid6rec reboot search search_fs_file search_fs_uuid search_label terminal trig true verifiers video video_colors video_fb xfs zstd
+
+Only in ONIE: test
+Only in SONiC: 

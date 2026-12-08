@@ -411,6 +411,22 @@ kernel tree (no `/lib/modules/.../build` link, no headers on the device).
    Pin muxing is provided by `pinctrl-ac5`, and the platform I/O is driven over I2C by
    `x204y-24gt.ko`.
 
+### Reproducing the build locally
+
+Asterfusion publishes most of the pieces: `github.com/asterfusion/onie` has the
+**GRUB 2.04 build** with the exact toolchain recorded on the switch
+(crosstool-NG 1.24.0, gcc 8.3.0, glibc 2.29) and the `mk-grub-efi-image` recipe;
+`github.com/asterfusion/asternos_patches` (branch `202311`) has the **exact device
+config** (`device/asterfusion/arm64-asterfusion_cx204y_24gt_c-r0/`) and the
+**platform driver sources** (`x204y-24gt.c`, `mvcpss_main.c`), plus the SONiC build
+integration (`install.sh`, pinned sonic-buildimage commit `88617c77…`).
+`asternos_binaries` publishes newer prebuilt kernel 5.10.218 and `mrvllibsai 1.13.3`.
+The **exact switch image** (AsterNOS `V5.2R018P02`, Debian 9.13, kernel 5.10.34-103,
+`mrvllibsai 1.6.3`, CPSS 4.3.12) and the exact ONIE installer
+(`arm64-ac5x-24c62-r0`, built 2026-11-13) are **not** reproducible from public
+sources; U-Boot/TF-A are binary-only. Details and module-set evidence:
+`reports/reproducibility.md` and `reports/grub-provenance.md`.
+
 ---
 
 ## 10. Key files in the backup
