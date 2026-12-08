@@ -49,6 +49,12 @@ SPI flash mtd0 (4 MiB, HMIT header)
 - ONIE 2023.05 (kernel 4.19.67) is installed on p2 (128 MiB, ext4, UUID 3a80dd80-…);
   `EFI/BOOT/BOOTAA64.EFI` → `EFI/BOOT/grub.cfg` → ONIE partition `/grub/grub.cfg` (recovery path).
 - UEFI variables are not used (no BootOrder); boot is entirely U-Boot env driven.
+- **GRUB 2.04 provenance:** `EFI/SONiC-OS/grubaa64.efi` is **Asterfusion's ONIE 2023.05
+  GRUB build** — same `.text`/`.data`/`.reloc` as the ONIE bootloader, only the embedded
+  module set differs; the ESP `/grub/arm64-efi/modinfo.sh` shows the ONIE 2023.05
+  crosstool-NG toolchain and Asterfusion's ONIE tree. The Debian 9 host packages
+  (grub 2.02~beta3) are unrelated. `grubaa64-test.efi` is an Ubuntu 20.04
+  `2.04-1ubuntu26` test image. See `reports/grub-provenance.md`.
 
 ## 3. Software
 

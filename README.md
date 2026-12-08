@@ -135,6 +135,17 @@ default_hugepagesz=32M hugepagesz=32M hugepages=4 apparmor=1 security=apparmor
 varlog_size=4096 usbcore.autosuspend=-1 efi_pstore.pstore_disable=1 pstore.backend=ramoops
 ```
 
+**GRUB provenance:** the 2.04 binaries are **Asterfusion's ONIE 2023.05 build**, not
+Debian/Ubuntu packages. `EFI/SONiC-OS/grubaa64.efi` and the ONIE bootloader
+`EFI/BOOT/BOOTAA64.EFI` (= `EFI/onie/grubaa64.efi`) share byte-identical
+`.text`/`.data`/`.reloc` sections (same core object) and differ only in the embedded
+module set; the ESP `/grub/arm64-efi/modinfo.sh` shows the build toolchain
+`aarch64-onie-linux-gnu-gcc (crosstool-NG 1.24.0 - ONIE-2023.05-dirty) 8.3.0` and
+Asterfusion's ONIE tree path `/home/laiwenqi/work/marvell_src/onie/...`.
+`grubaa64-test.efi` is a separate Ubuntu 20.04 `2.04-1ubuntu26` test image, not used by
+`bootcmd`. The Debian 9 host packages are only `grub-common/grub2-common 2.02~beta3`
+(host tools), unrelated to these EFI binaries. Details: `reports/grub-provenance.md`.
+
 Recovery path: `EFI/BOOT/BOOTAA64.EFI` → `EFI/BOOT/grub.cfg` (fs UUID `3a80…`) →
 ONIE partition `/grub/grub.cfg` → ONIE menu.
 
