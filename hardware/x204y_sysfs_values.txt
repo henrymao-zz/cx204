@@ -1,0 +1,62 @@
+===X204Y
+--- /sys/bus/i2c/devices/6-0040/X204Y_24GT_FAN
+fan1_outlet_rpm = 59
+fan1_status = 0
+fan2_outlet_rpm = 58
+fan2_status = 0
+fan3_outlet_rpm = 0
+fan3_status = 0
+fan_mode = 0
+fan_num = 2
+fan_speed = fan_mode_level is 4
+--- /sys/bus/i2c/devices/6-0040/X204Y_24GT_Led
+led_loc = LOC LED is set to: off
+led_sys = SYS LED is set to: green
+--- /sys/bus/i2c/devices/6-0040/X204Y_24GT_Reset
+hw_reset = LOC LED is set to: not set
+pca9548_rst_ctl = RESET_PCA9548 status =  0x1
+phy1_rst_ctl = RESET_PHY1 status =  0x1
+phy2_rst_ctl = RESET_PHY2 status =  0x1
+phy3_rst_ctl = RESET_PHY3 status =  0x1
+phy4_rst_ctl = RESET_PHY4 status =  0x1
+phy5_rst_ctl = RESET_PHY5 status =  0x1
+phy6_rst_ctl = RESET_PHY6 status =  0x1
+--- /sys/bus/i2c/devices/6-0040/X204Y_24GT_Sensor
+ac5x_lm75 = 68
+--- /sys/bus/i2c/devices/6-0040/X204Y_24GT_SFP
+SFP_present = SFP 25 is present
+SFP 26 is present
+SFP 27 is not present
+SFP 28 is not present
+SFP_rx_loss = SFP 25 signal detected
+SFP 26 signal detected
+SFP 27 loss of signal
+SFP 28 loss of signal
+SFP_tx_ctrl_49 = SFP49 tx_disable =  0x0
+SFP_tx_ctrl_50 = SFP50 tx_disable =  0x0
+SFP_tx_ctrl_51 = SFP51 tx_disable =  0x0
+SFP_tx_ctrl_52 = SFP52 tx_disable =  0x0
+SFP_tx_fault = SFP 25 Tx ok
+SFP 26 Tx ok
+SFP 27 Tx failed
+SFP 28 Tx failed
+SFP_tx_stat = SFP 25 Enable TX
+SFP 26 Enable TX
+SFP 27 Enable TX
+SFP 28 Enable TX
+--- /sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS
+adc_status = vdd_core_0v8_pg is normal
+vcc3v3_pg       is normal
+vcc1v2_pg       is normal
+vcc1v15_pg      is normal
+vcc1v5_pg       is normal
+vcc2v5_pg       is normal
+vcc5v_pg        is normal
+vtt_ddr_pg      is normal
+board_version = 11
+cpld_version = 21
+device_type = 0
+eeprom_wp_ctrl = EEPROM_WP status =  0x0
+over_temp_ctrl = OVER_TEMP status =  0x0
+poe_percent = 0
+wdt_ctrl = WDT status =  0x0

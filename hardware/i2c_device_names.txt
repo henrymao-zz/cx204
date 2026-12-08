@@ -1,0 +1,31 @@
+/sys/bus/i2c/devices/0-0068 name=ds1339 MODALIAS=of:NrtcT(null)Cdallas,ds1339
+/sys/bus/i2c/devices/0-0075 name=pca9548 MODALIAS=i2c:pca9548
+/sys/bus/i2c/devices/10-0050 name=optoe2 MODALIAS=i2c:optoe2
+/sys/bus/i2c/devices/10-0051 name=dummy MODALIAS=i2c:dummy
+/sys/bus/i2c/devices/1-0076 name=pca9548 MODALIAS=i2c:pca9548
+/sys/bus/i2c/devices/11-0050 name=optoe2 MODALIAS=i2c:optoe2
+/sys/bus/i2c/devices/11-0051 name=dummy MODALIAS=i2c:dummy
+/sys/bus/i2c/devices/12-0050 name=optoe2 MODALIAS=i2c:optoe2
+/sys/bus/i2c/devices/12-0051 name=dummy MODALIAS=i2c:dummy
+/sys/bus/i2c/devices/13-0050 name=optoe2 MODALIAS=i2c:optoe2
+/sys/bus/i2c/devices/13-0051 name=dummy MODALIAS=i2c:dummy
+/sys/bus/i2c/devices/6-0040 name=x204y_24gt MODALIAS=i2c:x204y_24gt
+/sys/bus/i2c/devices/7-0050 name=24c64 MODALIAS=i2c:24c64
+/sys/bus/i2c/devices/i2c-0 name=mv64xxx_i2c adapter 
+/sys/bus/i2c/devices/i2c-1 name=mv64xxx_i2c adapter 
+/sys/bus/i2c/devices/i2c-10 name=i2c-1-mux (chan_id 0) 
+/sys/bus/i2c/devices/i2c-11 name=i2c-1-mux (chan_id 1) 
+/sys/bus/i2c/devices/i2c-12 name=i2c-1-mux (chan_id 2) 
+/sys/bus/i2c/devices/i2c-13 name=i2c-1-mux (chan_id 3) 
+/sys/bus/i2c/devices/i2c-14 name=i2c-1-mux (chan_id 4) 
+/sys/bus/i2c/devices/i2c-15 name=i2c-1-mux (chan_id 5) 
+/sys/bus/i2c/devices/i2c-16 name=i2c-1-mux (chan_id 6) 
+/sys/bus/i2c/devices/i2c-17 name=i2c-1-mux (chan_id 7) 
+/sys/bus/i2c/devices/i2c-2 name=i2c-0-mux (chan_id 0) 
+/sys/bus/i2c/devices/i2c-3 name=i2c-0-mux (chan_id 1) 
+/sys/bus/i2c/devices/i2c-4 name=i2c-0-mux (chan_id 2) 
+/sys/bus/i2c/devices/i2c-5 name=i2c-0-mux (chan_id 3) 
+/sys/bus/i2c/devices/i2c-6 name=i2c-0-mux (chan_id 4) 
+/sys/bus/i2c/devices/i2c-7 name=i2c-0-mux (chan_id 5) 
+/sys/bus/i2c/devices/i2c-8 name=i2c-0-mux (chan_id 6) 
+/sys/bus/i2c/devices/i2c-9 name=i2c-0-mux (chan_id 7) 

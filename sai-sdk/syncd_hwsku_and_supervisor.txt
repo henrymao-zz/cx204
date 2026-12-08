@@ -1,0 +1,52 @@
+=== hwsku container
+total 17
+drwxr-xr-x 2 root root  223 Nov 17 17:24 .
+drwxr-xr-x 4 root root 4096 Nov  3  2016 ..
+-rw-r--r-- 1 root root   34 Feb 20  2017 buffers.json.j2
+-rw-r--r-- 1 root root 5318 Feb 20  2017 buffers_config.j2
+-rw-r--r-- 1 root root  938 Feb 20  2017 buffers_defaults_t0.j2
+-rw-r--r-- 1 root root  931 Feb 20  2017 buffers_defaults_t1.j2
+-rw-r--r-- 1 root root   77 Feb 20  2017 platform.ini
+-rw-r--r-- 1 root root 2519 Feb 20  2017 port_config.ini
+-rw-r--r-- 1 root root  461 Feb 20  2017 profile.ini
+-rw-r--r-- 1 root root   30 Feb 20  2017 qos.json.j2
+-rw-r--r-- 1 root root   78 Feb 20  2017 sai.profile
+---
+mode=1
+hwId=alleyCat5x
+SAI_INIT_CONFIG_FILE=/usr/share/sonic/hwsku/profile.ini---
+[supervisord]
+logfile_maxbytes=1MB
+logfile_backups=2
+nodaemon=true
+
+[eventlistener:supervisor-proc-exit-listener]
+command=/usr/bin/supervisor-proc-exit-listener --container-name syncd
+events=PROCESS_STATE_EXITED
+autostart=true
+autorestart=unexpected
+
+[program:start.sh]
+command=/usr/bin/start.sh
+priority=1
+autostart=true
+autorestart=false
+stdout_logfile=syslog
+stderr_logfile=syslog
+
+[program:rsyslogd]
+command=/usr/sbin/rsyslogd -n
+priority=2
+autostart=false
+autorestart=false
+stdout_logfile=syslog
+stderr_logfile=syslog
+
+[program:syncd]
+command=/usr/bin/syncd_start.sh
+priority=3
+autostart=false
+autorestart=false
+stdout_logfile=syslog
+stderr_logfile=syslog
+=== hwsku host

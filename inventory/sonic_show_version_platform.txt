@@ -1,0 +1,78 @@
+
+SONiC Software Version: AsterNOS-V5.2R018P02-20261117.222917
+Distribution: Debian 9.13
+Kernel: 5.10.34-103
+Build commit: dbddd3d17d
+Build date: Tue Nov 17 17:22:01 UTC 2026
+Built by: jenkins@TaiShan2280
+
+Platform: arm64-asterfusion_cx204y_24gt_c-r0
+Device: CX204Y-24GT-M-S
+ASIC: marvell
+Serial Number: F03716BC349
+System MAC Address: 60:eb:5a:01:92:d3
+Uptime: 10:35:31 up 11:07,  0 users,  load average: 6.17, 5.38, 3.10
+
+Docker images:
+REPOSITORY                 TAG                           IMAGE ID            SIZE
+docker-syncd-mrvl          V5.2R018P02-20261117.222917   4746b691f319        604MB
+docker-syncd-mrvl          latest                        4746b691f319        604MB
+docker-iccpd               V5.2R018P02-20261117.222917   c8f344603f36        335MB
+docker-iccpd               latest                        c8f344603f36        335MB
+docker-snmp-sv2            V5.2R018P02-20261117.222917   00070b6da2fa        379MB
+docker-snmp-sv2            latest                        00070b6da2fa        379MB
+docker-snooping            V5.2R018P02-20261117.222917   8a630bcf0cd6        360MB
+docker-snooping            latest                        8a630bcf0cd6        360MB
+docker-sflow               V5.2R018P02-20261117.222917   8cf997a5acdc        334MB
+docker-sflow               latest                        8cf997a5acdc        334MB
+docker-teamd               V5.2R018P02-20261117.222917   45a0408af88d        334MB
+docker-teamd               latest                        45a0408af88d        334MB
+docker-l2mcd               V5.2R018P02-20261117.222917   5b5b2b4c146b        356MB
+docker-l2mcd               latest                        5b5b2b4c146b        356MB
+docker-mstpd               V5.2R018P02-20261117.222917   439c735fd904        334MB
+docker-mstpd               latest                        439c735fd904        334MB
+docker-platform-monitor    V5.2R018P02-20261117.222917   720a4667e031        371MB
+docker-platform-monitor    latest                        720a4667e031        371MB
+docker-slad                V5.2R018P02-20261117.222917   ae2a6888b6df        335MB
+docker-slad                latest                        ae2a6888b6df        335MB
+docker-lldp-sv2            V5.2R018P02-20261117.222917   3e1be285d8bb        340MB
+docker-lldp-sv2            latest                        3e1be285d8bb        340MB
+docker-orchagent           V5.2R018P02-20261117.222917   c37904c226b7        419MB
+docker-orchagent           latest                        c37904c226b7        419MB
+docker-macsec              V5.2R018P02-20261117.222917   428e28b019cc        461MB
+docker-macsec              latest                        428e28b019cc        461MB
+docker-neighbor-proxy      V5.2R018P02-20261117.222917   52180414031e        336MB
+docker-neighbor-proxy      latest                        52180414031e        336MB
+docker-ptp                 V5.2R018P02-20261117.222917   a89c9c6b7534        353MB
+docker-ptp                 latest                        a89c9c6b7534        353MB
+docker-fpm-frr             V5.2R018P02-20261117.222917   3397095bb0b0        365MB
+docker-fpm-frr             latest                        3397095bb0b0        365MB
+docker-dot1x               V5.2R018P02-20261117.222917   75d36db34174        345MB
+docker-dot1x               latest                        75d36db34174        345MB
+docker-exporter            V5.2R018P02-20261117.222917   539eb8fb2653        348MB
+docker-exporter            latest                        539eb8fb2653        348MB
+docker-router-advertiser   V5.2R018P02-20261117.222917   2862762e1b22        301MB
+docker-router-advertiser   latest                        2862762e1b22        301MB
+docker-dhcp-relay          V5.2R018P02-20261117.222917   b3480ab04647        333MB
+docker-dhcp-relay          latest                        b3480ab04647        333MB
+docker-database            V5.2R018P02-20261117.222917   d26e471c6694        301MB
+docker-database            latest                        d26e471c6694        301MB
+docker-sonic-telemetry     V5.2R018P02-20261117.222917   5e0e9143e575        401MB
+docker-sonic-telemetry     latest                        5e0e9143e575        401MB
+
+=== platform
+Usage: show platform [OPTIONS] COMMAND [ARGS]...
+
+  Show platform-specific hardware info
+
+Options:
+  -?, -h, --help  Show this message and exit.
+
+Commands:
+  externcpu    Show device extern cpu information
+  fan          Show fan status information
+  psustatus    Show PSU status information
+  ssdhealth    Show SSD Health information
+  summary      Show hardware platform information
+  syseeprom    Show system EEPROM information
+  temperature  Show device temperature information

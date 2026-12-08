@@ -1,0 +1,46 @@
+  Interface    Lanes    Speed    Auto Neg    MTU    FEC       Alias    Oper    Admin    Optical Type    Asym PFC    If Type
+-----------  -------  -------  ----------  -----  -----  ----------  ------  -------  --------------  ----------  ---------
+  Ethernet1        0       1G          on   9216   none   Ethernet1      up       up             N/A         N/A
+  Ethernet2        1       1G          on   9216   none   Ethernet2      up       up             N/A         N/A
+  Ethernet3        2       1G          on   9216   none   Ethernet3    down       up             N/A         N/A
+  Ethernet4        3       1G          on   9216   none   Ethernet4    down       up             N/A         N/A
+  Ethernet5        4       1G          on   9216   none   Ethernet5    down       up             N/A         N/A
+  Ethernet6        5       1G          on   9216   none   Ethernet6    down       up             N/A         N/A
+  Ethernet7        6       1G          on   9216   none   Ethernet7    down       up             N/A         N/A
+  Ethernet8        7       1G          on   9216   none   Ethernet8    down       up             N/A         N/A
+  Ethernet9        8       1G          on   9216   none   Ethernet9    down       up             N/A         N/A
+ Ethernet10        9       1G          on   9216   none  Ethernet10    down       up             N/A         N/A
+ Ethernet11       10       1G          on   9216   none  Ethernet11    down       up             N/A         N/A
+ Ethernet12       11       1G          on   9216   none  Ethernet12    down       up             N/A         N/A
+ Ethernet13       12       1G          on   9216   none  Ethernet13    down       up             N/A         N/A
+ Ethernet14       13       1G          on   9216   none  Ethernet14    down       up             N/A         N/A
+ Ethernet15       14       1G          on   9216   none  Ethernet15    down       up             N/A         N/A
+ Ethernet16       15       1G          on   9216   none  Ethernet16    down       up             N/A         N/A
+ Ethernet17       16       1G          on   9216   none  Ethernet17    down       up             N/A         N/A
+ Ethernet18       17       1G          on   9216   none  Ethernet18    down       up             N/A         N/A
+ Ethernet19       18       1G          on   9216   none  Ethernet19    down       up             N/A         N/A
+ Ethernet20       19       1G          on   9216   none  Ethernet20    down       up             N/A         N/A
+ Ethernet21       20       1G          on   9216   none  Ethernet21    down       up             N/A         N/A
+ Ethernet22       21       1G          on   9216   none  Ethernet22    down       up             N/A         N/A
+ Ethernet23       22       1G          on   9216   none  Ethernet23    down       up             N/A         N/A
+ Ethernet24       23       1G          on   9216   none  Ethernet24    down       up             N/A         N/A
+ Ethernet25       48      25G          on   9216   none  Ethernet25    down       up  SFP/SFP+/SFP28         N/A
+ Ethernet26       49      25G          on   9216   none  Ethernet26    down       up  SFP/SFP+/SFP28         N/A
+ Ethernet27       50      25G          on   9216   none  Ethernet27    down       up             N/A         N/A
+ Ethernet28       51      25G          on   9216   none  Ethernet28    down       up             N/A         N/A
+===PLATFORM
+Usage: show platform [OPTIONS] COMMAND [ARGS]...
+
+  Show platform-specific hardware info
+
+Options:
+  -?, -h, --help  Show this message and exit.
+
+Commands:
+  externcpu    Show device extern cpu information
+  fan          Show fan status information
+  psustatus    Show PSU status information
+  ssdhealth    Show SSD Health information
+  summary      Show hardware platform information
+  syseeprom    Show system EEPROM information
+  temperature  Show device temperature information

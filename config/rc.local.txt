@@ -1,0 +1,547 @@
+#!/bin/sh -x
+#
+# rc.local
+#
+# This script is executed at the end of each multiuser runlevel.
+# Make sure that the script will "exit 0" on success or any other
+# value on error.
+#
+# In order to enable or disable this script just change the execution
+# bits.
+#
+# By default this script does nothing.
+
+# SONIC_VERSION=$(sonic-cfggen -y /etc/sonic/sonic_version.yml -v build_version)
+# FIRST_BOOT_FILE="/host/image-${SONIC_VERSION}/platform/firsttime"
+
+# mount grub(EFI) partition to /host/grub dir (ARM platform)
+if [ $(arch) = aarch64 ]; then
+
+    efi_part=
+
+    #echo "Find grub partition in disk "
+    if [ -e /dev/mmcblk0 ];then
+        for i in $(seq 10); do
+            if [ -e /dev/mmcblk0p${i} ]; then
+                partuuid=$(sgdisk -i $i /dev/mmcblk0 | awk -F': ' '/Partition GUID code/ {print $2}' | awk ' {print $1}' )
+                if [ "$partuuid" = "C12A7328-F81F-11D2-BA4B-00A0C93EC93B" ]; then
+                    echo "find grub partition in /dev/mmcblk0p${i}"
+                    efi_part=/dev/mmcblk0p${i}
+                    break
+                fi
+            fi
+        done
+    fi
+
+    # S03 using sda disk
+    if [ -z $efi_part ] && [ -e /dev/sda ];then
+        for i in $(seq 10); do
+            if [ -e /dev/sda${i} ]; then
+                partuuid=$(sgdisk -i $i /dev/sda | awk -F': ' '/Partition GUID code/ {print $2}' | awk ' {print $1}' )
+                if [ "$partuuid" = "C12A7328-F81F-11D2-BA4B-00A0C93EC93B" ]; then
+                    echo "find grub partition in /dev/sda${i}"
+                    efi_part=/dev/sda${i}
+                    break
+                fi
+            fi
+        done
+    fi
+
+    # falcon using sda disk
+    if lspci -n | grep '11ab:8400' ; then
+        efi_part=/dev/sda1
+    fi
+
+    if [ ! -z $efi_part ];then
+        echo "Let's mount $efi_part to /host/grub/"
+
+        if [ ! -d /host/efi-part-mnt/ ]; then
+            mkdir -p /host/efi-part-mnt/
+        fi
+        if [ ! -d /host/grub/ ]; then
+            mkdir -p /host/grub/
+        fi
+
+        mount $efi_part /host/efi-part-mnt/
+        mount --bind /host/efi-part-mnt/grub /host/grub
+        if [ $? != 0 ]; then
+            echo "ERROR: Failed to mount $efi_part"
+        fi
+    else
+        echo "ERROR: grub(EFI) partition is not exsit"
+    fi
+fi
+
+
+SONIC_VERSION="$(cat /proc/cmdline | sed -n 's/^.*loop=\/*image-\(\S\+\)\/.*$/\1/p')"
+FIRST_BOOT_FILE="/host/image-${SONIC_VERSION}/platform/firsttime"
+
+# In case the unit is migrating from another NOS, save the logs
+log_migration() {
+    echo $1 >> /host/migration/migration.log
+}
+
+# Import files from another NOS's partition onto SONiC
+nos_migration_import() {
+    [ -f $1 ] && cp $1 $2 || log_migration "ERROR: $1 not found!"
+}
+
+# While migrating form another NOS, we need to preserve the MAC addresses
+# of eth0 (and eventually switchports).
+# Update the eth0 mac and also the EEPROM using ethtool so that subsequent
+# reboots use the NOS's mac.
+# Input : mgmt_interface.cfg file imported from the previous NOS.
+update_mgmt_interface_macaddr() {
+    mgmt_config=$1
+    if [ ! -f "$mgmt_config" ]; then
+        log_migration "ERROR : unable update eth0 MAC : $mgmt_config not found!"
+        return
+    fi
+
+    # Save the previous NOS's mac
+    old_mac=`ip link show eth0 | grep ether | awk '{print $2}'`
+    [ -z "$old_mac" ] && log_migration "Unable to retrieve old mac address !" && return
+
+    # Extract, validate and set the eth0's mac address for the current session
+    new_mac=$(grep "macaddr" $mgmt_config | awk -F'=' '{print $2}')
+    log_migration "Setting eth0 mac as $new_mac."
+    if [ `echo $new_mac | egrep "^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$"` ]; then
+        ip link set eth0 down
+        ip link set eth0 address $new_mac
+        ip link set eth0 up
+    else
+        log_migration "ERROR: mac imported from NOS is invalid : $new_mac !"
+        return
+    fi
+
+    # Get the ethtool magic and offset for changing the mac address in the EEPROM
+    ethtool_magic=$(grep "ethtool_magic" $mgmt_config | awk -F'=' '{print $2}') 
+    ethtool_offset=$(grep "ethtool_offset" $mgmt_config | awk -F'=' '{print $2}') 
+    if [ -z "$ethtool_magic" ] || [ -z "$ethtool_offset" ]; then
+        log_migration "Unable to retrieve ethtool params ($ethtool_magic,$ethtool_offset)"
+        return
+    fi
+
+    log_migration "eth0 mac in EEPROM before update:"
+    ethtool -e eth0 offset $ethtool_offset length 6 >> /host/migration/migration.log
+
+    # Update the mac address in the EEPROM for subsequent reboots
+    # Write only changed octets
+    for i in 1 2 3 4 5 6; do
+        offset=$(($ethtool_offset+$i-1))
+        old_mac_octet="$(echo $old_mac | cut -d":" -f$i)"
+        new_mac_octet="$(echo $new_mac | cut -d":" -f$i)"
+
+        if [ "$old_mac_octet" != "$new_mac_octet" ]; then
+            ethtool -E eth0 magic $ethtool_magic offset $offset value 0x$new_mac_octet
+            if [ $? != 0 ]; then
+                log_migration "ERROR: unable to update eth0 EEPROM!"
+                log_migration "index $i, magic $ethtool_magic offset $offset, value $new_mac_octet"
+                return
+            fi
+        fi
+    done
+
+    log_migration "eth0 mac in EEPROM after update:"
+    ethtool -e eth0 offset $ethtool_offset length 6 >> /host/migration/migration.log
+
+    # Update the 70-persistent-net.rules with the new mac for eth0
+    log_migration "/etc/udev/rules.d/70-persistent-net.rules : replacing $old_mac with $new_mac for eth0"
+    sed -i "/eth0/ s/ATTR{address}==\"$old_mac\"/ATTR{address}==\"$new_mac\"/g" /etc/udev/rules.d/70-persistent-net.rules
+}
+
+firsttime_exit() {
+    rm -rf $FIRST_BOOT_FILE
+    sync
+    sleep 2
+    sync
+    exit 0
+}
+
+# Given a string of tuples of the form field=value, extract the value for a field
+# In : $string, $field
+# Out: $value
+value_extract() {
+    set -- $string
+    for x in "$@"; do
+        case "$x" in
+            $field=*)
+                value="${x#$field=}"
+        esac
+    done
+}
+
+program_console_speed()
+{
+    speed=$(cat /proc/cmdline | grep -Eo 'console=tty(S|AMA)[0-9]+,[0-9]+' | cut -d "," -f2)
+    if [ -z "$speed" ]; then
+        CONSOLE_SPEED=9600
+    else
+        CONSOLE_SPEED=$speed
+    fi
+
+    sed -i "s|\-\-keep\-baud .* %I| $CONSOLE_SPEED %I|g" /lib/systemd/system/serial-getty@.service
+    systemctl daemon-reload
+}
+
+#### Begin Main Body ####
+
+logger "SONiC version ${SONIC_VERSION} starting up..."
+
+# If the machine.conf is absent, it indicates that the unit booted
+# into SONiC from another NOS. Extract the machine.conf from ONIE.
+if [ ! -e /host/machine.conf ]; then
+    mkdir -p /host/migration
+
+    onie_dev=$(blkid | grep ONIE-BOOT | head -n 1 | awk '{print $1}' |  sed -e 's/:.*$//')
+    mkdir -p /mnt/onie-boot
+    mount $onie_dev /mnt/onie-boot
+    onie_grub_cfg=/mnt/onie-boot/onie/grub/grub-machine.cfg
+    
+    if [ ! -e $onie_grub_cfg ]; then
+        log_migration "$onie_grub_cfg not found"
+    else
+        . ./$onie_grub_cfg
+        grep = $onie_grub_cfg | sed -e 's/onie_//' -e 's/=.*$//' | while read var ; do
+            eval val='$'onie_$var
+            echo "onie_${var}=${val}" >> /host/machine.conf
+        done
+    fi
+
+    # Extract the previous NOS's partition that contains the migration artifacts
+    set -- $(cat /proc/cmdline)
+    for x in "$@"; do
+        case "$x" in
+            nos-config-part=*)
+                nos_val="${x#nos-config-part=}"
+                ;;
+        esac
+    done
+
+    if [ -n "$nos_val" ]; then
+        nos_dev=$(findfs $nos_val)
+        if [ $? != 0 ]; then
+            log_migration "ERROR: nos_dev not found. Check grub parameters"
+        fi
+    else
+        log_migration "ERROR: nos_val not found. Check grub parameters"
+    fi
+
+    if [ -n "$nos_dev" ]; then
+        # Mount the previous NOS's partition
+        NOS_DIR=/mnt/nos_migration
+        MG_GZFILE=$NOS_DIR/minigraph.xml.gz.base64.txt
+        MG_FILE=$NOS_DIR/minigraph.xml
+        ACL_GZFILE=$NOS_DIR/acl.json.gz.base64.txt
+        ACL_FILE=$NOS_DIR/acl.json
+        SNMP_FILE=$NOS_DIR/snmp.yml
+        mkdir -p $NOS_DIR
+        mount $nos_dev $NOS_DIR
+        mkdir -p /host/fast-reboot
+
+        # decode & unzip minigraph.xml.gz.base64.txt
+        [ -f $MG_GZFILE ] && /usr/bin/base64 -d $MG_GZFILE | /bin/gunzip > $MG_FILE
+        [ -f $ACL_GZFILE ] && /usr/bin/base64 -d $ACL_GZFILE | /bin/gunzip > $ACL_FILE
+
+        # Copy relevant files
+        nos_migration_import $NOS_DIR/mgmt_interface.cfg /host/migration
+        nos_migration_import $MG_FILE /host/migration
+        nos_migration_import $ACL_FILE /host/migration
+        nos_migration_import $SNMP_FILE /host/migration
+        nos_migration_import $NOS_DIR/arp.json /host/fast-reboot
+        nos_migration_import $NOS_DIR/fdb.json /host/fast-reboot
+        nos_migration_import $NOS_DIR/default_routes.json /host/fast-reboot
+
+        umount $NOS_DIR
+        rmdir $NOS_DIR
+    fi
+
+    update_mgmt_interface_macaddr /host/migration/mgmt_interface.cfg
+
+    migration="TRUE"
+    umount /mnt/onie-boot
+fi
+
+set +x
+. /host/machine.conf
+set -x
+
+program_console_speed
+
+# Copy pstore log to /var/log/kernel-crash
+if [ "$(ls -A '/sys/fs/pstore')" ]; then
+    if [ ! -d /var/log/kernel-crash ]; then
+        mkdir -p /var/log/kernel-crash
+    fi
+    cat $(find /sys/fs/pstore -type f | sort -r) > /var/log/kernel-crash/crash_$(date "+%Y-%m-%d_%H:%M:%S")
+    rm -f $(find /var/log/kernel-crash -type f | sort -r | tail -n +31) # at most 30 latest crash
+    rm -f /sys/fs/pstore/*
+fi
+
+if [ -f $FIRST_BOOT_FILE ]; then
+
+    echo "First boot detected. Performing first boot tasks..."
+
+    if [ -n "$aboot_platform" ]; then
+        platform=$aboot_platform
+        vendor=$aboot_vendor_name
+    elif [ -n "$onie_platform" ]; then
+        platform=$onie_platform
+        vendor=$onie_vendor_name
+    else
+        echo "Unknown SONiC platform"
+        firsttime_exit
+    fi
+
+    # Try to take old configuration saved during installation
+    # and create a flag in /tmp/ to let updategraph service know
+    if [ -d /host/old_config ]; then
+        mv -f /host/old_config /etc/sonic/
+        # restore ucentral config
+        if [ -d /etc/sonic/old_config/ucentral ]; then
+            cp -ar /etc/sonic/old_config/ucentral /etc/ucentral
+        fi
+        # restore acl-scale config
+        if [ -f /etc/sonic/old_config/acl-scale.conf ]; then
+            cp -ar /etc/sonic/old_config/acl-scale.conf /etc/sonic/
+            rm -rf /etc/sonic/old_config/acl-scale.conf
+
+            platform=$(/usr/local/bin/sonic-cfggen -H -v DEVICE_METADATA.localhost.platform)
+            hwsku=$(head -n 1 /usr/share/sonic/device/$platform/default_sku | cut -d ' ' -f 1)
+            init_path="/usr/share/sonic/device/$platform/$hwsku/profile.ini"
+            
+            if [ -f /etc/sonic/old_config/profile.ini ]; then
+                if [ -s  "$init_path" ] && [ -z "$(tail -c 1 "$init_path")" ]; then
+                    grep "port_v4_v6_arp_stats_disable" /etc/sonic/old_config/profile.ini | grep -vFxf "$init_path" >> "$init_path"
+                else
+                    echo "" >> "$init_path"
+                    grep "port_v4_v6_arp_stats_disable" /etc/sonic/old_config/profile.ini | grep -vFxf "$init_path" >> "$init_path"
+                fi
+                
+                grep "cnc_counter_all_client_type" /etc/sonic/old_config/profile.ini | grep -vFxf "$init_path" >> "$init_path"
+                grep "ingress_acl_ipv4_udb_length" /etc/sonic/old_config/profile.ini | grep -vFxf "$init_path" >> "$init_path"
+                rm -rf /etc/sonic/old_config/profile.ini
+            fi
+        fi
+
+        rm -rf /etc/sonic/old_config/old_config
+        touch /tmp/pending_config_migration
+    elif [ -f /host/minigraph.xml ]; then
+        mkdir -p /etc/sonic/old_config
+        mv /host/minigraph.xml /etc/sonic/old_config/
+        [ -f /host/acl.json ] && mv /host/acl.json /etc/sonic/old_config/
+        [ -f /host/snmp.yml ] && mv /host/snmp.yml /etc/sonic/old_config/
+        touch /tmp/pending_config_migration
+    elif [ -n "$migration" ] && [ -f /host/migration/minigraph.xml ];  then
+        mkdir -p /etc/sonic/old_config
+        mv /host/migration/minigraph.xml /etc/sonic/old_config/
+        [ -f /host/migration/acl.json ] && mv /host/migration/acl.json /etc/sonic/old_config/
+        [ -f /host/migration/snmp.yml ] && mv /host/migration/snmp.yml /etc/sonic/old_config/
+        touch /tmp/pending_config_migration
+        [ -f /etc/sonic/updategraph.conf ] && sed -i -e "s/enabled=false/enabled=true/g" /etc/sonic/updategraph.conf
+    else
+        touch /tmp/pending_config_initialization
+    fi
+
+    set +x
+    if [ "$vendor" = "Lenovo" ]; then
+        default_user=`cat /etc/passwd |grep Default|cut -f 1 -d :`
+        echo "$default_user:Lenovo" | chpasswd
+        cp /etc/motds/Lenovo_motd /etc/motd
+        echo 'Lenovo' > /etc/OEM
+        echo 'Lenovo' > /etc/sonic/OEM
+    elif [ "$vendor" = "F+_data" ]; then
+        default_user=`cat /etc/passwd |grep Default|cut -f 1 -d :`
+        echo "$default_user:sonic" | chpasswd
+        cp /etc/motds/F+_data_motd /etc/motd
+        echo 'F+_data' > /etc/OEM
+        echo 'F+_data' > /etc/sonic/OEM
+    elif [ "$vendor" = "WhiteBox" ]; then
+        default_user=`cat /etc/passwd |grep Default|cut -f 1 -d :`
+        echo "$default_user:passok" | chpasswd
+        cp /etc/motds/whitebox_motd /etc/motd
+        echo 'WhiteBox' > /etc/OEM
+        echo 'WhiteBox' > /etc/sonic/OEM
+    elif [ "$vendor" = "Sera" ]; then
+        default_user=`cat /etc/passwd |grep Default|cut -f 1 -d :`
+        echo "$default_user:seraos" | chpasswd
+        cp /etc/motds/Sera_motd /etc/motd
+        rm /etc/motds/aster_motd
+        echo 'Sera' > /etc/OEM
+        echo 'Sera' > /etc/sonic/OEM
+    elif [ "$vendor" = "Canare" ]; then
+        default_user=`cat /etc/passwd |grep Default|cut -f 1 -d :`
+        echo "$default_user:sonic" | chpasswd
+        cp /etc/motds/sonic_motd /etc/motd
+        rm /etc/motds/aster_motd
+        echo 'Canare' > /etc/OEM
+        echo 'Canare' > /etc/sonic/OEM
+    fi
+    set -x
+
+    # Notify firstboot to Platform, to use it for reboot-cause
+    touch /tmp/notify_firstboot_to_platform
+
+    # Create /host/reboot-cause/platform/ directory
+    # can be used to track last reboot reason by some platforms
+    if [ ! -d /host/reboot-cause/platform ]; then
+        mkdir -p /host/reboot-cause/platform
+    fi
+
+    if [ -d /host/image-$SONIC_VERSION/platform/$platform ]; then
+        dpkg -i /host/image-$SONIC_VERSION/platform/$platform/*.deb
+    fi
+
+    sync
+
+    /bin/bash /etc/sku_setup ${platform}
+
+    if  [ "$platform" != "${platform#x86_64}" ]; then #x86_64 platform
+        vendor=$(bmc_get 0x01 0x2d 0xaa)
+        if [ -z "$vendor" ]; then
+            sleep 1
+            vendor=$(bmc_get 0x01 0x2d 0xaa)
+        fi
+        echo "platform:$platform, vendor:$vendor"
+        if [ "$vendor" = "Canare" ]; then
+            default_user=`cat /etc/passwd |grep Default|cut -f 1 -d :`
+            echo "$default_user:sonic" | chpasswd
+            cp /etc/motds/sonic_motd /etc/motd
+            echo 'Canare' > /etc/OEM
+            echo 'Canare' > /etc/sonic/OEM
+        elif [ "$vendor" = "Sera" ]; then
+            default_user=`cat /etc/passwd |grep Default|cut -f 1 -d :`
+            echo "$default_user:seraos" | chpasswd
+            cp /etc/motds/Sera_motd /etc/motd
+            echo 'Sera' > /etc/OEM
+            echo 'Sera' > /etc/sonic/OEM
+        fi
+    fi
+
+    # setup devcap
+    /usr/bin/python /etc/devcap_setup ${platform}
+    # Control some led status
+    /usr/bin/ledcontrol &
+
+    # If the unit booted into SONiC from another NOS's grub,
+    # we now install a grub for SONiC.
+    if [ -n "$onie_platform" ] && [ -n "$migration" ]; then
+
+        grub_bin=$(ls /host/image-$SONIC_VERSION/platform/x86_64-grub/grub-pc-bin*.deb 2> /dev/null)
+        if [ -z "$grub_bin" ]; then
+            log_migration "Unable to locate grub package !"
+            firsttime_exit
+        fi
+
+        dpkg -i $grub_bin > /dev/null 2>&1
+        if [ $? != 0 ]; then
+            log_migration "Unable to install grub package !"
+            firsttime_exit
+        fi
+
+        # Determine the block device to install grub
+        sonic_dev=$(blkid | grep SONiC-OS | head -n 1 | awk '{print $1}' |  sed -e 's/[0-9]:.*$//')
+        if [ -z "$sonic_dev" ]; then
+            log_migration "Unable to determine sonic partition !"
+            firsttime_exit
+        fi
+
+        grub-install --boot-directory=/host --recheck $sonic_dev 2>/dev/null
+        if [ $? != 0 ]; then
+            log_migration "grub install failed !"
+            firsttime_exit
+        fi
+
+        # The SONiC "raw" build mode has already generated a proto grub.cfg
+        # as part of the migration. Platform specific constants need to be
+        # retrieved from installer.conf (if present) and assigned.
+        . /usr/share/sonic/device/$platform/installer.conf
+
+        if [ ! -z "$CONSOLE_PORT" ]; then
+            field="\-\-port"
+            string=$(grep $field /host/grub.cfg)
+            value_extract $string $field
+            console_port=$value
+            if [ ! -z "$console_port" ] && [ "$console_port" != "$CONSOLE_PORT" ]; then
+                sed -i -e "s/\-\-port=$console_port/\-\-port=$CONSOLE_PORT/g" /host/grub.cfg
+            fi
+            log_migration "grub.cfg console port=$console_port & installer.conf CONSOLE_PORT=$CONSOLE_PORT"
+        fi
+
+        if [ ! -z "$CONSOLE_DEV" ]; then
+            field="console"
+            string=$(grep $field /host/grub.cfg)
+            value_extract $string $field
+            console_dev_name=$(echo $value | sed -e "s/^.*=//" -e "s/,.*//")
+            console_dev="${console_dev_name#ttyS}"
+            if [ "$console_dev" != "$CONSOLE_DEV" ]; then
+                sed -i -e "s/console=ttyS$console_dev/console=ttyS$CONSOLE_DEV/g" /host/grub.cfg
+            fi
+            log_migration "grub.cfg console dev=$console_dev & installer.conf CONSOLE_DEV=$CONSOLE_DEV"
+        fi
+
+        if [ ! -z "$VAR_LOG_SIZE" ]; then
+            field="var_log_size"
+            string=$(grep $field /host/grub.cfg)
+            value_extract $string $field
+            var_log_size=$value
+            if [ ! -z "$var_log_size" ] && [ "$var_log_size" != "$VAR_LOG_SIZE" ]; then
+                sed -i -e "s/var_log_size=$var_log_size/var_log_size=$VAR_LOG_SIZE/g" /host/grub.cfg
+            fi
+            log_migration "grub.cfg var_log_size=$var_log_size & installer.conf VAR_LOG_SIZE=$VAR_LOG_SIZE"
+        fi
+
+        # Set the root based on the label
+        sonic_root=$(blkid | grep SONiC-OS | head -n 1 | awk '{print $1}' |  sed -e 's/:.*$//')
+        sonic_root=$(echo "$sonic_root" | sed 's/\//\\\//g')
+        sed -i -e "s/%%SONIC_ROOT%%/$sonic_root/g" /host/grub.cfg
+
+        # Add the Diag and ONIE entries
+        mount $onie_dev /mnt/onie-boot
+        . /mnt/onie-boot/onie/grub.d/50_onie_grub >> /host/grub.cfg
+        umount /mnt/onie-boot
+
+        # Initialize the SONiC's grub config
+        mv /host/grub.cfg /host/grub/grub.cfg
+    fi
+
+    # Create dir where following scripts put their output files
+    mkdir -p /var/platform
+
+    # Create /home/admin/.ssh to cluster use
+    if [ ! -d /home/admin/.ssh ]; then
+        mkdir -p /home/admin/.ssh
+    fi
+    chown admin:admin /home/admin/.ssh
+
+    chmod +x /etc/poe_auto_init.sh
+    /etc/poe_auto_init.sh ${platform}
+
+    firsttime_exit
+fi
+
+GRUB_SET_DEFAULT_ONCE=$( (cat "/host/grub/grub-set-default-once.conf"  2>/dev/null || echo "0") | tr -d '[:space:]' )
+echo "GRUB_SET_DEFAULT_ONCE:$GRUB_SET_DEFAULT_ONCE"
+if [ "$GRUB_SET_DEFAULT_ONCE" = "1" ]; then
+    SAVED_ENTRY=$( (cat "/host/grub/grubenv"| grep 'saved_entry'  2>/dev/null || echo "saved_entry=0") | tr -d '[:space:]' )
+    echo "SAVED_ENTRY:$SAVED_ENTRY"
+    if [ "$SAVED_ENTRY" = "saved_entry=0" ]; then
+        grub-set-default --boot-directory=/host 1
+    else
+        grub-set-default --boot-directory=/host 0
+    fi
+    echo '0' | sudo tee /host/grub/grub-set-default-once.conf
+fi
+
+# Copy the fsck log into syslog
+if [ -f /var/log/fsck.log.gz ]; then
+    gunzip -d -c /var/log/fsck.log.gz | logger -t "FSCK"
+    rm -f /var/log/fsck.log.gz
+fi
+
+# Control some led status
+/usr/bin/ledcontrol &
+# check cp2112 timeout
+/usr/bin/check_cp2112 &
+
+exit 0

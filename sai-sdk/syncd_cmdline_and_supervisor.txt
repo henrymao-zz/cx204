@@ -1,0 +1,12 @@
+=== syncd cmdline
+/usr/bin/python /usr/bin/supervisord 
+UID        PID  PPID  C STIME TTY          TIME CMD
+root         1     0  0 11:00 pts/0    00:00:01 /usr/bin/python /usr/bin/supervisord
+root        14     1  0 11:00 pts/0    00:00:00 python /usr/bin/supervisor-proc-exit-listener --container-name syncd
+root        19     1  0 11:00 pts/0    00:00:00 /usr/sbin/rsyslogd -n
+root        23     1  8 11:00 pts/0    00:00:23 /usr/bin/syncd -u -p /usr/share/sonic/hwsku/sai.profile
+root        80     0  0 11:05 ?        00:00:00 sh -c cat /proc/1/cmdline | tr "\0" " "; echo; ps -ef 2>/dev/null | head -10
+root        87    80  0 11:05 ?        00:00:00 ps -ef
+root        88    80  0 11:05 ?        00:00:00 head -10
+=== supervisor cfg
+=== sai.profile host

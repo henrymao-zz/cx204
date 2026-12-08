@@ -1,0 +1,23 @@
+=== HEADERS/SRC
+total 8
+drwxr-xr-x 2 root root    3 Jul 10  2020 .
+drwxr-xr-x 1 root root 4096 Jan  1  1970 ..
+dpkg-query: warning: parsing file '/var/lib/dpkg/status' near line 8744 package 'sonic-ucentral-client':
+ missing maintainer
+ii  gcc                                   4:6.3.0-4                         arm64        GNU C compiler
+ii  gcc-6                                 6.3.0-18+deb9u1                   arm64        GNU C compiler
+ii  gcc-6-base:arm64                      6.3.0-18+deb9u1                   arm64        GCC, the GNU Compiler Collection (base package)
+ii  libc6-dev:arm64                       2.24-11+deb9u4                    arm64        GNU C Library: Development Libraries and Header Files
+ii  libcc1-0:arm64                        6.3.0-18+deb9u1                   arm64        GCC cc1 plugin for GDB
+ii  libgcc-6-dev:arm64                    6.3.0-18+deb9u1                   arm64        GCC support library (development files)
+ii  libgcc1:arm64                         1:6.3.0-18+deb9u1                 arm64        GCC support library
+ii  libgomp1:arm64                        6.3.0-18+deb9u1                   arm64        GCC OpenMP (GOMP) support library
+=== MODULE BUILD LINKS
+=== GCC
+gcc (Debian 6.3.0-18+deb9u1) 6.3.0 20170516
+Copyright (C) 2016 Free Software Foundation, Inc.
+=== ENV SYSTEM
+SYSTEM:
+     cpld version 0x21
+     board version 0x11
+

@@ -1,0 +1,25 @@
+===SAI
+-rwxr-xr-x 1 1000 1000 84629432 Nov 16 09:09 /usr/lib/libsai.so
+===VER
+sh: 1: strings: not found
+===DEPS
+	linux-vdso.so.1 (0x0000ffff96fdf000)
+	libXdkCpss.so => /usr/lib/libXdkCpss.so (0x0000ffff9070d000)
+	libcrypt.so.1 => /lib/aarch64-linux-gnu/libcrypt.so.1 (0x0000ffff906c7000)
+	libpython2.7.so.1.0 => /usr/lib/aarch64-linux-gnu/libpython2.7.so.1.0 (0x0000ffff90371000)
+	libnl-3.so.200 => /lib/aarch64-linux-gnu/libnl-3.so.200 (0x0000ffff90343000)
+	libnl-route-3.so.200 => /usr/lib/aarch64-linux-gnu/libnl-route-3.so.200 (0x0000ffff902c2000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffff902a0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffff90156000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000ffff9012e000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ffff90102000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000ffff900ef000)
+	libutil.so.1 => /lib/aarch64-linux-gnu/libutil.so.1 (0x0000ffff900dc000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffff90031000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ffff96fb5000)
+===DPKG
+ii  libsaimetadata                  1.0.0                             arm64        This package contains SAI-Metadata implementation for SONiC project.
+ii  libsairedis                     1.0.0                             arm64        This package contains SAI-Redis implementation for SONiC project.
+ii  mrvllibsai                      1.6.3                             arm64        XPSAI for marvell asic based on sai v1.6.3
+ii  syncd                           1.0.0                             arm64        This package contains sync daemon for SONiC project.
+===CFG

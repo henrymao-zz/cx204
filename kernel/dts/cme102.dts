@@ -1,0 +1,2610 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x02>;
+	model = "Marvell CN103XX board";
+	serial-number = "unknown";
+	#size-cells = <0x02>;
+	interrupt-parent = <0x01>;
+	compatible = "marvell,cn10kb";
+
+	soc@0 {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		sdk-version = "SDK12";
+		runplatform = "HW_PLATFORM";
+		compatible = "simple-bus";
+		ranges;
+		reg = <0x00 0x00 0x00 0x00>;
+		phandle = <0x63>;
+		chiprevision = "A0";
+		numa-node-id = <0x00>;
+
+		etf_cti2@87a004220000 {
+			#address-cells = <0x01>;
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			#size-cells = <0x00>;
+			compatible = "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x4220000 0x00 0x1000>;
+
+			trig-conns@0 {
+				arm,trig-out-sigs = <0x00 0x01>;
+				arm,trig-in-types = <0x0e 0x0d 0x0c>;
+				arm,cs-dev-assoc = <0x34>;
+				arm,trig-in-sigs = <0x00 0x01 0x02>;
+				arm,trig-out-types = <0x10 0x0f>;
+				reg = <0x00>;
+			};
+		};
+
+		ap_cti3@87a086010000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x05>;
+			arm,cs-dev-assoc = <0x39>;
+			compatible = "arm,coresight-cti-v8-arch", "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x86010000 0x00 0x1000>;
+		};
+
+		etf1@87a004110000 {
+			clock-names = "apb_pclk";
+			memory-region = <0x2a>;
+			clocks = <0x17>;
+			cpu = <0x03>;
+			compatible = "arm,coresight-tmc", "arm,primecell";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			reg = <0x87a0 0x4110000 0x00 0x1000>;
+			phandle = <0x2e>;
+
+			in-ports {
+
+				port {
+
+					endpoint {
+						slave-mode;
+						remote-endpoint = <0x2b>;
+						phandle = <0x29>;
+					};
+				};
+			};
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x2c>;
+						phandle = <0x55>;
+					};
+				};
+			};
+		};
+
+		sh_etf@87a100050000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			compatible = "arm,coresight-tmc", "arm,primecell";
+			reg = <0x87a1 0x50000 0x00 0x1000>;
+
+			in-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x5c>;
+						phandle = <0x53>;
+					};
+				};
+			};
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x5d>;
+						phandle = <0x5f>;
+					};
+				};
+			};
+		};
+
+		ete0 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x02>;
+			compatible = "arm,embedded-trace-extension";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			phandle = <0x27>;
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x23>;
+						phandle = <0x25>;
+					};
+				};
+			};
+		};
+
+		serial@87e028000000 {
+			clock-names = "apb_pclk";
+			interrupts = <0x00 0x00 0x04>;
+			clocks = <0x14>;
+			skip-init;
+			compatible = "arm,pl011", "arm,primecell";
+			reg = <0x87e0 0x28000000 0x00 0x1000>;
+			phandle = <0x65>;
+		};
+
+		sdei-ghes {
+			#address-cells = <0x02>;
+			memory-region = <0x22>;
+			#size-cells = <0x01>;
+			compatible = "marvell,sdei-ghes";
+			ranges = <0x00 0x00 0x03 0xfaf00000 0x400 0x00 0x400 0x03 0xfaf00400 0x6c00 0x00 0x7000 0x03 0xfaf07000 0xf9000>;
+
+			dss {
+				event-id = <0x40000001>;
+				reg = <0x00 0x08 0x08 0x00 0x500 0xfa 0x00 0x8600 0x1600>;
+			};
+
+			core7 {
+				event-id = <0x4000000a>;
+				reg = <0x00 0x50 0x08 0x00 0xe00 0xfa 0x00 0x14c00 0x1600>;
+			};
+
+			core5 {
+				event-id = <0x40000008>;
+				reg = <0x00 0x40 0x08 0x00 0xc00 0xfa 0x00 0x12000 0x1600>;
+			};
+
+			core3 {
+				event-id = <0x40000006>;
+				reg = <0x00 0x30 0x08 0x00 0xa00 0xfa 0x00 0xf400 0x1600>;
+			};
+
+			gic {
+				event-id = <0x4000001b>;
+				reg = <0x00 0x58 0x08 0x00 0xf00 0xfa 0x00 0x16200 0x1600>;
+			};
+
+			core1 {
+				event-id = <0x40000004>;
+				reg = <0x00 0x20 0x08 0x00 0x800 0xfa 0x00 0xc800 0x1600>;
+			};
+
+			mdc {
+				event-id = <0x40000000>;
+				reg = <0x00 0x00 0x08 0x00 0x400 0xfa 0x00 0x7000 0x1600>;
+			};
+
+			core6 {
+				event-id = <0x40000009>;
+				reg = <0x00 0x48 0x08 0x00 0xd00 0xfa 0x00 0x13600 0x1600>;
+			};
+
+			core4 {
+				event-id = <0x40000007>;
+				reg = <0x00 0x38 0x08 0x00 0xb00 0xfa 0x00 0x10a00 0x1600>;
+			};
+
+			core2 {
+				event-id = <0x40000005>;
+				reg = <0x00 0x28 0x08 0x00 0x900 0xfa 0x00 0xde00 0x1600>;
+			};
+
+			tad {
+				event-id = <0x40000002>;
+				reg = <0x00 0x10 0x08 0x00 0x600 0xfa 0x00 0x9c00 0x1600>;
+			};
+
+			core0 {
+				event-id = <0x40000003>;
+				reg = <0x00 0x18 0x08 0x00 0x700 0xfa 0x00 0xb200 0x1600>;
+			};
+		};
+
+		sclk {
+			clock-output-names = "sclk";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x4190ab00>;
+			compatible = "fixed-clock";
+			phandle = <0x17>;
+		};
+
+		sram@26,0 {
+			#address-cells = <0x02>;
+			#size-cells = <0x01>;
+			compatible = "cpc-sram";
+			ranges = <0x00 0x00 0x86d0 0xfc000 0x200>;
+			reg = <0x86d0 0xfc000 0x00 0x200>;
+
+			scp-shmem@0 {
+				compatible = "arm,scmi-shmem";
+				reg = <0x00 0x00 0x200>;
+				phandle = <0x62>;
+			};
+		};
+
+		watch-dog@8020000a0000 {
+			clock-names = "ref_clk";
+			interrupts = <0x00 0x08 0x04>;
+			clocks = <0x17>;
+			compatible = "arm,sbsa-gwdt";
+			reg = <0x8020 0xa0000 0x00 0x1000 0x8020 0xb0000 0x00 0x1000>;
+		};
+
+		serial@87e02d000000 {
+			clock-names = "apb_pclk";
+			interrupts = <0x00 0x05 0x04>;
+			clocks = <0x14>;
+			skip-init;
+			compatible = "arm,pl011", "arm,primecell";
+			reg = <0x87e0 0x2d000000 0x00 0x1000>;
+			phandle = <0x98>;
+		};
+
+		etf_cti3@87a004320000 {
+			#address-cells = <0x01>;
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			#size-cells = <0x00>;
+			compatible = "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x4320000 0x00 0x1000>;
+
+			trig-conns@0 {
+				arm,trig-out-sigs = <0x00 0x01>;
+				arm,trig-in-types = <0x0e 0x0d 0x0c>;
+				arm,cs-dev-assoc = <0x3a>;
+				arm,trig-in-sigs = <0x00 0x01 0x02>;
+				arm,trig-out-types = <0x10 0x0f>;
+				reg = <0x00>;
+			};
+		};
+
+		pci@878080000000 {
+			#address-cells = <0x03>;
+			dma-coherent;
+			bus-range = <0x00 0xff>;
+			interrupt-map = <0x00 0x00 0x00 0x01 0x01 0x00 0x00 0x00 0x1d 0x04 0x00 0x00 0x00 0x02 0x01 0x00 0x00 0x00 0x1e 0x04 0x00 0x00 0x00 0x03 0x01 0x00 0x00 0x00 0x1f 0x04 0x00 0x00 0x00 0x04 0x01 0x00 0x00 0x00 0x20 0x04>;
+			#size-cells = <0x02>;
+			device_type = "pci";
+			interrupt-map-mask = <0x00 0x00 0x00 0x07>;
+			compatible = "pci-host-ecam-generic";
+			ranges = <0x1000000 0x00 0x00 0x8ae0 0x00 0x00 0x100000 0x3000000 0x00 0x1000000 0x8aa0 0x1000000 0x0f 0xff000000 0x43000000 0x10 0x00 0x8ac0 0x00 0x10 0x00 0x3000000 0x8e5e 0x00 0x8e5e 0x00 0x00 0x100000>;
+			msi-map = <0x00 0x18 0x80000 0x10000>;
+			#interrupt-cells = <0x01>;
+			#stream-id-cells = <0x01>;
+			reg = <0x8780 0x80000000 0x00 0x10000000>;
+			linux,pci-domain = <0x08>;
+			phandle = <0x93>;
+			iommu-map = <0x00 0x1a 0x80000 0x10000>;
+			msi-parent = <0x18 0x100a8>;
+		};
+
+		ap_cti2@87a084010000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x04>;
+			arm,cs-dev-assoc = <0x33>;
+			compatible = "arm,coresight-cti-v8-arch", "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x84010000 0x00 0x1000>;
+		};
+
+		st_funnel {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			compatible = "arm,coresight-static-funnel";
+
+			in-ports {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+
+				port@0 {
+					reg = <0x00>;
+
+					endpoint {
+						remote-endpoint = <0x54>;
+						phandle = <0x26>;
+					};
+				};
+
+				port@7 {
+					reg = <0x07>;
+
+					endpoint {
+						remote-endpoint = <0x5b>;
+						phandle = <0x50>;
+					};
+				};
+
+				port@5 {
+					reg = <0x05>;
+
+					endpoint {
+						remote-endpoint = <0x59>;
+						phandle = <0x44>;
+					};
+				};
+
+				port@3 {
+					reg = <0x03>;
+
+					endpoint {
+						remote-endpoint = <0x57>;
+						phandle = <0x38>;
+					};
+				};
+
+				port@1 {
+					reg = <0x01>;
+
+					endpoint {
+						remote-endpoint = <0x55>;
+						phandle = <0x2c>;
+					};
+				};
+
+				port@6 {
+					reg = <0x06>;
+
+					endpoint {
+						remote-endpoint = <0x5a>;
+						phandle = <0x4a>;
+					};
+				};
+
+				port@4 {
+					reg = <0x04>;
+
+					endpoint {
+						remote-endpoint = <0x58>;
+						phandle = <0x3e>;
+					};
+				};
+
+				port@2 {
+					reg = <0x02>;
+
+					endpoint {
+						remote-endpoint = <0x56>;
+						phandle = <0x32>;
+					};
+				};
+			};
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x53>;
+						phandle = <0x5c>;
+					};
+				};
+			};
+		};
+
+		smmu@830000000000 {
+			dma-coherent;
+			#iommu-cells = <0x01>;
+			compatible = "cavium,smmu-v3", "arm,smmu-v3";
+			reg = <0x8300 0x00 0x00 0x20000>;
+			phandle = <0x1a>;
+			msi-parent = <0x18 0x18>;
+		};
+
+		refclkuaa {
+			clock-output-names = "refclkuaa";
+			#clock-cells = <0x00>;
+			clock-frequency = <0xfe502a>;
+			compatible = "fixed-clock";
+			phandle = <0x14>;
+		};
+
+		ap_cti7@87a08e010000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x09>;
+			arm,cs-dev-assoc = <0x51>;
+			compatible = "arm,coresight-cti-v8-arch", "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x8e010000 0x00 0x1000>;
+		};
+
+		etf2@87a004210000 {
+			clock-names = "apb_pclk";
+			memory-region = <0x30>;
+			clocks = <0x17>;
+			cpu = <0x04>;
+			compatible = "arm,coresight-tmc", "arm,primecell";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			reg = <0x87a0 0x4210000 0x00 0x1000>;
+			phandle = <0x34>;
+
+			in-ports {
+
+				port {
+
+					endpoint {
+						slave-mode;
+						remote-endpoint = <0x31>;
+						phandle = <0x2f>;
+					};
+				};
+			};
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x32>;
+						phandle = <0x56>;
+					};
+				};
+			};
+		};
+
+		ete7 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x09>;
+			compatible = "arm,embedded-trace-extension";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			phandle = <0x51>;
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x4d>;
+						phandle = <0x4f>;
+					};
+				};
+			};
+		};
+
+		ap_cti1@87a082010000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x03>;
+			arm,cs-dev-assoc = <0x2d>;
+			compatible = "arm,coresight-cti-v8-arch", "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x82010000 0x00 0x1000>;
+		};
+
+		etf_cti4@87a004420000 {
+			#address-cells = <0x01>;
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			#size-cells = <0x00>;
+			compatible = "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x4420000 0x00 0x1000>;
+
+			trig-conns@0 {
+				arm,trig-out-sigs = <0x00 0x01>;
+				arm,trig-in-types = <0x0e 0x0d 0x0c>;
+				arm,cs-dev-assoc = <0x40>;
+				arm,trig-in-sigs = <0x00 0x01 0x02>;
+				arm,trig-out-types = <0x10 0x0f>;
+				reg = <0x00>;
+			};
+		};
+
+		serial@87e02a000000 {
+			clock-names = "apb_pclk";
+			interrupts = <0x00 0x02 0x04>;
+			clocks = <0x14>;
+			skip-init;
+			compatible = "arm,pl011", "arm,primecell";
+			reg = <0x87e0 0x2a000000 0x00 0x1000>;
+			phandle = <0x95>;
+		};
+
+		ete5 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x07>;
+			compatible = "arm,embedded-trace-extension";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			phandle = <0x45>;
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x41>;
+						phandle = <0x43>;
+					};
+				};
+			};
+		};
+
+		ap_cti6@87a08c010000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x08>;
+			arm,cs-dev-assoc = <0x4b>;
+			compatible = "arm,coresight-cti-v8-arch", "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x8c010000 0x00 0x1000>;
+		};
+
+		pmpcsr4@87a089020000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x06>;
+			compatible = "arm,primecell";
+			reg = <0x87a0 0x89020000 0x00 0x1000>;
+		};
+
+		serial@87e029000000 {
+			clock-names = "apb_pclk";
+			interrupts = <0x00 0x01 0x04>;
+			clocks = <0x14>;
+			skip-init;
+			compatible = "arm,pl011", "arm,primecell";
+			reg = <0x87e0 0x29000000 0x00 0x1000>;
+			phandle = <0x94>;
+		};
+
+		etf3@87a004310000 {
+			clock-names = "apb_pclk";
+			memory-region = <0x36>;
+			clocks = <0x17>;
+			cpu = <0x05>;
+			compatible = "arm,coresight-tmc", "arm,primecell";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			reg = <0x87a0 0x4310000 0x00 0x1000>;
+			phandle = <0x3a>;
+
+			in-ports {
+
+				port {
+
+					endpoint {
+						slave-mode;
+						remote-endpoint = <0x37>;
+						phandle = <0x35>;
+					};
+				};
+			};
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x38>;
+						phandle = <0x57>;
+					};
+				};
+			};
+		};
+
+		pcie-ep@0 {
+			interrupts = <0x00 0x5b 0x01 0x00 0x1f8 0x01 0x00 0x1f9 0x01 0x00 0x1fa 0x01 0x00 0x1fb 0x01 0x00 0x1fc 0x01 0x00 0x1fd 0x01 0x00 0x1fe 0x01 0x00 0x1ff 0x01>;
+			compatible = "marvell,cn10k-pem-ep";
+			reg = <0x8e00 0x00 0x10 0x00>;
+		};
+
+		dpi_sdp_regs@86e000000000 {
+			iommus = <0x1a 0x39>;
+			compatible = "marvell,dpi-sdp-regs";
+			reg = <0x86e0 0x00 0x02 0x100f0000>;
+		};
+
+		ete3 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x05>;
+			compatible = "arm,embedded-trace-extension";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			phandle = <0x39>;
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x35>;
+						phandle = <0x37>;
+					};
+				};
+			};
+		};
+
+		serial@87e02e000000 {
+			clock-names = "apb_pclk";
+			interrupts = <0x00 0x06 0x04>;
+			clocks = <0x14>;
+			skip-init;
+			compatible = "arm,pl011", "arm,primecell";
+			reg = <0x87e0 0x2e000000 0x00 0x1000>;
+			phandle = <0x99>;
+		};
+
+		ap_cti0@87a080010000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x02>;
+			arm,cs-dev-assoc = <0x27>;
+			compatible = "arm,coresight-cti-v8-arch", "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x80010000 0x00 0x1000>;
+		};
+
+		ap_cti5@87a08a010000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x07>;
+			arm,cs-dev-assoc = <0x45>;
+			compatible = "arm,coresight-cti-v8-arch", "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x8a010000 0x00 0x1000>;
+		};
+
+		sdhci@824000000000 {
+			iommus = <0x1a 0x58>;
+			cdns,iocell_output_delay = <0x708>;
+			mmc-hs400-enhanced-strobe;
+			#address-cells = <0x02>;
+			dma-coherent;
+			clock-names = "sdmclk";
+			vqmmc-supply = <0x1c>;
+			mmc-hs200-1_8v;
+			bus-width = <0x08>;
+			non-removable;
+			no-sdio;
+			mmc-hs400-1_8v;
+			interrupts = <0x00 0x41 0x04>;
+			clocks = <0x19>;
+			#size-cells = <0x02>;
+			vmmc-supply = <0x1b>;
+			cdns,mode = "emmc_sdr";
+			cdns,iocell_input_delay = <0x28a>;
+			no-sd;
+			compatible = "cdns,sd6hc";
+			sdhci-caps-mask = <0xff0000 0x00>;
+			sdhci-caps = <0x80000077 0x1f6ec8a0>;
+			reg = <0x8240 0x00 0x00 0xa000000>;
+			phandle = <0x68>;
+			max-frequency = <0xbebc200>;
+			cap-mmc-highspeed;
+		};
+
+		etf_cti5@87a004520000 {
+			#address-cells = <0x01>;
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			#size-cells = <0x00>;
+			compatible = "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x4520000 0x00 0x1000>;
+
+			trig-conns@0 {
+				arm,trig-out-sigs = <0x00 0x01>;
+				arm,trig-in-types = <0x0e 0x0d 0x0c>;
+				arm,cs-dev-assoc = <0x46>;
+				arm,trig-in-sigs = <0x00 0x01 0x02>;
+				arm,trig-out-types = <0x10 0x0f>;
+				reg = <0x00>;
+			};
+		};
+
+		pmpcsr3@87a087020000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x05>;
+			compatible = "arm,primecell";
+			reg = <0x87a0 0x87020000 0x00 0x1000>;
+		};
+
+		etf4@87a004410000 {
+			clock-names = "apb_pclk";
+			memory-region = <0x3c>;
+			clocks = <0x17>;
+			cpu = <0x06>;
+			compatible = "arm,coresight-tmc", "arm,primecell";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			reg = <0x87a0 0x4410000 0x00 0x1000>;
+			phandle = <0x40>;
+
+			in-ports {
+
+				port {
+
+					endpoint {
+						slave-mode;
+						remote-endpoint = <0x3d>;
+						phandle = <0x3b>;
+					};
+				};
+			};
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x3e>;
+						phandle = <0x58>;
+					};
+				};
+			};
+		};
+
+		ete1 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x03>;
+			compatible = "arm,embedded-trace-extension";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			phandle = <0x2d>;
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x29>;
+						phandle = <0x2b>;
+					};
+				};
+			};
+		};
+
+		pci-bootcmd@0x027ff000 {
+			skip-init;
+			compatible = "marvell,pci-bootcmd";
+			reg = <0x00 0x27ff000 0x00 0x1000>;
+			phandle = <0x67>;
+		};
+
+		watchdog@802000040000 {
+			clock-names = "ref_clk";
+			interrupts = <0x00 0x60 0x01>;
+			clocks = <0x17>;
+			compatible = "marvell,cn10624-wdt";
+			reg = <0x8020 0x40000 0x00 0x20000>;
+			marvell,wdt-timer-index = <0x3f>;
+		};
+
+		spi@804000000000 {
+			iommus = <0x1a 0x30>;
+			#address-cells = <0x02>;
+			dma-coherent;
+			reg-names = "io", "sdma", "aux", "xfer";
+			interrupts = <0x00 0x4a 0x01>;
+			#size-cells = <0x02>;
+			compatible = "cdns,xspi-nor";
+			reg = <0x8040 0x00 0x00 0x1040 0x8040 0x10000000 0x00 0x1000 0x8040 0x2000 0x00 0x2300 0x8040 0x8000 0x00 0x240>;
+			phandle = <0x69>;
+			cdns,read-size = <0x01>;
+
+			flash@0 {
+				#address-cells = <0x01>;
+				spi-tx-bus-width = <0x04>;
+				#size-cells = <0x01>;
+				spi-max-frequency = <0x17d7840>;
+				spi-rx-bus-width = <0x04>;
+				u-boot,efivar-offset = <0x1e30000>;
+				compatible = "jedec,spi-nor", "spi-flash";
+				reg = <0x00>;
+				phandle = <0x6a>;
+				u-boot,env-offset = <0x1e20000>;
+				u-boot,env;
+			};
+
+			flash@1 {
+				#address-cells = <0x01>;
+				spi-tx-bus-width = <0x04>;
+				#size-cells = <0x01>;
+				spi-max-frequency = <0x17d7840>;
+				spi-rx-bus-width = <0x04>;
+				compatible = "jedec,spi-nor", "spi-flash";
+				reg = <0x01>;
+				phandle = <0x6b>;
+			};
+		};
+
+		sdmclk {
+			clock-output-names = "sdmclk";
+			#clock-cells = <0x00>;
+			clock-frequency = <0xbebc200>;
+			compatible = "fixed-clock";
+			phandle = <0x19>;
+		};
+
+		serial@87e02b000000 {
+			clock-names = "apb_pclk";
+			interrupts = <0x00 0x03 0x04>;
+			clocks = <0x14>;
+			skip-init;
+			compatible = "arm,pl011", "arm,primecell";
+			reg = <0x87e0 0x2b000000 0x00 0x1000>;
+			phandle = <0x96>;
+		};
+
+		pmpcsr2@87a085020000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x04>;
+			compatible = "arm,primecell";
+			reg = <0x87a0 0x85020000 0x00 0x1000>;
+		};
+
+		etf_cti6@87a004620000 {
+			#address-cells = <0x01>;
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			#size-cells = <0x00>;
+			compatible = "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x4620000 0x00 0x1000>;
+
+			trig-conns@0 {
+				arm,trig-out-sigs = <0x00 0x01>;
+				arm,trig-in-types = <0x0e 0x0d 0x0c>;
+				arm,cs-dev-assoc = <0x4c>;
+				arm,trig-in-sigs = <0x00 0x01 0x02>;
+				arm,trig-out-types = <0x10 0x0f>;
+				reg = <0x00>;
+			};
+		};
+
+		pmpcsr7@87a08f020000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x09>;
+			compatible = "arm,primecell";
+			reg = <0x87a0 0x8f020000 0x00 0x1000>;
+		};
+
+		sh_etr@87a100060000 {
+			iommus = <0x1a 0x50>;
+			clock-names = "apb_pclk";
+			memory-region = <0x5e>;
+			clocks = <0x17>;
+			arm,max-burst-size = <0x07>;
+			compatible = "arm,coresight-tmc", "arm,primecell";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			reg = <0x87a1 0x60000 0x00 0x1000>;
+			phandle = <0x60>;
+
+			in-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x5f>;
+						phandle = <0x5d>;
+					};
+				};
+			};
+		};
+
+		etf5@87a004510000 {
+			clock-names = "apb_pclk";
+			memory-region = <0x42>;
+			clocks = <0x17>;
+			cpu = <0x07>;
+			compatible = "arm,coresight-tmc", "arm,primecell";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			reg = <0x87a0 0x4510000 0x00 0x1000>;
+			phandle = <0x46>;
+
+			in-ports {
+
+				port {
+
+					endpoint {
+						slave-mode;
+						remote-endpoint = <0x43>;
+						phandle = <0x41>;
+					};
+				};
+			};
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x44>;
+						phandle = <0x59>;
+					};
+				};
+			};
+		};
+
+		etf_cti0@87a004020000 {
+			#address-cells = <0x01>;
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			#size-cells = <0x00>;
+			compatible = "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x4020000 0x00 0x1000>;
+
+			trig-conns@0 {
+				arm,trig-out-sigs = <0x00 0x01>;
+				arm,trig-in-types = <0x0e 0x0d 0x0c>;
+				arm,cs-dev-assoc = <0x28>;
+				arm,trig-in-sigs = <0x00 0x01 0x02>;
+				arm,trig-out-types = <0x10 0x0f>;
+				reg = <0x00>;
+			};
+		};
+
+		serial@87e02f000000 {
+			clock-names = "apb_pclk";
+			interrupts = <0x00 0x07 0x04>;
+			clocks = <0x14>;
+			skip-init;
+			compatible = "arm,pl011", "arm,primecell";
+			reg = <0x87e0 0x2f000000 0x00 0x1000>;
+			phandle = <0x9a>;
+		};
+
+		sram@36,0 {
+			#address-cells = <0x02>;
+			#size-cells = <0x01>;
+			compatible = "cpc-shmem";
+			ranges = <0x00 0x00 0x86d0 0xfc200 0x200>;
+			reg = <0x86d0 0xfc200 0x00 0x200>;
+
+			scp-shmem@0 {
+				compatible = "cpc-shmem";
+				reg = <0x00 0x00 0x200>;
+				phandle = <0x20>;
+			};
+		};
+
+		pmpcsr1@87a083020000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x03>;
+			compatible = "arm,primecell";
+			reg = <0x87a0 0x83020000 0x00 0x1000>;
+		};
+
+		pci@878000000000 {
+			#address-cells = <0x03>;
+			dma-coherent;
+			bus-range = <0x00 0xff>;
+			#size-cells = <0x02>;
+			device_type = "pci";
+			compatible = "pci-host-ecam-generic";
+			ranges = <0x3000000 0x8020 0x00 0x8020 0x00 0xd0 0x900000 0x3000000 0x8280 0x00 0x8280 0x00 0x01 0x200000 0x3000000 0x82c0 0x00 0x82c0 0x00 0x00 0x200000 0x3000000 0x86d0 0x00 0x86d0 0x00 0x00 0x100000 0x3000000 0x86e0 0x00 0x86e0 0x00 0x02 0x30000000 0x3000000 0x87e0 0x2000000 0x87e0 0x2000000 0x00 0x26000000 0x3000000 0x87e0 0x3c000000 0x87e0 0x3c000000 0x00 0x18600000 0x3000000 0x87e0 0x87000000 0x87e0 0x87000000 0x00 0x76000000 0x3000000 0x87e0 0x80000000 0x87e0 0x80000000 0x00 0x1000000 0x3000000 0x87e1 0x00 0x87e1 0x00 0x00 0xc000000>;
+			msi-map = <0x00 0x18 0x00 0x10000>;
+			reg = <0x8780 0x00 0x00 0x10000000>;
+			linux,pci-domain = <0x00>;
+			phandle = <0x6f>;
+			iommu-map = <0x00 0x1a 0x00 0x10000>;
+
+			gpio0@17,0 {
+				gpio-controller;
+				u-boot,dm-pre-reloc;
+				compatible = "cavium,thunder-8890-gpio";
+				reg = <0x8800 0x00 0x00 0x00 0x00>;
+				phandle = <0x8c>;
+				#gpio-cells = <0x02>;
+			};
+
+			mailbox@28,0 {
+				shmem = <0x20>;
+				#mbox-cells = <0x01>;
+				compatible = "marvell,mbox";
+				reg = <0xe000 0x00 0x00 0x00 0x00>;
+				phandle = <0x61>;
+			};
+
+			mrml-bridge0@1,0 {
+				#address-cells = <0x03>;
+				u-boot,dm-pre-reloc;
+				#size-cells = <0x02>;
+				device_type = "pci";
+				compatible = "pci-bridge", "cavium,thunder-8890-mrml-bridge";
+				ranges = <0x3000000 0x87e0 0x00 0x3000000 0x87e0 0x00 0x10 0x00>;
+				reg = <0x800 0x00 0x00 0x00 0x00>;
+				phandle = <0x70>;
+
+				i2c@24,3 {
+					#address-cells = <0x01>;
+					u-boot,dm-pre-reloc;
+					clocks = <0x17>;
+					#size-cells = <0x00>;
+					clock-frequency = <0x186a0>;
+					compatible = "cavium,thunder-8890-twsi", "cavium,thunderx-i2c";
+					reg = <0xc300 0x00 0x00 0x00 0x00>;
+					phandle = <0x74>;
+				};
+
+				mdio-nexus@1,3 {
+					#address-cells = <0x02>;
+					assigned-addresses = <0x3000000 0x87e0 0x5000000 0x00 0x100000>;
+					#size-cells = <0x02>;
+					compatible = "cavium,thunder-8890-mdio-nexus";
+					ranges = <0x87e0 0x5000000 0x3000000 0x87e0 0x5000000 0x00 0x100000>;
+					reg = <0xb00 0x00 0x00 0x00 0x00>;
+
+					mdio0_uio {
+						mii-bus = <0x1d>;
+						compatible = "marvell,mvmdio-uio";
+					};
+
+					mdio0@87e005003800 {
+						#address-cells = <0x01>;
+						#size-cells = <0x00>;
+						compatible = "cavium,thunder-8890-mdio";
+						reg = <0x87e0 0x5003800 0x00 0x30>;
+						phandle = <0x1d>;
+
+						phy-88e1512@0 {
+							port = <0x00>;
+							compatible = "marvell,88e1512";
+							reg = <0x00>;
+							phandle = <0x1f>;
+						};
+					};
+
+					mdio1_uio {
+						mii-bus = <0x1e>;
+						compatible = "marvell,mvmdio-uio";
+					};
+
+					mdio1@87e005003880 {
+						#address-cells = <0x01>;
+						#size-cells = <0x00>;
+						compatible = "cavium,thunder-8890-mdio";
+						reg = <0x87e0 0x5003880 0x00 0x30>;
+						phandle = <0x1e>;
+					};
+				};
+
+				i2c@24,1 {
+					#address-cells = <0x01>;
+					u-boot,dm-pre-reloc;
+					clocks = <0x17>;
+					#size-cells = <0x00>;
+					clock-frequency = <0x186a0>;
+					compatible = "cavium,thunder-8890-twsi", "cavium,thunderx-i2c";
+					reg = <0xc100 0x00 0x00 0x00 0x00>;
+					phandle = <0x72>;
+				};
+
+				i2c@24,4 {
+					#address-cells = <0x01>;
+					u-boot,dm-pre-reloc;
+					clocks = <0x17>;
+					#size-cells = <0x00>;
+					clock-frequency = <0x186a0>;
+					compatible = "cavium,thunder-8890-twsi", "cavium,thunderx-i2c";
+					reg = <0xc400 0x00 0x00 0x00 0x00>;
+					phandle = <0x75>;
+				};
+
+				i2c@24,2 {
+					#address-cells = <0x01>;
+					u-boot,dm-pre-reloc;
+					clocks = <0x17>;
+					#size-cells = <0x00>;
+					clock-frequency = <0x186a0>;
+					compatible = "cavium,thunder-8890-twsi", "cavium,thunderx-i2c";
+					reg = <0xc200 0x00 0x00 0x00 0x00>;
+					phandle = <0x73>;
+				};
+
+				i2c@24,0 {
+					#address-cells = <0x01>;
+					u-boot,dm-pre-reloc;
+					clocks = <0x17>;
+					#size-cells = <0x00>;
+					clock-frequency = <0x186a0>;
+					compatible = "cavium,thunder-8890-twsi", "cavium,thunderx-i2c";
+					reg = <0xc000 0x00 0x00 0x00 0x00>;
+					phandle = <0x71>;
+
+					rtc@68 {
+						#address-cells = <0x01>;
+						rtcmodel = <0x01>;
+						#size-cells = <0x00>;
+						compatible = "dallas,ds1339";
+						reg = <0x68>;
+					};
+
+					tlv_eeprom@50 {
+						#address-cells = <0x01>;
+						#size-cells = <0x00>;
+						compatible = "atmel,24c64";
+						pagesize = <0x40>;
+						reg = <0x50>;
+					};
+				};
+
+				i2c@24,5 {
+					#address-cells = <0x01>;
+					u-boot,dm-pre-reloc;
+					clocks = <0x17>;
+					#size-cells = <0x00>;
+					clock-frequency = <0x186a0>;
+					compatible = "cavium,thunder-8890-twsi", "cavium,thunderx-i2c";
+					reg = <0xc500 0x00 0x00 0x00 0x00>;
+					phandle = <0x76>;
+
+					spd@50 {
+						compatible = "jedec,spd5118";
+						reg = <0x50>;
+						phandle = <0x77>;
+					};
+				};
+			};
+		};
+
+		pmpcsr6@87a08d020000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x08>;
+			compatible = "arm,primecell";
+			reg = <0x87a0 0x8d020000 0x00 0x1000>;
+		};
+
+		etf_cti7@87a004720000 {
+			#address-cells = <0x01>;
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			#size-cells = <0x00>;
+			compatible = "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x4720000 0x00 0x1000>;
+
+			trig-conns@0 {
+				arm,trig-out-sigs = <0x00 0x01>;
+				arm,trig-in-types = <0x0e 0x0d 0x0c>;
+				arm,cs-dev-assoc = <0x52>;
+				arm,trig-in-sigs = <0x00 0x01 0x02>;
+				arm,trig-out-types = <0x10 0x0f>;
+				reg = <0x00>;
+			};
+		};
+
+		ete6 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x08>;
+			compatible = "arm,embedded-trace-extension";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			phandle = <0x4b>;
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x47>;
+						phandle = <0x49>;
+					};
+				};
+			};
+		};
+
+		spi@805000000000 {
+			iommus = <0x1a 0x38>;
+			#address-cells = <0x02>;
+			dma-coherent;
+			reg-names = "io", "sdma", "aux", "xfer";
+			interrupts = <0x00 0x4b 0x01>;
+			#size-cells = <0x02>;
+			compatible = "cdns,xspi-nor";
+			reg = <0x8050 0x00 0x00 0x1040 0x8050 0x10000000 0x00 0x1000 0x8050 0x2000 0x00 0x2300 0x8050 0x8000 0x00 0x240>;
+			phandle = <0x6c>;
+			cdns,read-size = <0x01>;
+
+			flash@0 {
+				#address-cells = <0x01>;
+				spi-tx-bus-width = <0x04>;
+				#size-cells = <0x01>;
+				spi-max-frequency = <0x17d7840>;
+				spi-rx-bus-width = <0x04>;
+				u-boot,efivar-offset = <0x1e30000>;
+				compatible = "jedec,spi-nor", "spi-flash";
+				reg = <0x00>;
+				phandle = <0x6d>;
+				u-boot,env-offset = <0x1e20000>;
+				u-boot,env;
+			};
+
+			flash@1 {
+				#address-cells = <0x01>;
+				spi-tx-bus-width = <0x01>;
+				#size-cells = <0x01>;
+				spi-max-frequency = <0x17d7840>;
+				spi-rx-bus-width = <0x01>;
+				compatible = "jedec,spi-nor", "spi-flash";
+				reg = <0x01>;
+				phandle = <0x6e>;
+			};
+		};
+
+		pci@878010000000 {
+			#address-cells = <0x03>;
+			dma-coherent;
+			bus-range = <0x00 0xff>;
+			#size-cells = <0x02>;
+			device_type = "pci";
+			compatible = "pci-host-ecam-generic";
+			ranges = <0x3000000 0x8680 0x00 0x8680 0x00 0x20 0x00 0x3000000 0x87e0 0xfe9c0000 0x87e0 0xfe9c0000 0x00 0x10000 0x3000000 0x8e00 0x00 0x8e00 0x00 0x00 0x40000000 0x3000000 0x8e10 0x00 0x8e10 0x00 0x00 0x40000000 0x3000000 0x8e20 0x00 0x8e20 0x00 0x00 0x40000000 0x3000000 0x8e30 0x00 0x8e30 0x00 0x00 0x40000000 0x3000000 0x8e40 0x00 0x8e40 0x00 0x00 0x40000000 0x3000000 0x8e50 0x00 0x8e50 0x00 0x00 0x40000000 0x3000000 0x8e0f 0x00 0x8e0f 0x00 0x00 0x100000 0x3000000 0x8e1f 0x00 0x8e1f 0x00 0x00 0x100000 0x3000000 0x8e2f 0x00 0x8e2f 0x00 0x00 0x100000 0x3000000 0x8e3f 0x00 0x8e3f 0x00 0x00 0x100000 0x3000000 0x8e4f 0x00 0x8e4f 0x00 0x00 0x100000 0x3000000 0x8e5f 0x00 0x8e5f 0x00 0x00 0x100000>;
+			msi-map = <0x00 0x18 0x10000 0x10000>;
+			reg = <0x8780 0x10000000 0x00 0x10000000>;
+			linux,pci-domain = <0x01>;
+			phandle = <0x9b>;
+			iommu-map = <0x00 0x1a 0x10000 0x10000>;
+		};
+
+		etf6@87a004610000 {
+			clock-names = "apb_pclk";
+			memory-region = <0x48>;
+			clocks = <0x17>;
+			cpu = <0x08>;
+			compatible = "arm,coresight-tmc", "arm,primecell";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			reg = <0x87a0 0x4610000 0x00 0x1000>;
+			phandle = <0x4c>;
+
+			in-ports {
+
+				port {
+
+					endpoint {
+						slave-mode;
+						remote-endpoint = <0x49>;
+						phandle = <0x47>;
+					};
+				};
+			};
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x4a>;
+						phandle = <0x5a>;
+					};
+				};
+			};
+		};
+
+		etf_cti1@87a004120000 {
+			#address-cells = <0x01>;
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			#size-cells = <0x00>;
+			compatible = "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x4120000 0x00 0x1000>;
+
+			trig-conns@0 {
+				arm,trig-out-sigs = <0x00 0x01>;
+				arm,trig-in-types = <0x0e 0x0d 0x0c>;
+				arm,cs-dev-assoc = <0x2e>;
+				arm,trig-in-sigs = <0x00 0x01 0x02>;
+				arm,trig-out-types = <0x10 0x0f>;
+				reg = <0x00>;
+			};
+		};
+
+		pci@878020000000 {
+			#address-cells = <0x03>;
+			dma-coherent;
+			bus-range = <0x00 0x02>;
+			#size-cells = <0x02>;
+			device_type = "pci";
+			compatible = "pci-host-ecam-generic";
+			ranges = <0x3000000 0x8400 0x00 0x8400 0x00 0x1f5 0x00 0x3000000 0x03 0xfb000000 0x03 0xfb000000 0x00 0x3540000>;
+			msi-map = <0x00 0x18 0x20000 0x10000>;
+			reg = <0x8780 0x20000000 0x00 0x10000000>;
+			linux,pci-domain = <0x02>;
+			phandle = <0x8d>;
+			iommu-map = <0x00 0x1a 0x20000 0x10000>;
+
+			rvu-cpt@0 {
+				num-rvu-vfs = <0x40>;
+				num-msix-vec = <0xc3>;
+			};
+
+			rvu-ipsec@0 {
+				num-rvu-vfs = <0x08>;
+				num-msix-vec = <0xd2>;
+			};
+
+			rvu-admin@0 {
+				num-rvu-vfs = <0x10>;
+				num-msix-vec = <0x26>;
+			};
+
+			rvu-sso-tim@0 {
+				num-rvu-vfs = <0x04>;
+				num-msix-vec = <0x400>;
+			};
+
+			rvu-sdp@0 {
+				pf-srn = <0x00>;
+				num-sdp-vfs = <0x08>;
+				num-sdp-pf-rings = <0x08>;
+				provision-mode = "AVAILABLE";
+				num-sdp-vf-rings = <0x08>;
+				num-rvu-vfs = <0x09>;
+				num-msix-vec = <0xd2>;
+				num-rvu-pf-rings = <0x00>;
+				num-sdp-pfs = <0x01>;
+			};
+
+			rvu-npa@0 {
+				provision-mode = "AVAILABLE";
+				num-rvu-vfs = <0x08>;
+				num-msix-vec = <0x80>;
+			};
+		};
+
+		sh_cti@87a100030000 {
+			#address-cells = <0x01>;
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			#size-cells = <0x00>;
+			compatible = "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a1 0x30000 0x00 0x1000>;
+
+			trig-conns@0 {
+				arm,trig-out-sigs = <0x00 0x01 0x02 0x03>;
+				arm,trig-in-types = <0x0e 0x0e 0x0d 0x0d 0x0c 0x0c>;
+				arm,cs-dev-assoc = <0x60>;
+				arm,trig-in-sigs = <0x00 0x01 0x02 0x03 0x04 0x05>;
+				arm,trig-out-types = <0x0f 0x0f 0x10 0x10>;
+				reg = <0x00>;
+			};
+		};
+
+		serial@87e02c000000 {
+			clock-names = "apb_pclk";
+			interrupts = <0x00 0x04 0x04>;
+			clocks = <0x14>;
+			skip-init;
+			compatible = "arm,pl011", "arm,primecell";
+			reg = <0x87e0 0x2c000000 0x00 0x1000>;
+			phandle = <0x97>;
+		};
+
+		ete4 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x06>;
+			compatible = "arm,embedded-trace-extension";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			phandle = <0x3f>;
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x3b>;
+						phandle = <0x3d>;
+					};
+				};
+			};
+		};
+
+		pmpcsr0@87a081020000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x02>;
+			compatible = "arm,primecell";
+			reg = <0x87a0 0x81020000 0x00 0x1000>;
+		};
+
+		etf0@87a004010000 {
+			clock-names = "apb_pclk";
+			memory-region = <0x24>;
+			clocks = <0x17>;
+			cpu = <0x02>;
+			compatible = "arm,coresight-tmc", "arm,primecell";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			reg = <0x87a0 0x4010000 0x00 0x1000>;
+			phandle = <0x28>;
+
+			in-ports {
+
+				port {
+
+					endpoint {
+						slave-mode;
+						remote-endpoint = <0x25>;
+						phandle = <0x23>;
+					};
+				};
+			};
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x26>;
+						phandle = <0x54>;
+					};
+				};
+			};
+		};
+
+		pmpcsr5@87a08b020000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x07>;
+			compatible = "arm,primecell";
+			reg = <0x87a0 0x8b020000 0x00 0x1000>;
+		};
+
+		ap_cti4@87a088010000 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x06>;
+			arm,cs-dev-assoc = <0x3f>;
+			compatible = "arm,coresight-cti-v8-arch", "arm,coresight-cti", "arm,primecell";
+			reg = <0x87a0 0x88010000 0x00 0x1000>;
+		};
+
+		pci@878030000000 {
+			#address-cells = <0x03>;
+			dma-coherent;
+			bus-range = <0x00 0xff>;
+			interrupt-map = <0x00 0x00 0x00 0x01 0x01 0x00 0x00 0x00 0x09 0x04 0x00 0x00 0x00 0x02 0x01 0x00 0x00 0x00 0x0a 0x04 0x00 0x00 0x00 0x03 0x01 0x00 0x00 0x00 0x0b 0x04 0x00 0x00 0x00 0x04 0x01 0x00 0x00 0x00 0x0c 0x04>;
+			#size-cells = <0x02>;
+			device_type = "pci";
+			interrupt-map-mask = <0x00 0x00 0x00 0x07>;
+			compatible = "pci-host-ecam-generic";
+			ranges = <0x1000000 0x00 0x00 0x8860 0x00 0x00 0x100000 0x3000000 0x00 0x1000000 0x8820 0x1000000 0x0f 0xff000000 0x43000000 0x10 0x00 0x8840 0x00 0x10 0x00 0x3000000 0x8e0e 0x00 0x8e0e 0x00 0x00 0x100000>;
+			msi-map = <0x00 0x18 0x30000 0x10000>;
+			#interrupt-cells = <0x01>;
+			#stream-id-cells = <0x01>;
+			reg = <0x8780 0x30000000 0x00 0x10000000>;
+			linux,pci-domain = <0x03>;
+			phandle = <0x8e>;
+			iommu-map = <0x00 0x1a 0x30000 0x10000>;
+			msi-parent = <0x18 0x10080>;
+		};
+
+		pci-console-nexus {
+			#address-cells = <0x02>;
+			memory-region = <0x15>;
+			#size-cells = <0x01>;
+			num-consoles = <0x07>;
+			skip-init;
+			compatible = "marvell,pci-console-nexus";
+			ranges = <0x00 0x00 0x00 0x20060100 0x4000 0x01 0x00 0x00 0x20064100 0x4000 0x02 0x00 0x00 0x20068100 0x4000 0x03 0x00 0x00 0x2006c100 0x4000 0x04 0x00 0x00 0x20070100 0x4000 0x05 0x00 0x00 0x20074100 0x4000 0x06 0x00 0x00 0x20078100 0x4000>;
+			status = "okay";
+			reg = <0x00 0x20060000 0x00 0x1c100>;
+
+			pci-console@2 {
+				tx-buffer-size = <0x3000>;
+				compatible = "marvell,pci-console";
+				status = "okay";
+				rx-buffer-size = <0xf80>;
+				reg = <0x02 0x00 0x4000>;
+			};
+
+			pci-console@0 {
+				tx-buffer-size = <0x3000>;
+				compatible = "marvell,pci-console";
+				status = "okay";
+				rx-buffer-size = <0xf80>;
+				reg = <0x00 0x00 0x4000>;
+			};
+
+			pci-console@5 {
+				tx-buffer-size = <0x3000>;
+				compatible = "marvell,pci-console";
+				status = "okay";
+				rx-buffer-size = <0xf80>;
+				reg = <0x05 0x00 0x4000>;
+			};
+
+			pci-console@3 {
+				tx-buffer-size = <0x3000>;
+				compatible = "marvell,pci-console";
+				status = "okay";
+				rx-buffer-size = <0xf80>;
+				reg = <0x03 0x00 0x4000>;
+			};
+
+			pci-console@1 {
+				tx-buffer-size = <0x3000>;
+				compatible = "marvell,pci-console";
+				status = "okay";
+				rx-buffer-size = <0xf80>;
+				reg = <0x01 0x00 0x4000>;
+			};
+
+			pci-console@6 {
+				tx-buffer-size = <0x3000>;
+				compatible = "marvell,pci-console";
+				status = "okay";
+				rx-buffer-size = <0xf80>;
+				reg = <0x06 0x00 0x4000>;
+			};
+
+			pci-console@4 {
+				tx-buffer-size = <0x3000>;
+				compatible = "marvell,pci-console";
+				status = "okay";
+				rx-buffer-size = <0xf80>;
+				reg = <0x04 0x00 0x4000>;
+			};
+		};
+
+		ioclk {
+			clock-output-names = "ioclk";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x2faf0800>;
+			compatible = "fixed-clock";
+			phandle = <0x64>;
+		};
+
+		pem0-bar4-mem@00000003f6c00000 {
+			iommus = <0x1a 0x41>;
+			memory-region = <0x21>;
+			compatible = "marvell,cn10k-pem0-bar4-mem";
+			reg = <0x03 0xf6c00000 0x00 0x4000000>;
+		};
+
+		ete2 {
+			clock-names = "apb_pclk";
+			clocks = <0x17>;
+			cpu = <0x04>;
+			compatible = "arm,embedded-trace-extension";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			phandle = <0x33>;
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x2f>;
+						phandle = <0x31>;
+					};
+				};
+			};
+		};
+
+		etf7@87a004710000 {
+			clock-names = "apb_pclk";
+			memory-region = <0x4e>;
+			clocks = <0x17>;
+			cpu = <0x09>;
+			compatible = "arm,coresight-tmc", "arm,primecell";
+			metadata-region = <0x00 0x00 0x00 0x00>;
+			reg = <0x87a0 0x4710000 0x00 0x1000>;
+			phandle = <0x52>;
+
+			in-ports {
+
+				port {
+
+					endpoint {
+						slave-mode;
+						remote-endpoint = <0x4f>;
+						phandle = <0x4d>;
+					};
+				};
+			};
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						remote-endpoint = <0x50>;
+						phandle = <0x5b>;
+					};
+				};
+			};
+		};
+	};
+
+	interrupt-controller@801000000000 {
+		#address-cells = <0x02>;
+		#redistributor-regions = <0x01>;
+		interrupts = <0x01 0x09 0x04>;
+		#size-cells = <0x02>;
+		compatible = "arm,gic-v3";
+		ranges;
+		#interrupt-cells = <0x03>;
+		reg = <0x8010 0x00 0x00 0x40000 0x8010 0x80000 0x00 0x600000 0x8010 0x680000 0x00 0x10000>;
+		phandle = <0x01>;
+		interrupt-controller;
+
+		gic-its@801000040000 {
+			msi-controller;
+			compatible = "arm,gic-v3-its";
+			reg = <0x8010 0x40000 0x00 0x40000>;
+			phandle = <0x18>;
+			numa-node-id = <0x00>;
+			#msi-cells = <0x01>;
+		};
+	};
+
+	signature {
+
+		key-dev {
+			required = "conf";
+			rsa,num-bits = <0x800>;
+			key-name-hint = "dev";
+			rsa,n0-inverse = <0xe34dadab>;
+			rsa,modulus = <0xc9bff5e6 0x60d51523 0x9a553667 0xa341c484 0x4bd352ad 0x5b3d078a 0x19d7e80c 0x1ede28ce 0x409061b5 0xa7f3871e 0x71307b7a 0x719a585e 0xd07febbb 0x6270c0b9 0x6127e435 0x2427e020 0x811f7ebc 0x59522542 0x8f7dc73c 0x681bf21c 0x3e4848bd 0xe5d184c6 0x630f188d 0x237451d3 0xfbb6454e 0x69d59c71 0xb88eb109 0x7f89f082 0xf01b7284 0xdef8c343 0xcff96b75 0xd957c637 0x95fc81de 0x8d3bc48d 0x4c0575f7 0xfe5da80a 0x667c61b5 0x97ca0df8 0x9e54c74 0x678f983c 0xbcd24561 0xe90fec13 0x343a23fa 0xef6f5943 0xa9bf696e 0xd00eba60 0x3e5c4987 0x7b459523 0xfef707ff 0x4fc21976 0xf88e474e 0xe252bd16 0x3ec667f4 0x480c3cee 0x73aef283 0x2f9296db 0x2a53ec37 0xc6c7ec80 0xfbb49de7 0xb9bbf00b 0x11a6a24 0xc5b9cd6f 0xacab004 0x61c81afd>;
+			rsa,exponent = <0x00 0x10001>;
+			algo = "sha256,rsa2048";
+			rsa,r-squared = <0x89ff95f2 0x851bb587 0xf73d9906 0x8a55ce4f 0x9b535633 0xd1b50060 0x519953a4 0xa6de89c3 0x4f93ceb6 0xd4845ab8 0x6a3bc081 0xf356d1da 0xedbf743c 0xa7296672 0x3dd7c1db 0x14859e3c 0x4d984c27 0x42998501 0x2b4556d5 0x7a8e7b1f 0x9f8681bc 0x966ff6fd 0x134f76f4 0x70c1dda7 0xe839ddfa 0x5af49741 0x3b6752b1 0x2d234f7e 0xf47602c2 0x7f4695da 0xd0254c2d 0xb3cea6f7 0xfed03fa5 0x2bcedae2 0x63c17224 0xf99d1673 0x5d074faf 0x2ca92fe 0xfd5f1b74 0x3c5d715b 0x761379aa 0x56237e26 0x723be51e 0xdf34595c 0xe9016c3b 0x4f50afe6 0x266a287d 0x5e855a8c 0xcd8b2745 0x772b92d 0xaaebc464 0x37da0b62 0x4efa5dea 0x5cc8e2f 0x8d9f0f5f 0x19f4d6e7 0xbda3191f 0x9cf275dd 0xe888c55a 0xe430449e 0x6f715cfe 0xd57a459f 0x6484c52a 0xca47b913>;
+		};
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x00 0x4000000 0x03 0xf2b00000>;
+		numa-node-id = <0x00>;
+	};
+
+	mmc_supply_1v8 {
+		regulator-max-microvolt = <0x1b7740>;
+		enable-active-high;
+		regulator-min-microvolt = <0x1b7740>;
+		regulator-name = "mmc_supply_1v8";
+		compatible = "regulator-fixed";
+		phandle = <0x1b>;
+	};
+
+	psci {
+		method = "smc";
+		compatible = "arm,psci-1.0";
+	};
+
+	uboot-smbios {
+
+		type19@0 {
+			array-handle = <0x600>;
+			ext-start-addrs = <0x00 0x4000000>;
+			part-width = <0x01>;
+			end-addr = <0xffffffff>;
+			start-addr = <0xffffffff>;
+			#ext-end-addr-cells = <0x02>;
+			#ext-start-addr-cells = <0x02>;
+			ext-end-addrs = <0x03 0xffffffff>;
+		};
+
+		type16 {
+			location = <0x03>;
+			#ext-max-capacity-cells = <0x02>;
+			mem-slots = <0x03>;
+			memerr-info = <0xfffe>;
+			max-capacity = <0x80000000>;
+			err-corr = <0x05>;
+			ext-max-capacitys = <0x300 0x00>;
+			use = <0x03>;
+		};
+
+		type7@3 {
+			cache-type = <0x05>;
+			socket = "Last Level Cache";
+			ecorr-type = <0x05>;
+			supported-sram = <0x28>;
+			installed-size = <0x8100>;
+			cache-config = <0x182>;
+			maxsize = <0x8100>;
+			cache-speed = <0x00>;
+			current-sram = <0x28>;
+			associativity = <0x08>;
+		};
+
+		type7@1 {
+			cache-type = <0x04>;
+			socket = "Internal L1D Cache";
+			ecorr-type = <0x05>;
+			supported-sram = <0x28>;
+			installed-size = <0x40>;
+			cache-config = <0x180>;
+			maxsize = <0x40>;
+			cache-speed = <0x00>;
+			current-sram = <0x28>;
+			associativity = <0x05>;
+		};
+
+		type32 {
+			boot-status = <0x00>;
+		};
+
+		type0 {
+			bios-chars-ext1 = <0x01>;
+			bios-chars = <0x10880 0x00>;
+			#bios-char-cells = <0x02>;
+			bios-chars-ext2 = <0x08>;
+		};
+
+		type3 {
+			manufacturer = "Marvell";
+			type = <0x17>;
+		};
+
+		type7@2 {
+			cache-type = <0x05>;
+			socket = "Internal L2 Unified Cache";
+			ecorr-type = <0x05>;
+			supported-sram = <0x28>;
+			installed-size = <0x400>;
+			cache-config = <0x181>;
+			maxsize = <0x400>;
+			cache-speed = <0x00>;
+			current-sram = <0x28>;
+			associativity = <0x07>;
+		};
+
+		type4@0 {
+			curspeed = <0x9c4>;
+			socket = "DPU";
+			external-clock = <0x00>;
+			maxspeed = <0x9c4>;
+			processor-upgrade = <0x06>;
+			serial-number = "Unknown                       ";
+			processor-family2 = <0x101>;
+			core-count = <0x08>;
+			part-number = "Unknown                       ";
+			core-enabled = <0x08>;
+			processor-id = <0x00>;
+			cpu-status = <0x41>;
+			thread-count = <0x08>;
+			processor-manufacturer = "Marvell";
+			asset-tag = "Unknown                       ";
+			processor-characteristics = <0xdc>;
+			processor-version = "A0";
+			voltage = <0x88>;
+			processor-type = <0x03>;
+			processor-family = <0xfe>;
+		};
+
+		type17@0 {
+			cache-sizes = <0xffffffff 0xffffffff>;
+			array-handle = <0x600>;
+			module-product-id = <0x31>;
+			#log-size-cells = <0x02>;
+			nonvol-size = <0x00>;
+			log-sizes = <0x04 0x00>;
+			manufacturer = "Unknown Manufacturer          ";
+			minimum_voltage = <0x44c>;
+			serial-number = "Unknown Serial                ";
+			speed = <0x15e0>;
+			maximum_voltage = <0x44c>;
+			configured_voltage = <0x44c>;
+			form-factor = <0x0d>;
+			device-loc = "DDR0";
+			mem-type = <0x22>;
+			device-set = <0x00>;
+			ext-size = <0x4000>;
+			part-number = "Unknown Part                  ";
+			module-manufacturer-id = <0x2c80>;
+			size = <0x4000>;
+			#cache-size-cells = <0x02>;
+			errinfo-handle = <0xfffe>;
+			vol-sizes = <0x04 0x00>;
+			configured-memory-speed = <0x15e0>;
+			data-width = <0x40>;
+			#vol-size-cells = <0x02>;
+			attributes = <0x01>;
+			total-width = <0x40>;
+		};
+
+		type1 {
+			manufacturer = "Marvell";
+			wakeup-type = <0x06>;
+			prod-name = "CN10K";
+		};
+
+		type7@0 {
+			cache-type = <0x03>;
+			socket = "Internal L1I Cache";
+			ecorr-type = <0x04>;
+			supported-sram = <0x28>;
+			installed-size = <0x40>;
+			cache-config = <0x180>;
+			maxsize = <0x40>;
+			cache-speed = <0x00>;
+			current-sram = <0x28>;
+			associativity = <0x05>;
+		};
+	};
+
+	vqmmc_supply_1v8 {
+		regulator-max-microvolt = <0x1b7740>;
+		enable-active-high;
+		regulator-min-microvolt = <0x1b7740>;
+		regulator-name = "vqmmc_supply_1v8";
+		startup-delay-us = <0x0a>;
+		compatible = "regulator-fixed";
+		phandle = <0x1c>;
+	};
+
+	l3-cache {
+		cache-size = <0x1000000>;
+		cache-level = <0x03>;
+		cache-sets = <0x4000>;
+		cache-unified;
+		compatible = "cache";
+		cache-line-size = <0x80>;
+		phandle = <0x0c>;
+		numa-node-id = <0x00>;
+	};
+
+	spe-pmu {
+		interrupts = <0x01 0x08 0x04>;
+		compatible = "arm,statistical-profiling-extension-v1";
+	};
+
+	octeontx_brd {
+		RESET-COUNT-ECP-WDOG = "0";
+		BOARD-MAC-ADDRESS-ID-NUM = "0x0";
+		DDR-DMC-MASK = "3";
+		BOARD-MAC-ADDRESS-NUM = "0x0";
+		RESET-COUNT-WARM = "0";
+		RESET-COUNT-SCP-WDOG = "0";
+		BOARD-MODEL = "cme102";
+		DDR-SPEED = "5600";
+		BOARD-REVISION = "unknown";
+		RESET-COUNT-MCP-WDOG = "0";
+		RESET-COUNT-COLD = "0";
+		SWITCH-RESET = "1";
+		BOARD-MAC-ADDRESS = "0x20fb7000000";
+		BOARD-SERIAL = "unknown";
+		RESET-COUNT-CORE-WDOG = "0";
+
+		firmware-layout {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+
+			bl2.bin@4c0000 {
+				customer-version = <0x00>;
+				tim-file-handle = <0x14>;
+				description = "bl2.bin";
+				time = "\v\v", "";
+				type = "firmware";
+				date = <0x7e9070a>;
+				arch = "arm64";
+				revision = <0xc180600>;
+				reg = <0x4c0000 0x80000>;
+				version = "0C.18.06 20250710-1111 00000000";
+				compression = "none";
+				flags = <0x00>;
+			};
+
+			npc_mkex-cn10xx.fw@860000 {
+				customer-version = <0x00>;
+				tim-file-handle = <0x100>;
+				description = "npc_mkex-cn10xx.fw";
+				time = <0x210000>;
+				type = "firmware";
+				date = <0x7e8061b>;
+				arch = "custom";
+				revision = <0x10f0000>;
+				reg = <0x860000 0x60000>;
+				version = "01.0F.00 20240627-0033 00000000";
+				compression = "none";
+				flags = <0x00>;
+			};
+
+			ecp_bl1.bin@d0000 {
+				customer-version = <0x00>;
+				tim-file-handle = <0x09>;
+				description = "ecp_bl1.bin";
+				time = <0x10140000>;
+				type = "firmware";
+				date = <0x7e80514>;
+				arch = "mips";
+				revision = <0xc180600>;
+				reg = <0xd0000 0x30000>;
+				version = "0C.18.06 20240520-1620 00000000";
+				compression = "none";
+				flags = <0x00>;
+			};
+
+			gserp-cn10xx.fw@490000 {
+				customer-version = <0x00>;
+				tim-file-handle = <0x100>;
+				description = "gserp-cn10xx.fw";
+				time = <0x210000>;
+				type = "firmware";
+				date = <0x7e8061b>;
+				arch = "custom";
+				revision = <0x1010d00>;
+				reg = <0x490000 0x30000>;
+				version = "01.01.0D 20240627-0033 00000000";
+				compression = "none";
+				flags = <0x00>;
+			};
+
+			mcp_bl1.bin@a0000 {
+				customer-version = <0x00>;
+				tim-file-handle = <0x0d>;
+				description = "mcp_bl1.bin";
+				time = <0x10140000>;
+				type = "firmware";
+				date = <0x7e80514>;
+				arch = "mips";
+				revision = <0xc180600>;
+				reg = <0xa0000 0x30000>;
+				version = "0C.18.06 20240520-1620 00000000";
+				compression = "none";
+				flags = <0x00>;
+			};
+
+			rom-script0.fw@20000 {
+				customer-version = <0x00>;
+				tim-file-handle = <0x04>;
+				description = "rom-script0.fw";
+				time = "\v\v", "";
+				type = "firmware";
+				date = <0x7e9070a>;
+				arch = "mips";
+				revision = <0xc180600>;
+				reg = <0x20000 0x20000>;
+				version = "0C.18.06 20250710-1111 00000000";
+				compression = "none";
+				flags = <0x00>;
+			};
+
+			u-boot-nodtb.bin@660000 {
+				customer-version = <0x00>;
+				tim-file-handle = <0x40>;
+				description = "u-boot-nodtb.bin";
+				time = "\v\v", "";
+				type = "firmware";
+				date = <0x7e9070a>;
+				arch = "arm64";
+				revision = <0xc180600>;
+				reg = <0x660000 0x200000>;
+				version = "0C.18.06 20250710-1111 00000000";
+				compression = "none";
+				flags = <0x00>;
+			};
+
+			scp_bl1.bin@40000 {
+				customer-version = <0x00>;
+				tim-file-handle = <0x03>;
+				description = "scp_bl1.bin";
+				time = <0x10140000>;
+				type = "firmware";
+				date = <0x7e80514>;
+				arch = "mips";
+				revision = <0xc180600>;
+				reg = <0x40000 0x60000>;
+				version = "0C.18.06 20240520-1620 00000000";
+				compression = "none";
+				flags = <0x00>;
+			};
+
+			gserm-cn10xx.fw@460000 {
+				customer-version = <0x00>;
+				tim-file-handle = <0x100>;
+				description = "gserm-cn10xx.fw";
+				time = <0x210000>;
+				type = "firmware";
+				date = <0x7e8061b>;
+				arch = "custom";
+				revision = <0x1010a00>;
+				reg = <0x460000 0x30000>;
+				version = "01.01.0A 20240627-0033 00000000";
+				compression = "none";
+				flags = <0x00>;
+			};
+
+			bl31.bin@540000 {
+				customer-version = <0x00>;
+				tim-file-handle = <0x17>;
+				description = "bl31.bin";
+				time = "\v\v", "";
+				type = "firmware";
+				date = <0x7e9070a>;
+				arch = "arm64";
+				revision = <0xc180600>;
+				reg = <0x540000 0x120000>;
+				version = "0C.18.06 20250710-1111 00000000";
+				compression = "none";
+				flags = <0x00>;
+			};
+
+			tim0@10000 {
+				customer-version = <0x00>;
+				tim-file-handle = <0x01>;
+				description = "tim0";
+				time = "\v\v", "";
+				root-tim-load = "scp";
+				root-tim-object = "scp_bl1.bin";
+				type = "firmware";
+				date = <0x7e9070a>;
+				revision = <0xc180600>;
+				reg = <0x10000 0x10000>;
+				version = "0C.18.06 20250710-1111 00000000";
+				compression = "none";
+				flags = <0x00>;
+			};
+
+			init.bin@100000 {
+				customer-version = <0x00>;
+				tim-file-handle = <0x11>;
+				description = "init.bin";
+				time = "\v\v", "";
+				type = "firmware";
+				date = <0x7e9070a>;
+				arch = "arm64";
+				revision = <0xc180600>;
+				reg = <0x100000 0x360000>;
+				version = "0C.18.06 20250710-1111 00000000";
+				compression = "none";
+				flags = <0x00>;
+			};
+		};
+	};
+
+	timer {
+		#address-cells = <0x02>;
+		interrupts = <0x01 0x0d 0x04 0x01 0x0e 0x04 0x01 0x0b 0x04 0x01 0x0a 0x04>;
+		#size-cells = <0x02>;
+		compatible = "marvell,octeontx2-timer", "arm,armv8-timer";
+		reg = <0x8020 0x00 0x00 0xf000000>;
+	};
+
+	aliases {
+		i2c3 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,3";
+		serial7 = "/soc@0/serial@87e02f000000";
+		i2c1 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,1";
+		spi0 = "/soc@0/spi@804000000000";
+		serial5 = "/soc@0/serial@87e02d000000";
+		serial3 = "/soc@0/serial@87e02b000000";
+		serial1 = "/soc@0/serial@87e029000000";
+		i2c2 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,2";
+		spi1 = "/soc@0/spi@805000000000";
+		serial6 = "/soc@0/serial@87e02e000000";
+		i2c0 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,0";
+		serial4 = "/soc@0/serial@87e02c000000";
+		phandle = <0x9e>;
+		serial2 = "/soc@0/serial@87e02a000000";
+		serial0 = "/soc@0/serial@87e028000000";
+	};
+
+	firmware {
+
+		optee {
+			method = "smc";
+			compatible = "linaro,optee-tz";
+			status = "okay";
+		};
+
+		sdei {
+			method = "smc";
+			compatible = "arm,sdei-1.0";
+		};
+
+		scmi {
+			shmem = <0x62>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			compatible = "arm,scmi";
+			mboxes = <0x61 0x00>;
+			mbox-names = "scp_ap";
+
+			protocol@15 {
+				#thermal-sensor-cells = <0x01>;
+				reg = <0x15>;
+				phandle = <0x9d>;
+			};
+
+			protocol@13 {
+				#clock-cells = <0x01>;
+				reg = <0x13>;
+				phandle = <0x0b>;
+			};
+
+			protocol@14 {
+				#clock-cells = <0x01>;
+				reg = <0x14>;
+				phandle = <0x9c>;
+			};
+		};
+	};
+
+	chosen {
+		u-boot,version = "2023.01-12.24.06-V1.0R2";
+		bootargs = "console=ttyAMA0,115200n8 earlycon=pl011,0x87e028000000 maxcpus=8 rootwait rw root=/dev/mmcblk0p1 coherent_pool=16M net.ifnames=0";
+		stdout-path = "/soc@0/serial@87e028000000";
+	};
+
+	pmu {
+		interrupts = <0x01 0x07 0x04>;
+		compatible = "arm,armv8-pmuv3";
+	};
+
+	cpus {
+		#address-cells = <0x02>;
+		#size-cells = <0x00>;
+
+		cpu@30000 {
+			d-cache-line-size = <0x40>;
+			clocks = <0x0b 0x03>;
+			i-cache-line-size = <0x40>;
+			device_type = "cpu";
+			compatible = "marvell,cn10670-cpu", "arm,armv8";
+			d-cache-size = <0x10000>;
+			next-level-cache = <0x0f>;
+			i-cache-size = <0x10000>;
+			reg = <0x00 0x30000>;
+			enable-method = "psci";
+			phandle = <0x05>;
+			d-cache-sets = <0x100>;
+			i-cache-sets = <0x100>;
+			numa-node-id = <0x00>;
+
+			l2-cache {
+				cache-size = <0x100000>;
+				cache-level = <0x02>;
+				cache-sets = <0x800>;
+				cache-unified;
+				compatible = "cache";
+				cache-line-size = <0x40>;
+				next-level-cache = <0x0c>;
+				phandle = <0x0f>;
+				numa-node-id = <0x00>;
+			};
+		};
+
+		cpu@70000 {
+			d-cache-line-size = <0x40>;
+			clocks = <0x0b 0x07>;
+			i-cache-line-size = <0x40>;
+			device_type = "cpu";
+			compatible = "marvell,cn10670-cpu", "arm,armv8";
+			d-cache-size = <0x10000>;
+			next-level-cache = <0x13>;
+			i-cache-size = <0x10000>;
+			reg = <0x00 0x70000>;
+			enable-method = "psci";
+			phandle = <0x09>;
+			d-cache-sets = <0x100>;
+			i-cache-sets = <0x100>;
+			numa-node-id = <0x00>;
+
+			l2-cache {
+				cache-size = <0x100000>;
+				cache-level = <0x02>;
+				cache-sets = <0x800>;
+				cache-unified;
+				compatible = "cache";
+				cache-line-size = <0x40>;
+				next-level-cache = <0x0c>;
+				phandle = <0x13>;
+				numa-node-id = <0x00>;
+			};
+		};
+
+		cpu@40000 {
+			d-cache-line-size = <0x40>;
+			clocks = <0x0b 0x04>;
+			i-cache-line-size = <0x40>;
+			device_type = "cpu";
+			compatible = "marvell,cn10670-cpu", "arm,armv8";
+			d-cache-size = <0x10000>;
+			next-level-cache = <0x10>;
+			i-cache-size = <0x10000>;
+			reg = <0x00 0x40000>;
+			enable-method = "psci";
+			phandle = <0x06>;
+			d-cache-sets = <0x100>;
+			i-cache-sets = <0x100>;
+			numa-node-id = <0x00>;
+
+			l2-cache {
+				cache-size = <0x100000>;
+				cache-level = <0x02>;
+				cache-sets = <0x800>;
+				cache-unified;
+				compatible = "cache";
+				cache-line-size = <0x40>;
+				next-level-cache = <0x0c>;
+				phandle = <0x10>;
+				numa-node-id = <0x00>;
+			};
+		};
+
+		cpu-map {
+
+			cluster0 {
+
+				core7 {
+					cpu = <0x09>;
+				};
+
+				core5 {
+					cpu = <0x07>;
+				};
+
+				core3 {
+					cpu = <0x05>;
+				};
+
+				core1 {
+					cpu = <0x03>;
+				};
+
+				core6 {
+					cpu = <0x08>;
+				};
+
+				core4 {
+					cpu = <0x06>;
+				};
+
+				core2 {
+					cpu = <0x04>;
+				};
+
+				core0 {
+					cpu = <0x02>;
+				};
+			};
+		};
+
+		cpu@10000 {
+			d-cache-line-size = <0x40>;
+			clocks = <0x0b 0x01>;
+			i-cache-line-size = <0x40>;
+			device_type = "cpu";
+			compatible = "marvell,cn10670-cpu", "arm,armv8";
+			d-cache-size = <0x10000>;
+			next-level-cache = <0x0d>;
+			i-cache-size = <0x10000>;
+			reg = <0x00 0x10000>;
+			enable-method = "psci";
+			phandle = <0x03>;
+			d-cache-sets = <0x100>;
+			i-cache-sets = <0x100>;
+			numa-node-id = <0x00>;
+
+			l2-cache {
+				cache-size = <0x100000>;
+				cache-level = <0x02>;
+				cache-sets = <0x800>;
+				cache-unified;
+				compatible = "cache";
+				cache-line-size = <0x40>;
+				next-level-cache = <0x0c>;
+				phandle = <0x0d>;
+				numa-node-id = <0x00>;
+			};
+		};
+
+		cpu@50000 {
+			d-cache-line-size = <0x40>;
+			clocks = <0x0b 0x05>;
+			i-cache-line-size = <0x40>;
+			device_type = "cpu";
+			compatible = "marvell,cn10670-cpu", "arm,armv8";
+			d-cache-size = <0x10000>;
+			next-level-cache = <0x11>;
+			i-cache-size = <0x10000>;
+			reg = <0x00 0x50000>;
+			enable-method = "psci";
+			phandle = <0x07>;
+			d-cache-sets = <0x100>;
+			i-cache-sets = <0x100>;
+			numa-node-id = <0x00>;
+
+			l2-cache {
+				cache-size = <0x100000>;
+				cache-level = <0x02>;
+				cache-sets = <0x800>;
+				cache-unified;
+				compatible = "cache";
+				cache-line-size = <0x40>;
+				next-level-cache = <0x0c>;
+				phandle = <0x11>;
+				numa-node-id = <0x00>;
+			};
+		};
+
+		cpu@0 {
+			d-cache-line-size = <0x40>;
+			clocks = <0x0b 0x00>;
+			i-cache-line-size = <0x40>;
+			device_type = "cpu";
+			compatible = "marvell,cn10670-cpu", "arm,armv8";
+			d-cache-size = <0x10000>;
+			next-level-cache = <0x0a>;
+			i-cache-size = <0x10000>;
+			reg = <0x00 0x00>;
+			enable-method = "psci";
+			phandle = <0x02>;
+			d-cache-sets = <0x100>;
+			i-cache-sets = <0x100>;
+			numa-node-id = <0x00>;
+
+			l2-cache {
+				cache-size = <0x100000>;
+				cache-level = <0x02>;
+				cache-sets = <0x800>;
+				cache-unified;
+				compatible = "cache";
+				cache-line-size = <0x40>;
+				next-level-cache = <0x0c>;
+				phandle = <0x0a>;
+				numa-node-id = <0x00>;
+			};
+		};
+
+		cpu@20000 {
+			d-cache-line-size = <0x40>;
+			clocks = <0x0b 0x02>;
+			i-cache-line-size = <0x40>;
+			device_type = "cpu";
+			compatible = "marvell,cn10670-cpu", "arm,armv8";
+			d-cache-size = <0x10000>;
+			next-level-cache = <0x0e>;
+			i-cache-size = <0x10000>;
+			reg = <0x00 0x20000>;
+			enable-method = "psci";
+			phandle = <0x04>;
+			d-cache-sets = <0x100>;
+			i-cache-sets = <0x100>;
+			numa-node-id = <0x00>;
+
+			l2-cache {
+				cache-size = <0x100000>;
+				cache-level = <0x02>;
+				cache-sets = <0x800>;
+				cache-unified;
+				compatible = "cache";
+				cache-line-size = <0x40>;
+				next-level-cache = <0x0c>;
+				phandle = <0x0e>;
+				numa-node-id = <0x00>;
+			};
+		};
+
+		cpu@60000 {
+			d-cache-line-size = <0x40>;
+			clocks = <0x0b 0x06>;
+			i-cache-line-size = <0x40>;
+			device_type = "cpu";
+			compatible = "marvell,cn10670-cpu", "arm,armv8";
+			d-cache-size = <0x10000>;
+			next-level-cache = <0x12>;
+			i-cache-size = <0x10000>;
+			reg = <0x00 0x60000>;
+			enable-method = "psci";
+			phandle = <0x08>;
+			d-cache-sets = <0x100>;
+			i-cache-sets = <0x100>;
+			numa-node-id = <0x00>;
+
+			l2-cache {
+				cache-size = <0x100000>;
+				cache-level = <0x02>;
+				cache-sets = <0x800>;
+				cache-unified;
+				compatible = "cache";
+				cache-line-size = <0x40>;
+				next-level-cache = <0x0c>;
+				phandle = <0x12>;
+				numa-node-id = <0x00>;
+			};
+		};
+	};
+
+	__symbols__ {
+		spi_7_0 = "/soc@0/spi@805000000000";
+		static_funnel_in3 = "/soc@0/st_funnel/in-ports/port@3/endpoint";
+		gic0 = "/interrupt-controller@801000000000";
+		ete3_out = "/soc@0/ete3/out-ports/port/endpoint";
+		i2c_24_1 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,1";
+		ethernetC7 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@2/sgmii@23";
+		ete7_out = "/soc@0/ete7/out-ports/port/endpoint";
+		etf0 = "/soc@0/etf0@87a004010000";
+		pem1 = "/soc@0/pci@878040000000";
+		pem0_mem_reserved = "/reserved-memory/pem0-rsvd-mem@0000000000000000";
+		ete0 = "/soc@0/ete0";
+		etf6_in = "/soc@0/etf6@87a004610000/in-ports/port/endpoint";
+		etf0_out = "/soc@0/etf0@87a004010000/out-ports/port/endpoint";
+		static_funnel_in1 = "/soc@0/st_funnel/in-ports/port@1/endpoint";
+		sclk = "/soc@0/sclk";
+		etf3_in = "/soc@0/etf3@87a004310000/in-ports/port/endpoint";
+		etf1_trace = "/reserved-memory/etf1_trace@0";
+		etf4_out = "/soc@0/etf4@87a004410000/out-ports/port/endpoint";
+		etf0_in = "/soc@0/etf0@87a004010000/in-ports/port/endpoint";
+		ethernetC5 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@2/sgmii@21";
+		mrml_bridge = "/soc@0/pci@878000000000/mrml-bridge0@1,0";
+		rpm_1 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@1";
+		uaa6 = "/soc@0/serial@87e02e000000";
+		ecam1 = "/soc@0/pci@878010000000";
+		L2_20000 = "/cpus/cpu@20000/l2-cache";
+		i2c_24_8 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,8";
+		refclkuaa = "/soc@0/refclkuaa";
+		console_reserved = "/reserved-memory/pci-console-nexus";
+		etf7 = "/soc@0/etf7@87a004710000";
+		etf5_trace = "/reserved-memory/etf5_trace@0";
+		L2_60000 = "/cpus/cpu@60000/l2-cache";
+		ethernetC3 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@2/10g@23";
+		mmc_supply_1v8 = "/mmc_supply_1v8";
+		ete0_out = "/soc@0/ete0/out-ports/port/endpoint";
+		ete7 = "/soc@0/ete7";
+		CPU6 = "/cpus/cpu@60000";
+		uaa4 = "/soc@0/serial@87e02c000000";
+		firmware_flash0 = "/soc@0/spi@804000000000/flash@0";
+		ete4_out = "/soc@0/ete4/out-ports/port/endpoint";
+		i2c_24_6 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,6";
+		ttymem = "/soc@0/ttymem";
+		i2c_24_10 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,10";
+		spi_6_0 = "/soc@0/spi@804000000000";
+		scmi_clk = "/firmware/scmi/protocol@14";
+		etf5 = "/soc@0/etf5@87a004510000";
+		ethernetC1 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@2/10g@21";
+		mailbox = "/soc@0/pci@878000000000/mailbox@28,0";
+		ete5 = "/soc@0/ete5";
+		etf1_out = "/soc@0/etf1@87a004110000/out-ports/port/endpoint";
+		CPU4 = "/cpus/cpu@40000";
+		ethernetB1 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@1/sgmii@10";
+		uaa2 = "/soc@0/serial@87e02a000000";
+		static_funnel_in6 = "/soc@0/st_funnel/in-ports/port@6/endpoint";
+		etf5_out = "/soc@0/etf5@87a004510000/out-ports/port/endpoint";
+		etf2_trace = "/reserved-memory/etf2_trace@0";
+		i2c_24_4 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,4";
+		shared_etr_in = "/soc@0/sh_etr@87a100060000/in-ports/port/endpoint";
+		etf3 = "/soc@0/etf3@87a004310000";
+		fwlogmem = "/reserved-memory/fwlogs@0";
+		mdio1 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/mdio-nexus@1,3/mdio1@87e005003880";
+		pem4 = "/soc@0/pci@878070000000";
+		static_funnel_out = "/soc@0/st_funnel/out-ports/port/endpoint";
+		etf5_in = "/soc@0/etf5@87a004510000/in-ports/port/endpoint";
+		ete3 = "/soc@0/ete3";
+		mmc = "/soc@0/sdhci@824000000000";
+		CPU2 = "/cpus/cpu@20000";
+		data_flash0 = "/soc@0/spi@805000000000/flash@0";
+		etf2_in = "/soc@0/etf2@87a004210000/in-ports/port/endpoint";
+		L2_30000 = "/cpus/cpu@30000/l2-cache";
+		uaa0 = "/soc@0/serial@87e028000000";
+		static_funnel_in4 = "/soc@0/st_funnel/in-ports/port@4/endpoint";
+		phy1512_0 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/mdio-nexus@1,3/mdio0@87e005003800/phy-88e1512@0";
+		scp_to_cpu = "/soc@0/sram@36,0/scp-shmem@0";
+		vqmmc_supply_1v8 = "/vqmmc_supply_1v8";
+		L2_70000 = "/cpus/cpu@70000/l2-cache";
+		i2c_24_2 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,2";
+		etf6_trace = "/reserved-memory/etf6_trace@0";
+		ete1_out = "/soc@0/ete1/out-ports/port/endpoint";
+		etf1 = "/soc@0/etf1@87a004110000";
+		pem2 = "/soc@0/pci@878050000000";
+		smmu0 = "/soc@0/smmu@830000000000";
+		its = "/interrupt-controller@801000000000/gic-its@801000040000";
+		ete1 = "/soc@0/ete1";
+		ete5_out = "/soc@0/ete5/out-ports/port/endpoint";
+		CPU0 = "/cpus/cpu@0";
+		static_funnel_in2 = "/soc@0/st_funnel/in-ports/port@2/endpoint";
+		gpio_17_0 = "/soc@0/pci@878000000000/gpio0@17,0";
+		i2c_24_0 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,0";
+		ethernetC6 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@2/sgmii@22";
+		sdmclk = "/soc@0/sdmclk";
+		etf2_out = "/soc@0/etf2@87a004210000/out-ports/port/endpoint";
+		pem0 = "/soc@0/pci@878030000000";
+		rpm_2 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@2";
+		soc_0 = "/soc@0";
+		uaa7 = "/soc@0/serial@87e02f000000";
+		ecam2 = "/soc@0/pci@878020000000";
+		etf6_out = "/soc@0/etf6@87a004610000/out-ports/port/endpoint";
+		static_funnel_in0 = "/soc@0/st_funnel/in-ports/port@0/endpoint";
+		scmi_sensors0 = "/firmware/scmi/protocol@15";
+		i2c_24_9 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,9";
+		etf3_trace = "/reserved-memory/etf3_trace@0";
+		aliases = "/aliases";
+		ethernetC4 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@2/sgmii@20";
+		CPU7 = "/cpus/cpu@70000";
+		L2_40000 = "/cpus/cpu@40000/l2-cache";
+		rpm_0 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@0";
+		uaa5 = "/soc@0/serial@87e02d000000";
+		ecam0 = "/soc@0/pci@878000000000";
+		L2_0 = "/cpus/cpu@0/l2-cache";
+		firmware_flash1 = "/soc@0/spi@804000000000/flash@1";
+		etf7_in = "/soc@0/etf7@87a004710000/in-ports/port/endpoint";
+		i2c_24_7 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,7";
+		shared_etf_in = "/soc@0/sh_etf@87a100050000/in-ports/port/endpoint";
+		i2c_24_11 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,11";
+		ete2_out = "/soc@0/ete2/out-ports/port/endpoint";
+		etf4_in = "/soc@0/etf4@87a004410000/in-ports/port/endpoint";
+		etf6 = "/soc@0/etf6@87a004610000";
+		etf7_trace = "/reserved-memory/etf7_trace@0";
+		scmi_dvfs = "/firmware/scmi/protocol@13";
+		ethernetC2 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@2/10g@22";
+		etf1_in = "/soc@0/etf1@87a004110000/in-ports/port/endpoint";
+		ete6_out = "/soc@0/ete6/out-ports/port/endpoint";
+		ete6 = "/soc@0/ete6";
+		CPU5 = "/cpus/cpu@50000";
+		uaa3 = "/soc@0/serial@87e02b000000";
+		static_funnel_in7 = "/soc@0/st_funnel/in-ports/port@7/endpoint";
+		etf0_trace = "/reserved-memory/etf0_trace@0";
+		sh_etr = "/soc@0/sh_etr@87a100060000";
+		i2c_24_5 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,5";
+		etf3_out = "/soc@0/etf3@87a004310000/out-ports/port/endpoint";
+		etf4 = "/soc@0/etf4@87a004410000";
+		pem5 = "/soc@0/pci@878080000000";
+		cpu_scp_lpri = "/soc@0/sram@26,0/scp-shmem@0";
+		ethernetC0 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@2/10g@20";
+		ghes_hest_reserved = "/reserved-memory/ghes-hest@0000000000000000";
+		coresight_reserved = "/reserved-memory/coresight-presrv@0";
+		ete4 = "/soc@0/ete4";
+		etf7_out = "/soc@0/etf7@87a004710000/out-ports/port/endpoint";
+		CPU3 = "/cpus/cpu@30000";
+		data_flash1 = "/soc@0/spi@805000000000/flash@1";
+		ethernetB0 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@1/10g@10";
+		uaa1 = "/soc@0/serial@87e029000000";
+		static_funnel_in5 = "/soc@0/st_funnel/in-ports/port@5/endpoint";
+		L2_10000 = "/cpus/cpu@10000/l2-cache";
+		ethernetA0 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/rpm@0/sgmii@00";
+		octeontx2_L3 = "/l3-cache";
+		i2c_24_3 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/i2c@24,3";
+		etf4_trace = "/reserved-memory/etf4_trace@0";
+		etf2 = "/soc@0/etf2@87a004210000";
+		bootcmd = "/soc@0/pci-bootcmd@0x027ff000";
+		mdio0 = "/soc@0/pci@878000000000/mrml-bridge0@1,0/mdio-nexus@1,3/mdio0@87e005003800";
+		pem3 = "/soc@0/pci@878060000000";
+		L2_50000 = "/cpus/cpu@50000/l2-cache";
+		shared_etf_out = "/soc@0/sh_etf@87a100050000/out-ports/port/endpoint";
+		ioclk = "/soc@0/ioclk";
+		ete2 = "/soc@0/ete2";
+		CPU1 = "/cpus/cpu@10000";
+	};
+
+	tad_pmu {
+		marvell,tad-cnt = <0x10>;
+		marvell,tad-pmu-page-size = <0x1000>;
+		marvell,tad-page-size = <0x1000000>;
+		compatible = "marvell,cn10k-tad-pmu";
+		reg = <0x87e2 0x80000000 0x00 0x10000000>;
+	};
+
+	reserved-memory {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+
+		ramoops@3ff000000 {
+			record-size = <0x1000>;
+			pmsg-size = <0xffb000>;
+			compatible = "ramoops";
+			console-size = <0x1000>;
+			reg = <0x03 0xff000000 0x00 0x1000000>;
+			no-map;
+			ftrace-size = <0x1000>;
+		};
+
+		ghes-hest@00000003faf00000 {
+			compatible = "marvell";
+			reg = <0x03 0xfaf00000 0x00 0x100000>;
+			phandle = <0x22>;
+			no-map;
+		};
+
+		pem0-rsvd-mem@00000003f6b00000 {
+			compatible = "marvell";
+			reg = <0x03 0xf6b00000 0x00 0x4400000>;
+			phandle = <0x21>;
+			no-map;
+		};
+
+		pci-console-nexus {
+			compatible = "marvell,pci-console-nexus-memory";
+			reg = <0x00 0x20060000 0x00 0x1c100>;
+			phandle = <0x15>;
+			no-map;
+		};
+	};
+};

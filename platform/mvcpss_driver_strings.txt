@@ -1,0 +1,30 @@
+3%s: Fail to find PCI device
+3%s: Fail to find PCI device %d:%d:%d.%d
+acpi_device_id
+author=Yuval Shaia <yshaia@marvell.com>
+block_device
+clock_event_device
+CnM Device ID Register
+description=Marvell's CPSS kernel module
+device
+DEVICE_COUNT_RESOURCE
+device_create
+Device created, major %d, minor %d
+device_destroy
+Device destroyed, major %d, minor %d
+device_dma_parameters
+device_driver
+device_get_match_data
+device.h
+device_is_available
+device_node
+device_private
+devices
+device_type
+Fail to enable PCI device, aborting.
+f_version
+i_devices
+./include/linux/device
+i_version
+MEMORY_DEVICE_FS_DAX
+MEMORY_DEVICE_GENERIC

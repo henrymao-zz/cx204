@@ -1,0 +1,2453 @@
+[
+    {
+        "Id": "6a1e7df8db608549fbf9a57df02306b29a1f9bb57355a302e54bc7847a5c1fd4",
+        "Created": "2026-11-26T10:48:57.16764784Z",
+        "Path": "/usr/bin/docker-lldp-init.sh",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 6630,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-07T23:31:41.50814668Z",
+            "FinishedAt": "2026-12-07T23:02:21.77014252Z"
+        },
+        "Image": "sha256:3e1be285d8bb702d62e3a1806469a92fffb9dec3ff99ed61bf981e727f4aa7e6",
+        "ResolvConfPath": "/var/lib/docker/containers/6a1e7df8db608549fbf9a57df02306b29a1f9bb57355a302e54bc7847a5c1fd4/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/6a1e7df8db608549fbf9a57df02306b29a1f9bb57355a302e54bc7847a5c1fd4/hostname",
+        "HostsPath": "/var/lib/docker/containers/6a1e7df8db608549fbf9a57df02306b29a1f9bb57355a302e54bc7847a5c1fd4/hosts",
+        "LogPath": "/var/lib/docker/containers/6a1e7df8db608549fbf9a57df02306b29a1f9bb57355a302e54bc7847a5c1fd4/6a1e7df8db608549fbf9a57df02306b29a1f9bb57355a302e54bc7847a5c1fd4-json.log",
+        "Name": "/lldp",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/:/usr/share/sonic/hwsku:ro",
+                "/etc/sonic:/etc/sonic:ro",
+                "/var/run/redis:/var/run/redis:rw",
+                "/usr/share/zoneinfo:/usr/share/zoneinfo:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0:/usr/share/sonic/platform:ro"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "2M"
+                }
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "shareable",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": true,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "Tmpfs": {
+                "/tmp": "",
+                "/var/tmp": ""
+            },
+            "UTSMode": "host",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": null,
+            "ReadonlyPaths": null
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/8aa340109dd6d09f44592ddc654583882314f911e8a947f9c3cfd97ada63fee3-init/diff:/var/lib/docker/overlay2/f8e08be62f184a32bc4e3836e5cb4d3205af1a755b440c094202015916179ba3/diff:/var/lib/docker/overlay2/a7e019c1ffa1c152209e73da909057784f8c58fc48e836aeb21fb39665c8c175/diff:/var/lib/docker/overlay2/1ee71919e3708f247ac4e844e81156c72e1d9dfac4b35fd4c23fdef6e72565e3/diff:/var/lib/docker/overlay2/acce5da85e8e08848ff0ca70cf888e3ff42119114000d383df01a0939ebbc1a6/diff",
+                "MergedDir": "/var/lib/docker/overlay2/8aa340109dd6d09f44592ddc654583882314f911e8a947f9c3cfd97ada63fee3/merged",
+                "UpperDir": "/var/lib/docker/overlay2/8aa340109dd6d09f44592ddc654583882314f911e8a947f9c3cfd97ada63fee3/diff",
+                "WorkDir": "/var/lib/docker/overlay2/8aa340109dd6d09f44592ddc654583882314f911e8a947f9c3cfd97ada63fee3/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0",
+                "Destination": "/usr/share/sonic/platform",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/zoneinfo",
+                "Destination": "/usr/share/zoneinfo",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/redis",
+                "Destination": "/var/run/redis",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/etc/sonic",
+                "Destination": "/etc/sonic",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S",
+                "Destination": "/usr/share/sonic/hwsku",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "sonic",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive"
+            ],
+            "Cmd": null,
+            "Image": "docker-lldp-sv2:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/usr/bin/docker-lldp-init.sh"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "Tag": "V5.2R018P02-20261117.222917"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "5f55f1e9b9c78aee3038d982f5240bfcb99356a166b2ff7b9704810f8de950c4",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {},
+            "SandboxKey": "/var/run/docker/netns/default",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "3415c0ea9b547a5a8c1c08b4ee451eaa9a6af92b77230fae82c483c7d7f6367f",
+                    "EndpointID": "8e120c52d3a2a3a69a997b442b00388923cd249bceda1d142dd61e524c8a0dd4",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "",
+                    "DriverOpts": null
+                }
+            }
+        }
+    },
+    {
+        "Id": "e2c643cc846880650a58d79e4cb93dfcbce44668acb135a440adb3d35419b815",
+        "Created": "2026-11-26T10:48:56.37292496Z",
+        "Path": "/usr/bin/docker_init.sh",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 6691,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-07T23:31:42.68511256Z",
+            "FinishedAt": "2026-12-07T23:02:22.28079024Z"
+        },
+        "Image": "sha256:b3480ab04647221cfe13bb7741258e7d9bdc1bf1146bdc9a7b5557679c17772b",
+        "ResolvConfPath": "/var/lib/docker/containers/e2c643cc846880650a58d79e4cb93dfcbce44668acb135a440adb3d35419b815/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/e2c643cc846880650a58d79e4cb93dfcbce44668acb135a440adb3d35419b815/hostname",
+        "HostsPath": "/var/lib/docker/containers/e2c643cc846880650a58d79e4cb93dfcbce44668acb135a440adb3d35419b815/hosts",
+        "LogPath": "/var/lib/docker/containers/e2c643cc846880650a58d79e4cb93dfcbce44668acb135a440adb3d35419b815/e2c643cc846880650a58d79e4cb93dfcbce44668acb135a440adb3d35419b815-json.log",
+        "Name": "/dhcp_relay",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/etc/sonic:/etc/sonic:ro",
+                "/var/run/redis:/var/run/redis:rw",
+                "/usr/share/zoneinfo:/usr/share/zoneinfo:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0:/usr/share/sonic/platform:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/:/usr/share/sonic/hwsku:ro"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "2M"
+                }
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "shareable",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": true,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "Tmpfs": {
+                "/tmp": "",
+                "/var/tmp": ""
+            },
+            "UTSMode": "host",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": null,
+            "ReadonlyPaths": null
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/9d5deac2e4ec5fabe478d7540a08f17950689ad785d136bd8215fb04e1bed2f6-init/diff:/var/lib/docker/overlay2/d4cfd14f92c8114864987529023a41237bd5759767cb010e1246e1888522cf4a/diff:/var/lib/docker/overlay2/a7e019c1ffa1c152209e73da909057784f8c58fc48e836aeb21fb39665c8c175/diff:/var/lib/docker/overlay2/1ee71919e3708f247ac4e844e81156c72e1d9dfac4b35fd4c23fdef6e72565e3/diff:/var/lib/docker/overlay2/acce5da85e8e08848ff0ca70cf888e3ff42119114000d383df01a0939ebbc1a6/diff",
+                "MergedDir": "/var/lib/docker/overlay2/9d5deac2e4ec5fabe478d7540a08f17950689ad785d136bd8215fb04e1bed2f6/merged",
+                "UpperDir": "/var/lib/docker/overlay2/9d5deac2e4ec5fabe478d7540a08f17950689ad785d136bd8215fb04e1bed2f6/diff",
+                "WorkDir": "/var/lib/docker/overlay2/9d5deac2e4ec5fabe478d7540a08f17950689ad785d136bd8215fb04e1bed2f6/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/etc/sonic",
+                "Destination": "/etc/sonic",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S",
+                "Destination": "/usr/share/sonic/hwsku",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0",
+                "Destination": "/usr/share/sonic/platform",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/zoneinfo",
+                "Destination": "/usr/share/zoneinfo",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/redis",
+                "Destination": "/var/run/redis",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "sonic",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive"
+            ],
+            "Cmd": null,
+            "Image": "docker-dhcp-relay:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/usr/bin/docker_init.sh"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "Tag": "V5.2R018-20261008.134233"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "9938d0099021e25272314cdef06722837d3024c641407f06671105a489e71598",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {},
+            "SandboxKey": "/var/run/docker/netns/default",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "3415c0ea9b547a5a8c1c08b4ee451eaa9a6af92b77230fae82c483c7d7f6367f",
+                    "EndpointID": "ebcf91f34155a508fc0851b3abf2c063b59a9a75fbda782bd5e6d892e4a87c44",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "",
+                    "DriverOpts": null
+                }
+            }
+        }
+    },
+    {
+        "Id": "62557632a55665d1bd4665e051a7194d79b61e1ae7197948ec8d9d40dabe19bf",
+        "Created": "2026-11-26T10:48:56.26809388Z",
+        "Path": "/usr/bin/supervisord",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 6512,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-07T23:31:37.37230812Z",
+            "FinishedAt": "2026-12-07T23:02:18.2940206Z"
+        },
+        "Image": "sha256:52180414031e1a04dfeb9871d816d4c28c6a1ef09316d9555e25c8b9987f36f2",
+        "ResolvConfPath": "/var/lib/docker/containers/62557632a55665d1bd4665e051a7194d79b61e1ae7197948ec8d9d40dabe19bf/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/62557632a55665d1bd4665e051a7194d79b61e1ae7197948ec8d9d40dabe19bf/hostname",
+        "HostsPath": "/var/lib/docker/containers/62557632a55665d1bd4665e051a7194d79b61e1ae7197948ec8d9d40dabe19bf/hosts",
+        "LogPath": "/var/lib/docker/containers/62557632a55665d1bd4665e051a7194d79b61e1ae7197948ec8d9d40dabe19bf/62557632a55665d1bd4665e051a7194d79b61e1ae7197948ec8d9d40dabe19bf-json.log",
+        "Name": "/proxy",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/etc/sonic:/etc/sonic:ro",
+                "/var/run/redis:/var/run/redis:rw",
+                "/usr/share/zoneinfo:/usr/share/zoneinfo:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0:/usr/share/sonic/platform:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/:/usr/share/sonic/hwsku:ro"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "2M"
+                }
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "shareable",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": true,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "Tmpfs": {
+                "/tmp": "",
+                "/var/tmp": ""
+            },
+            "UTSMode": "host",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": null,
+            "ReadonlyPaths": null
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/fee92b9be0325bf44bc576d5f09c7ef96fe0f4974bd60604560b24b095842fda-init/diff:/var/lib/docker/overlay2/74f67e1b1ae356ac7d1afb02732d449d72fa112272930497ad07df5e770472ec/diff:/var/lib/docker/overlay2/a7e019c1ffa1c152209e73da909057784f8c58fc48e836aeb21fb39665c8c175/diff:/var/lib/docker/overlay2/1ee71919e3708f247ac4e844e81156c72e1d9dfac4b35fd4c23fdef6e72565e3/diff:/var/lib/docker/overlay2/acce5da85e8e08848ff0ca70cf888e3ff42119114000d383df01a0939ebbc1a6/diff",
+                "MergedDir": "/var/lib/docker/overlay2/fee92b9be0325bf44bc576d5f09c7ef96fe0f4974bd60604560b24b095842fda/merged",
+                "UpperDir": "/var/lib/docker/overlay2/fee92b9be0325bf44bc576d5f09c7ef96fe0f4974bd60604560b24b095842fda/diff",
+                "WorkDir": "/var/lib/docker/overlay2/fee92b9be0325bf44bc576d5f09c7ef96fe0f4974bd60604560b24b095842fda/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/etc/sonic",
+                "Destination": "/etc/sonic",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S",
+                "Destination": "/usr/share/sonic/hwsku",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0",
+                "Destination": "/usr/share/sonic/platform",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/zoneinfo",
+                "Destination": "/usr/share/zoneinfo",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/redis",
+                "Destination": "/var/run/redis",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "sonic",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive"
+            ],
+            "Cmd": null,
+            "Image": "docker-neighbor-proxy:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/usr/bin/supervisord"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "Tag": "V5.2R018P02-20261117.222917"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "e6b68a860b4891e89bc167b354fd7dd0c4c41c72cbbc08803330ec2de9698054",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {},
+            "SandboxKey": "/var/run/docker/netns/default",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "3415c0ea9b547a5a8c1c08b4ee451eaa9a6af92b77230fae82c483c7d7f6367f",
+                    "EndpointID": "4f301e67e1f367934dd1f352e21a680857810f2dc24852b2e41f743e12a26563",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "",
+                    "DriverOpts": null
+                }
+            }
+        }
+    },
+    {
+        "Id": "8529ea51f025431477b8d26fb7f3298b67c897835eef3a025820633f9bd09df6",
+        "Created": "2026-11-26T10:48:54.32801868Z",
+        "Path": "/usr/bin/supervisord",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 6683,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-07T23:31:42.8955732Z",
+            "FinishedAt": "2026-12-07T23:02:18.32644308Z"
+        },
+        "Image": "sha256:ae2a6888b6dfa795159331dcac952c6b74d12ad3fbc63977457359669f2d684d",
+        "ResolvConfPath": "/var/lib/docker/containers/8529ea51f025431477b8d26fb7f3298b67c897835eef3a025820633f9bd09df6/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/8529ea51f025431477b8d26fb7f3298b67c897835eef3a025820633f9bd09df6/hostname",
+        "HostsPath": "/var/lib/docker/containers/8529ea51f025431477b8d26fb7f3298b67c897835eef3a025820633f9bd09df6/hosts",
+        "LogPath": "/var/lib/docker/containers/8529ea51f025431477b8d26fb7f3298b67c897835eef3a025820633f9bd09df6/8529ea51f025431477b8d26fb7f3298b67c897835eef3a025820633f9bd09df6-json.log",
+        "Name": "/slad",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/etc/sonic:/etc/sonic:ro",
+                "/var/run/redis:/var/run/redis:rw",
+                "/usr/share/zoneinfo:/usr/share/zoneinfo:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0:/usr/share/sonic/platform:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/:/usr/share/sonic/hwsku:ro",
+                "/var/run/sla-user-define:/var/run/sla-user-define:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "2M"
+                }
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "shareable",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": true,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "Tmpfs": {
+                "/tmp": "",
+                "/var/tmp": ""
+            },
+            "UTSMode": "host",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": null,
+            "ReadonlyPaths": null
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/f510ab4855546b97483e9ecba8e0ce80e03d153fc004affb1feb5ad823326c53-init/diff:/var/lib/docker/overlay2/ad0ab4f4cffa54e7dd8eb9c5e1ad3428739f56d2f7b6a641ea7461e1132fb207/diff:/var/lib/docker/overlay2/a7e019c1ffa1c152209e73da909057784f8c58fc48e836aeb21fb39665c8c175/diff:/var/lib/docker/overlay2/1ee71919e3708f247ac4e844e81156c72e1d9dfac4b35fd4c23fdef6e72565e3/diff:/var/lib/docker/overlay2/acce5da85e8e08848ff0ca70cf888e3ff42119114000d383df01a0939ebbc1a6/diff",
+                "MergedDir": "/var/lib/docker/overlay2/f510ab4855546b97483e9ecba8e0ce80e03d153fc004affb1feb5ad823326c53/merged",
+                "UpperDir": "/var/lib/docker/overlay2/f510ab4855546b97483e9ecba8e0ce80e03d153fc004affb1feb5ad823326c53/diff",
+                "WorkDir": "/var/lib/docker/overlay2/f510ab4855546b97483e9ecba8e0ce80e03d153fc004affb1feb5ad823326c53/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0",
+                "Destination": "/usr/share/sonic/platform",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/zoneinfo",
+                "Destination": "/usr/share/zoneinfo",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/redis",
+                "Destination": "/var/run/redis",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/sla-user-define",
+                "Destination": "/var/run/sla-user-define",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/etc/sonic",
+                "Destination": "/etc/sonic",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S",
+                "Destination": "/usr/share/sonic/hwsku",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "sonic",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive"
+            ],
+            "Cmd": null,
+            "Image": "docker-slad:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/usr/bin/supervisord"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "Tag": "V5.2R018P02-20261117.222917"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "472a8cfbe48937da04a729fedc1e036a0deb32ea9fec0f76de21d4d2126d6b54",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {},
+            "SandboxKey": "/var/run/docker/netns/default",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "3415c0ea9b547a5a8c1c08b4ee451eaa9a6af92b77230fae82c483c7d7f6367f",
+                    "EndpointID": "77b3d1e1231a72ad2d66ae03965076a94825760639ca6f82fc14963508b6404b",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "",
+                    "DriverOpts": null
+                }
+            }
+        }
+    },
+    {
+        "Id": "0c1c095d3aaa99ca2ea640fdad261bc9856c0a773e2140ba03495996895d001c",
+        "Created": "2016-11-03T17:18:34.84054124Z",
+        "Path": "/usr/bin/docker_init.sh",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 4699,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-07T23:30:07.56329096Z",
+            "FinishedAt": "2026-12-07T23:02:26.80562708Z"
+        },
+        "Image": "sha256:720a4667e03177fe2b293ec33ac09b5ae21e1b380889f0b7478cabb2fe343f7a",
+        "ResolvConfPath": "/var/lib/docker/containers/0c1c095d3aaa99ca2ea640fdad261bc9856c0a773e2140ba03495996895d001c/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/0c1c095d3aaa99ca2ea640fdad261bc9856c0a773e2140ba03495996895d001c/hostname",
+        "HostsPath": "/var/lib/docker/containers/0c1c095d3aaa99ca2ea640fdad261bc9856c0a773e2140ba03495996895d001c/hosts",
+        "LogPath": "/var/lib/docker/containers/0c1c095d3aaa99ca2ea640fdad261bc9856c0a773e2140ba03495996895d001c/0c1c095d3aaa99ca2ea640fdad261bc9856c0a773e2140ba03495996895d001c-json.log",
+        "Name": "/pmon",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/var/cache/sonic:/var/cache/sonic:rw",
+                "/host/machine.conf:/host/machine.conf:ro",
+                "/etc/sonic:/etc/sonic:ro",
+                "/var/run/redis:/var/run/redis:rw",
+                "/usr/share/zoneinfo:/usr/share/zoneinfo:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0:/usr/share/sonic/platform:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/:/usr/share/sonic/hwsku:ro"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "2M"
+                }
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "shareable",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": true,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "Tmpfs": {
+                "/tmp": "",
+                "/var/tmp": ""
+            },
+            "UTSMode": "host",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": null,
+            "ReadonlyPaths": null
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/adf9421642e3470848985cc962bd0df32bcfaf432cf4dd30f7f7a4d61ef9c95f-init/diff:/var/lib/docker/overlay2/1d05e1c5540f596a90a1f5f9b4ff923430df01a841df7bd49cecab023d94f7be/diff:/var/lib/docker/overlay2/a7e019c1ffa1c152209e73da909057784f8c58fc48e836aeb21fb39665c8c175/diff:/var/lib/docker/overlay2/1ee71919e3708f247ac4e844e81156c72e1d9dfac4b35fd4c23fdef6e72565e3/diff:/var/lib/docker/overlay2/acce5da85e8e08848ff0ca70cf888e3ff42119114000d383df01a0939ebbc1a6/diff",
+                "MergedDir": "/var/lib/docker/overlay2/adf9421642e3470848985cc962bd0df32bcfaf432cf4dd30f7f7a4d61ef9c95f/merged",
+                "UpperDir": "/var/lib/docker/overlay2/adf9421642e3470848985cc962bd0df32bcfaf432cf4dd30f7f7a4d61ef9c95f/diff",
+                "WorkDir": "/var/lib/docker/overlay2/adf9421642e3470848985cc962bd0df32bcfaf432cf4dd30f7f7a4d61ef9c95f/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0",
+                "Destination": "/usr/share/sonic/platform",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/zoneinfo",
+                "Destination": "/usr/share/zoneinfo",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/cache/sonic",
+                "Destination": "/var/cache/sonic",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/redis",
+                "Destination": "/var/run/redis",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/etc/sonic",
+                "Destination": "/etc/sonic",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/host/machine.conf",
+                "Destination": "/host/machine.conf",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S",
+                "Destination": "/usr/share/sonic/hwsku",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "sonic",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive"
+            ],
+            "Cmd": null,
+            "Image": "docker-platform-monitor:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/usr/bin/docker_init.sh"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "Tag": "V5.2R018P02-20261117.222917"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "e8f22eeac8b62dfa2f0bcf6ac11b3ff052821608c1f4da46178d0791849d150b",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {},
+            "SandboxKey": "/var/run/docker/netns/default",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "3415c0ea9b547a5a8c1c08b4ee451eaa9a6af92b77230fae82c483c7d7f6367f",
+                    "EndpointID": "a8025d733f45d0c753aeee382cf50982d079693192ba8cb1a14ccb340f766841",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "",
+                    "DriverOpts": null
+                }
+            }
+        }
+    },
+    {
+        "Id": "fb328f021583987ad5a0a439f6a2fa835d64c1375c5781cce91f441cd278c5c9",
+        "Created": "2016-11-03T17:18:11.48577464Z",
+        "Path": "/usr/bin/supervisord",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 4146,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-07T23:29:46.17369444Z",
+            "FinishedAt": "2026-12-07T23:02:49.640489Z"
+        },
+        "Image": "sha256:4746b691f319922bdbabaff6211a17153aeddd4f378d3d92bda34a4a5e7f396b",
+        "ResolvConfPath": "/var/lib/docker/containers/fb328f021583987ad5a0a439f6a2fa835d64c1375c5781cce91f441cd278c5c9/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/fb328f021583987ad5a0a439f6a2fa835d64c1375c5781cce91f441cd278c5c9/hostname",
+        "HostsPath": "/var/lib/docker/containers/fb328f021583987ad5a0a439f6a2fa835d64c1375c5781cce91f441cd278c5c9/hosts",
+        "LogPath": "/var/lib/docker/containers/fb328f021583987ad5a0a439f6a2fa835d64c1375c5781cce91f441cd278c5c9/fb328f021583987ad5a0a439f6a2fa835d64c1375c5781cce91f441cd278c5c9-json.log",
+        "Name": "/syncd",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/host/warmboot:/var/warmboot",
+                "/var/run/redis:/var/run/redis:rw",
+                "/usr/share/zoneinfo:/usr/share/zoneinfo:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0:/usr/share/sonic/platform:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/:/usr/share/sonic/hwsku:ro",
+                "/host/machine.conf:/etc/machine.conf",
+                "/etc/sonic:/etc/sonic:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "2M"
+                }
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "shareable",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": true,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "Tmpfs": {
+                "/tmp": "",
+                "/var/tmp": ""
+            },
+            "UTSMode": "host",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": null,
+            "ReadonlyPaths": null
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/5586bd8d85e582dc12cca678d14f4ee3af30187f38e0e96adf51daa27503b5d8-init/diff:/var/lib/docker/overlay2/92e246e650e41b84ef98684b53fb0c25aae2cda26523e6f8e9af1800dc73b354/diff:/var/lib/docker/overlay2/a7e019c1ffa1c152209e73da909057784f8c58fc48e836aeb21fb39665c8c175/diff:/var/lib/docker/overlay2/1ee71919e3708f247ac4e844e81156c72e1d9dfac4b35fd4c23fdef6e72565e3/diff:/var/lib/docker/overlay2/acce5da85e8e08848ff0ca70cf888e3ff42119114000d383df01a0939ebbc1a6/diff",
+                "MergedDir": "/var/lib/docker/overlay2/5586bd8d85e582dc12cca678d14f4ee3af30187f38e0e96adf51daa27503b5d8/merged",
+                "UpperDir": "/var/lib/docker/overlay2/5586bd8d85e582dc12cca678d14f4ee3af30187f38e0e96adf51daa27503b5d8/diff",
+                "WorkDir": "/var/lib/docker/overlay2/5586bd8d85e582dc12cca678d14f4ee3af30187f38e0e96adf51daa27503b5d8/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/etc/sonic",
+                "Destination": "/etc/sonic",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S",
+                "Destination": "/usr/share/sonic/hwsku",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0",
+                "Destination": "/usr/share/sonic/platform",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/zoneinfo",
+                "Destination": "/usr/share/zoneinfo",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/redis",
+                "Destination": "/var/run/redis",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/host/warmboot",
+                "Destination": "/var/warmboot",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/host/machine.conf",
+                "Destination": "/etc/machine.conf",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "sonic",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive"
+            ],
+            "Cmd": null,
+            "Image": "docker-syncd-mrvl:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/usr/bin/supervisord"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "Tag": "V5.2R018P02-20261117.222917"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "a906679886d8d8bfa83f6eb1f01adc49832ee1f0d124edbbc8471d4826648089",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {},
+            "SandboxKey": "/var/run/docker/netns/default",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "3415c0ea9b547a5a8c1c08b4ee451eaa9a6af92b77230fae82c483c7d7f6367f",
+                    "EndpointID": "c850bb0e7e4944f5ea7462ae8f4e7a46c9a74094ea0b435c952e6c0bf4e5bab9",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "",
+                    "DriverOpts": null
+                }
+            }
+        }
+    },
+    {
+        "Id": "dbce0177a94f93e4a765733fd047aa4f015891ef7a541a4074ab14e0304b7221",
+        "Created": "2016-11-03T17:18:10.36846216Z",
+        "Path": "/usr/bin/supervisord",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 3924,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-07T23:29:39.05807036Z",
+            "FinishedAt": "2026-12-07T23:02:33.91533008Z"
+        },
+        "Image": "sha256:45a0408af88dc37c3dfe725e7ffddc3c657ee8bbd5d262892663c031dfa7ec57",
+        "ResolvConfPath": "/var/lib/docker/containers/dbce0177a94f93e4a765733fd047aa4f015891ef7a541a4074ab14e0304b7221/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/dbce0177a94f93e4a765733fd047aa4f015891ef7a541a4074ab14e0304b7221/hostname",
+        "HostsPath": "/var/lib/docker/containers/dbce0177a94f93e4a765733fd047aa4f015891ef7a541a4074ab14e0304b7221/hosts",
+        "LogPath": "/var/lib/docker/containers/dbce0177a94f93e4a765733fd047aa4f015891ef7a541a4074ab14e0304b7221/dbce0177a94f93e4a765733fd047aa4f015891ef7a541a4074ab14e0304b7221-json.log",
+        "Name": "/teamd",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/usr/share/zoneinfo:/usr/share/zoneinfo:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0:/usr/share/sonic/platform:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/:/usr/share/sonic/hwsku:ro",
+                "/etc/sonic:/etc/sonic:ro",
+                "/host/warmboot:/var/warmboot",
+                "/var/run/redis:/var/run/redis:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "2M"
+                }
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "shareable",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": true,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "Tmpfs": {
+                "/tmp": "",
+                "/var/tmp": ""
+            },
+            "UTSMode": "host",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": null,
+            "ReadonlyPaths": null
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/87dc603be732f8af86731d52bb8baa01db58671e2f708cb66dfd6fbaeda8e170-init/diff:/var/lib/docker/overlay2/a108899b17c6f4258c77bc52adeb5b6e5a970b482de630e950cdcba193a5bb09/diff:/var/lib/docker/overlay2/a7e019c1ffa1c152209e73da909057784f8c58fc48e836aeb21fb39665c8c175/diff:/var/lib/docker/overlay2/1ee71919e3708f247ac4e844e81156c72e1d9dfac4b35fd4c23fdef6e72565e3/diff:/var/lib/docker/overlay2/acce5da85e8e08848ff0ca70cf888e3ff42119114000d383df01a0939ebbc1a6/diff",
+                "MergedDir": "/var/lib/docker/overlay2/87dc603be732f8af86731d52bb8baa01db58671e2f708cb66dfd6fbaeda8e170/merged",
+                "UpperDir": "/var/lib/docker/overlay2/87dc603be732f8af86731d52bb8baa01db58671e2f708cb66dfd6fbaeda8e170/diff",
+                "WorkDir": "/var/lib/docker/overlay2/87dc603be732f8af86731d52bb8baa01db58671e2f708cb66dfd6fbaeda8e170/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/etc/sonic",
+                "Destination": "/etc/sonic",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S",
+                "Destination": "/usr/share/sonic/hwsku",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0",
+                "Destination": "/usr/share/sonic/platform",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/zoneinfo",
+                "Destination": "/usr/share/zoneinfo",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/redis",
+                "Destination": "/var/run/redis",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/host/warmboot",
+                "Destination": "/var/warmboot",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "sonic",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive"
+            ],
+            "Cmd": null,
+            "Image": "docker-teamd:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/usr/bin/supervisord"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "Tag": "V5.2R018P02-20261117.222917"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "347ea5f46f62642b6ee3b65c9b1ab3481dc5fa4517c07039d5037a35499c8b1f",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {},
+            "SandboxKey": "/var/run/docker/netns/default",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "3415c0ea9b547a5a8c1c08b4ee451eaa9a6af92b77230fae82c483c7d7f6367f",
+                    "EndpointID": "10a0d8e3f0d85f379e2d309575aa41755dd19120df3cb243cc4bf6bb4cbce084",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "",
+                    "DriverOpts": null
+                }
+            }
+        }
+    },
+    {
+        "Id": "b126da08df6b482eb24510048a4603be217f8bcdf00b882588b34328227b5536",
+        "Created": "2016-11-03T17:18:07.0102402Z",
+        "Path": "/usr/bin/supervisord",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 3785,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-07T23:29:35.11311176Z",
+            "FinishedAt": "2026-12-07T23:02:24.90810492Z"
+        },
+        "Image": "sha256:3397095bb0b0f0eb8c31f2668c0d51e19994c9ade9275336f7bd104280577baa",
+        "ResolvConfPath": "/var/lib/docker/containers/b126da08df6b482eb24510048a4603be217f8bcdf00b882588b34328227b5536/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/b126da08df6b482eb24510048a4603be217f8bcdf00b882588b34328227b5536/hostname",
+        "HostsPath": "/var/lib/docker/containers/b126da08df6b482eb24510048a4603be217f8bcdf00b882588b34328227b5536/hosts",
+        "LogPath": "/var/lib/docker/containers/b126da08df6b482eb24510048a4603be217f8bcdf00b882588b34328227b5536/b126da08df6b482eb24510048a4603be217f8bcdf00b882588b34328227b5536-json.log",
+        "Name": "/bgp",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0:/usr/share/sonic/platform:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/:/usr/share/sonic/hwsku:ro",
+                "/etc/sonic:/etc/sonic:ro",
+                "/etc/sonic/frr/:/etc/frr:rw",
+                "/var/run/share:/var/run/share:rw",
+                "/var/run/redis:/var/run/redis:rw",
+                "/usr/share/zoneinfo:/usr/share/zoneinfo:ro"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "2M"
+                }
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "shareable",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": true,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "Tmpfs": {
+                "/tmp": "",
+                "/var/tmp": ""
+            },
+            "UTSMode": "host",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": null,
+            "ReadonlyPaths": null
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/3962f5b21c4708ae782084d4cf48315509f440db367e47c5118c3e5f3bc30ffc-init/diff:/var/lib/docker/overlay2/a27499e7ea9099dc634d0bd78268637a039a4e64cc9b1361c45fff833f6f9181/diff:/var/lib/docker/overlay2/a7e019c1ffa1c152209e73da909057784f8c58fc48e836aeb21fb39665c8c175/diff:/var/lib/docker/overlay2/1ee71919e3708f247ac4e844e81156c72e1d9dfac4b35fd4c23fdef6e72565e3/diff:/var/lib/docker/overlay2/acce5da85e8e08848ff0ca70cf888e3ff42119114000d383df01a0939ebbc1a6/diff",
+                "MergedDir": "/var/lib/docker/overlay2/3962f5b21c4708ae782084d4cf48315509f440db367e47c5118c3e5f3bc30ffc/merged",
+                "UpperDir": "/var/lib/docker/overlay2/3962f5b21c4708ae782084d4cf48315509f440db367e47c5118c3e5f3bc30ffc/diff",
+                "WorkDir": "/var/lib/docker/overlay2/3962f5b21c4708ae782084d4cf48315509f440db367e47c5118c3e5f3bc30ffc/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/etc/sonic",
+                "Destination": "/etc/sonic",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S",
+                "Destination": "/usr/share/sonic/hwsku",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0",
+                "Destination": "/usr/share/sonic/platform",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/zoneinfo",
+                "Destination": "/usr/share/zoneinfo",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/redis",
+                "Destination": "/var/run/redis",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/share",
+                "Destination": "/var/run/share",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/etc/sonic/frr",
+                "Destination": "/etc/frr",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "sonic",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive"
+            ],
+            "Cmd": null,
+            "Image": "docker-fpm-frr:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/usr/bin/supervisord"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "Tag": "V5.2R018P02-20261117.221424"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "40d9ee0be8de9dc5fac2beade6ff3cd02890a8f199db553e4d5df0360956a679",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {},
+            "SandboxKey": "/var/run/docker/netns/default",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "3415c0ea9b547a5a8c1c08b4ee451eaa9a6af92b77230fae82c483c7d7f6367f",
+                    "EndpointID": "1cdf7ea7bdf57649d9715ed16e930029b4729d291dbd464f72be013a4d5cbe7c",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "",
+                    "DriverOpts": null
+                }
+            }
+        }
+    },
+    {
+        "Id": "a3480396c2dbc1006396b95ae52494d0cbfee2c18490fbd7b02799235e03a361",
+        "Created": "2016-11-03T17:17:47.55591272Z",
+        "Path": "/usr/bin/supervisord",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 3151,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-07T23:29:14.53399608Z",
+            "FinishedAt": "2026-12-07T23:03:00.9355302Z"
+        },
+        "Image": "sha256:c37904c226b79861ca06f1025082a490056435dd60ec95d1cda920e01befb525",
+        "ResolvConfPath": "/var/lib/docker/containers/a3480396c2dbc1006396b95ae52494d0cbfee2c18490fbd7b02799235e03a361/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/a3480396c2dbc1006396b95ae52494d0cbfee2c18490fbd7b02799235e03a361/hostname",
+        "HostsPath": "/var/lib/docker/containers/a3480396c2dbc1006396b95ae52494d0cbfee2c18490fbd7b02799235e03a361/hosts",
+        "LogPath": "/var/lib/docker/containers/a3480396c2dbc1006396b95ae52494d0cbfee2c18490fbd7b02799235e03a361/a3480396c2dbc1006396b95ae52494d0cbfee2c18490fbd7b02799235e03a361-json.log",
+        "Name": "/swss",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/host/machine.conf:/host/machine.conf:ro",
+                "/etc/sonic:/etc/sonic:ro",
+                "/var/log/swss:/var/log/swss:rw",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0:/usr/share/sonic/platform:ro",
+                "/etc/network/interfaces:/etc/network/interfaces:ro",
+                "/etc/network/interfaces.d/:/etc/network/interfaces.d/:ro",
+                "/var/run/lic/:/var/run/lic/:rw",
+                "/var/run/redis:/var/run/redis:rw",
+                "/usr/share/zoneinfo:/usr/share/zoneinfo:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/:/usr/share/sonic/hwsku:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "2M"
+                }
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "shareable",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": true,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "Tmpfs": {
+                "/tmp": "",
+                "/var/tmp": ""
+            },
+            "UTSMode": "host",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": null,
+            "ReadonlyPaths": null
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/26cf2cb7025f9ed5bfc7bb48c0c3ac828c33cf2e8fb1e77ac8c02d220bd6f0d1-init/diff:/var/lib/docker/overlay2/ff827b80960e840ca153ac1ed94ec1ad9538792152ec1d051b12a919fb6d8d3a/diff:/var/lib/docker/overlay2/a7e019c1ffa1c152209e73da909057784f8c58fc48e836aeb21fb39665c8c175/diff:/var/lib/docker/overlay2/1ee71919e3708f247ac4e844e81156c72e1d9dfac4b35fd4c23fdef6e72565e3/diff:/var/lib/docker/overlay2/acce5da85e8e08848ff0ca70cf888e3ff42119114000d383df01a0939ebbc1a6/diff",
+                "MergedDir": "/var/lib/docker/overlay2/26cf2cb7025f9ed5bfc7bb48c0c3ac828c33cf2e8fb1e77ac8c02d220bd6f0d1/merged",
+                "UpperDir": "/var/lib/docker/overlay2/26cf2cb7025f9ed5bfc7bb48c0c3ac828c33cf2e8fb1e77ac8c02d220bd6f0d1/diff",
+                "WorkDir": "/var/lib/docker/overlay2/26cf2cb7025f9ed5bfc7bb48c0c3ac828c33cf2e8fb1e77ac8c02d220bd6f0d1/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0",
+                "Destination": "/usr/share/sonic/platform",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/log/swss",
+                "Destination": "/var/log/swss",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/lic",
+                "Destination": "/var/run/lic",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S",
+                "Destination": "/usr/share/sonic/hwsku",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/etc/network/interfaces.d",
+                "Destination": "/etc/network/interfaces.d",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/etc/sonic",
+                "Destination": "/etc/sonic",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/host/machine.conf",
+                "Destination": "/host/machine.conf",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/zoneinfo",
+                "Destination": "/usr/share/zoneinfo",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/redis",
+                "Destination": "/var/run/redis",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/etc/network/interfaces",
+                "Destination": "/etc/network/interfaces",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "sonic",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive"
+            ],
+            "Cmd": null,
+            "Image": "docker-orchagent:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/usr/bin/supervisord"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "Tag": "V5.2R018P02-20261117.222917"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "4ca35de048652ad7b2a517733b04a4c9c90f57efbc2b4ff6c2ee18a6c0c2a962",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {},
+            "SandboxKey": "/var/run/docker/netns/default",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "3415c0ea9b547a5a8c1c08b4ee451eaa9a6af92b77230fae82c483c7d7f6367f",
+                    "EndpointID": "f354c9e425d90edc690af489947f74ac02c0944b7c8c65be7cb4edb3f3706eb4",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "",
+                    "DriverOpts": null
+                }
+            }
+        }
+    },
+    {
+        "Id": "1e0cce1b0a354166a7b31bdc53ac04803321026353989ca2ac03454cbf10cb25",
+        "Created": "2016-11-03T17:17:01.82194524Z",
+        "Path": "/usr/local/bin/docker-database-init.sh",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2320,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-07T23:28:43.37978828Z",
+            "FinishedAt": "2026-12-07T23:03:01.94305644Z"
+        },
+        "Image": "sha256:d26e471c6694ebd80633754954253f539595998d600c6e72e1f48060563554c1",
+        "ResolvConfPath": "/var/lib/docker/containers/1e0cce1b0a354166a7b31bdc53ac04803321026353989ca2ac03454cbf10cb25/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/1e0cce1b0a354166a7b31bdc53ac04803321026353989ca2ac03454cbf10cb25/hostname",
+        "HostsPath": "/var/lib/docker/containers/1e0cce1b0a354166a7b31bdc53ac04803321026353989ca2ac03454cbf10cb25/hosts",
+        "LogPath": "/var/lib/docker/containers/1e0cce1b0a354166a7b31bdc53ac04803321026353989ca2ac03454cbf10cb25/1e0cce1b0a354166a7b31bdc53ac04803321026353989ca2ac03454cbf10cb25-json.log",
+        "Name": "/database",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/etc/sonic:/etc/sonic:ro",
+                "/var/run/redis:/var/run/redis:rw",
+                "/usr/share/zoneinfo:/usr/share/zoneinfo:ro",
+                "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0:/usr/share/sonic/platform:ro"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "2M"
+                }
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "shareable",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": true,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "Tmpfs": {
+                "/tmp": "",
+                "/var/tmp": ""
+            },
+            "UTSMode": "host",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": null,
+            "ReadonlyPaths": null
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/8ed4f75e36e237379d3019a8b0becca01e0237239a1767ac53840eeafa78918d-init/diff:/var/lib/docker/overlay2/f4b904c450b298e1d1daf56c883e5bc68fa424f225131c26e02a2400264a9e67/diff:/var/lib/docker/overlay2/a7e019c1ffa1c152209e73da909057784f8c58fc48e836aeb21fb39665c8c175/diff:/var/lib/docker/overlay2/1ee71919e3708f247ac4e844e81156c72e1d9dfac4b35fd4c23fdef6e72565e3/diff:/var/lib/docker/overlay2/acce5da85e8e08848ff0ca70cf888e3ff42119114000d383df01a0939ebbc1a6/diff",
+                "MergedDir": "/var/lib/docker/overlay2/8ed4f75e36e237379d3019a8b0becca01e0237239a1767ac53840eeafa78918d/merged",
+                "UpperDir": "/var/lib/docker/overlay2/8ed4f75e36e237379d3019a8b0becca01e0237239a1767ac53840eeafa78918d/diff",
+                "WorkDir": "/var/lib/docker/overlay2/8ed4f75e36e237379d3019a8b0becca01e0237239a1767ac53840eeafa78918d/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/etc/sonic",
+                "Destination": "/etc/sonic",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0",
+                "Destination": "/usr/share/sonic/platform",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/usr/share/zoneinfo",
+                "Destination": "/usr/share/zoneinfo",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/redis",
+                "Destination": "/var/run/redis",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "sonic",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "NAMESPACE_ID=",
+                "NAMESPACE_PREFIX=asic",
+                "NAMESPACE_COUNT=",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive"
+            ],
+            "Cmd": null,
+            "Image": "docker-database:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/usr/local/bin/docker-database-init.sh"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "Tag": "V5.2R018-20261008.134233"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "df60de12d3ce5bd845594c038b547292cf7b768ec6a8fffee7f46e6af0d8aab0",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {},
+            "SandboxKey": "/var/run/docker/netns/default",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "3415c0ea9b547a5a8c1c08b4ee451eaa9a6af92b77230fae82c483c7d7f6367f",
+                    "EndpointID": "5c56b809c17dbc1ab7e98039956563d9c21922b994841b0a399e78c9d350b5d4",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "",
+                    "DriverOpts": null
+                }
+            }
+        }
+    }
+]

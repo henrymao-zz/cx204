@@ -1,0 +1,65 @@
+=== i2c devices ===
+0-0068
+0-0075
+10-0050
+10-0051
+1-0076
+11-0050
+11-0051
+12-0050
+12-0051
+13-0050
+13-0051
+6-0040
+7-0050
+i2c-0
+i2c-1
+i2c-10
+i2c-11
+i2c-12
+i2c-13
+i2c-14
+i2c-15
+i2c-16
+i2c-17
+i2c-2
+i2c-3
+i2c-4
+i2c-5
+i2c-6
+i2c-7
+i2c-8
+i2c-9
+=== 6-0040 ===
+total 0
+drwxr-xr-x 10 root root    0 Dec  8 10:37 .
+drwxr-xr-x  5 root root    0 Dec  8 10:37 ..
+lrwxrwxrwx  1 root root    0 Dec  8 10:37 driver -> ../../../../../../../../bus/i2c/drivers/x204y_24gt
+drwxr-xr-x  3 root root    0 Dec  8 10:37 hwmon
+-r--r--r--  1 root root 4096 Dec  8 10:37 modalias
+-r--r--r--  1 root root 4096 Dec  8 10:37 name
+drwxr-xr-x  2 root root    0 Dec  8 10:37 power
+lrwxrwxrwx  1 root root    0 Dec  8 10:37 subsystem -> ../../../../../../../../bus/i2c
+-rw-r--r--  1 root root 4096 Dec  8 10:37 uevent
+drwxr-xr-x  2 root root    0 Dec  8 10:37 X204Y_24GT_FAN
+drwxr-xr-x  2 root root    0 Dec  8 10:37 X204Y_24GT_Led
+drwxr-xr-x  2 root root    0 Dec  8 10:37 X204Y_24GT_Reset
+drwxr-xr-x  2 root root    0 Dec  8 10:37 X204Y_24GT_Sensor
+drwxr-xr-x  2 root root    0 Dec  8 10:37 X204Y_24GT_SFP
+drwxr-xr-x  2 root root    0 Dec  8 10:37 X204Y_24GT_SYS
+=== SYS values ===
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/adc_status = vdd_core_0v8_pg is normal
+vcc3v3_pg       is normal
+vcc1v2_pg       is normal
+vcc1v15_pg      is normal
+vcc1v5_pg       is normal
+vcc2v5_pg       is normal
+vcc5v_pg        is normal
+vtt_ddr_pg      is normal
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/board_version = 11
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/cpld_version = 21
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/device_type = 0
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/eeprom_wp_ctrl = EEPROM_WP status =  0x0
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/over_temp_ctrl = OVER_TEMP status =  0x0
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/poe_percent = 0
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/wdt_ctrl = WDT status =  0x0

@@ -1,0 +1,24 @@
+===ENV
+show environment [OPTIONS]
+OPTIONS:
+  all       Show system environment status
+  fans      Show system fans status
+  temps     Show system temps
+  system    Show system hardware info
+===PSU
+PSU    Status
+-----  --------
+PSU 1  OK
+===FAN
+  FAN    Speed    Direction    Presence    Status            Timestamp
+-----  -------  -----------  ----------  --------  -------------------
+ FAN1  3540RPM      exhaust     Present        OK  2026-12-08 10:36:23
+ FAN2  3480RPM      exhaust     Present        OK  2026-12-08 10:36:33
+===TEMP
+        NAME    Temperature    High Threshold    Low Threshold    Critical High Threshold    Critical Low Threshold    Warning Status            Timestamp
+------------  -------------  ----------------  ---------------  -------------------------  ------------------------  ----------------  -------------------
+LM75B / AC5X             34               N/A              N/A                        N/A                       N/A             false  2026-12-08 10:36:50
+===VOLT
+Usage: show platform [OPTIONS] COMMAND [ARGS]...
+
+Error: No such command "voltage".

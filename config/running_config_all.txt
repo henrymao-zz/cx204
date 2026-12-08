@@ -1,0 +1,570 @@
+{
+    "CONTAINER_FEATURE": {
+        "bgp": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "cluster": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "database": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "dhcp_relay": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "dot1x": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "exporter": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "iccpd": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "l2mcd": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "lldp": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "macsec": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "mstpd": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "pmon": {
+            "auto_restart": "disabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "proxy": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "ptp": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "radv": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "sflow": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "slad": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "snmp": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "snooping": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "swss": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "syncd": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "teamd": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "telemetry": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }, 
+        "ucentral-client": {
+            "auto_restart": "enabled", 
+            "high_mem_alert": "disabled"
+        }
+    }, 
+    "CRM": {
+        "Config": {
+            "acl_counter_high_threshold": "85", 
+            "acl_counter_low_threshold": "70", 
+            "acl_counter_threshold_type": "percentage", 
+            "acl_entry_high_threshold": "85", 
+            "acl_entry_low_threshold": "70", 
+            "acl_entry_threshold_type": "percentage", 
+            "acl_group_high_threshold": "85", 
+            "acl_group_low_threshold": "70", 
+            "acl_group_threshold_type": "percentage", 
+            "acl_table_high_threshold": "85", 
+            "acl_table_low_threshold": "70", 
+            "acl_table_threshold_type": "percentage", 
+            "fdb_entry_high_threshold": "85", 
+            "fdb_entry_low_threshold": "70", 
+            "fdb_entry_threshold_type": "percentage", 
+            "ipv4_neighbor_high_threshold": "85", 
+            "ipv4_neighbor_low_threshold": "70", 
+            "ipv4_neighbor_threshold_type": "percentage", 
+            "ipv4_nexthop_high_threshold": "85", 
+            "ipv4_nexthop_low_threshold": "70", 
+            "ipv4_nexthop_threshold_type": "percentage", 
+            "ipv4_route_high_threshold": "85", 
+            "ipv4_route_low_threshold": "70", 
+            "ipv4_route_threshold_type": "percentage", 
+            "ipv6_neighbor_high_threshold": "85", 
+            "ipv6_neighbor_low_threshold": "70", 
+            "ipv6_neighbor_threshold_type": "percentage", 
+            "ipv6_nexthop_high_threshold": "85", 
+            "ipv6_nexthop_low_threshold": "70", 
+            "ipv6_nexthop_threshold_type": "percentage", 
+            "ipv6_route_high_threshold": "85", 
+            "ipv6_route_low_threshold": "70", 
+            "ipv6_route_threshold_type": "percentage", 
+            "nexthop_group_high_threshold": "85", 
+            "nexthop_group_low_threshold": "70", 
+            "nexthop_group_member_high_threshold": "85", 
+            "nexthop_group_member_low_threshold": "70", 
+            "nexthop_group_member_threshold_type": "percentage", 
+            "nexthop_group_threshold_type": "percentage", 
+            "polling_interval": "300"
+        }
+    }, 
+    "DEVICE_METADATA": {
+        "localhost": {
+            "bgp_asn": "65200", 
+            "climode": "cli", 
+            "default_bgp_status": "up", 
+            "default_pfcwd_status": "disable", 
+            "hostname": "sonic", 
+            "hwsku": "CX204Y-24GT-M-S", 
+            "platform": "arm64-asterfusion_cx204y_24gt_c-r0", 
+            "type": "ToRRouter", 
+            "vendor": "Asterfusion"
+        }
+    }, 
+    "FEATURE": {
+        "bgp": {
+            "state": "always_enabled"
+        }, 
+        "cluster": {
+            "state": "disabled"
+        }, 
+        "database": {
+            "state": "always_enabled"
+        }, 
+        "dhcp_relay": {
+            "state": "always_enabled"
+        }, 
+        "dot1x": {
+            "state": "disabled"
+        }, 
+        "exporter": {
+            "state": "disabled"
+        }, 
+        "iccpd": {
+            "state": "disabled"
+        }, 
+        "l2mcd": {
+            "state": "disabled"
+        }, 
+        "lldp": {
+            "state": "enabled"
+        }, 
+        "macsec": {
+            "state": "disabled"
+        }, 
+        "mstpd": {
+            "state": "disabled"
+        }, 
+        "pmon": {
+            "state": "always_enabled"
+        }, 
+        "proxy": {
+            "state": "always_enabled"
+        }, 
+        "ptp": {
+            "state": "disabled"
+        }, 
+        "radv": {
+            "state": "disabled"
+        }, 
+        "sflow": {
+            "state": "disabled"
+        }, 
+        "slad": {
+            "state": "always_enabled"
+        }, 
+        "snmp": {
+            "state": "disabled"
+        }, 
+        "snooping": {
+            "state": "disabled"
+        }, 
+        "swss": {
+            "state": "always_enabled"
+        }, 
+        "syncd": {
+            "state": "always_enabled"
+        }, 
+        "teamd": {
+            "state": "always_enabled"
+        }, 
+        "telemetry": {
+            "state": "disabled"
+        }, 
+        "ucentral-client": {
+            "state": "enabled"
+        }
+    }, 
+    "FLEX_COUNTER_TABLE": {
+        "ACL": {
+            "FLEX_COUNTER_STATUS": "enable"
+        }, 
+        "POLICER": {
+            "FLEX_COUNTER_STATUS": "enable"
+        }, 
+        "PORT": {
+            "FLEX_COUNTER_STATUS": "enable"
+        }, 
+        "QUEUE": {
+            "FLEX_COUNTER_STATUS": "enable"
+        }, 
+        "TUNNEL": {
+            "FLEX_COUNTER_STATUS": "enable"
+        }, 
+        "VLAN": {
+            "FLEX_COUNTER_STATUS": "enable"
+        }
+    }, 
+    "LOOPBACK_INTERFACE": {
+        "Loopback0": {}, 
+        "Loopback0|10.1.0.1/32": {}
+    }, 
+    "MGMT_VRF_CONFIG": {
+        "vrf_global": {
+            "mgmtVrfEnabled": "false"
+        }
+    }, 
+    "PORT": {
+        "Ethernet1": {
+            "admin_status": "up", 
+            "alias": "Ethernet1", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "0", 
+            "lanes": "0", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet2": {
+            "admin_status": "up", 
+            "alias": "Ethernet2", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "1", 
+            "lanes": "1", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet3": {
+            "admin_status": "up", 
+            "alias": "Ethernet3", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "2", 
+            "lanes": "2", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet4": {
+            "admin_status": "up", 
+            "alias": "Ethernet4", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "3", 
+            "lanes": "3", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet5": {
+            "admin_status": "up", 
+            "alias": "Ethernet5", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "4", 
+            "lanes": "4", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet6": {
+            "admin_status": "up", 
+            "alias": "Ethernet6", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "5", 
+            "lanes": "5", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet7": {
+            "admin_status": "up", 
+            "alias": "Ethernet7", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "6", 
+            "lanes": "6", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet8": {
+            "admin_status": "up", 
+            "alias": "Ethernet8", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "7", 
+            "lanes": "7", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet9": {
+            "admin_status": "up", 
+            "alias": "Ethernet9", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "8", 
+            "lanes": "8", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet10": {
+            "admin_status": "up", 
+            "alias": "Ethernet10", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "9", 
+            "lanes": "9", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet11": {
+            "admin_status": "up", 
+            "alias": "Ethernet11", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "10", 
+            "lanes": "10", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet12": {
+            "admin_status": "up", 
+            "alias": "Ethernet12", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "11", 
+            "lanes": "11", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet13": {
+            "admin_status": "up", 
+            "alias": "Ethernet13", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "12", 
+            "lanes": "12", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet14": {
+            "admin_status": "up", 
+            "alias": "Ethernet14", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "13", 
+            "lanes": "13", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet15": {
+            "admin_status": "up", 
+            "alias": "Ethernet15", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "14", 
+            "lanes": "14", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet16": {
+            "admin_status": "up", 
+            "alias": "Ethernet16", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "15", 
+            "lanes": "15", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet17": {
+            "admin_status": "up", 
+            "alias": "Ethernet17", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "16", 
+            "lanes": "16", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet18": {
+            "admin_status": "up", 
+            "alias": "Ethernet18", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "17", 
+            "lanes": "17", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet19": {
+            "admin_status": "up", 
+            "alias": "Ethernet19", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "18", 
+            "lanes": "18", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet20": {
+            "admin_status": "up", 
+            "alias": "Ethernet20", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "19", 
+            "lanes": "19", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet21": {
+            "admin_status": "up", 
+            "alias": "Ethernet21", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "20", 
+            "lanes": "20", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet22": {
+            "admin_status": "up", 
+            "alias": "Ethernet22", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "21", 
+            "lanes": "21", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet23": {
+            "admin_status": "up", 
+            "alias": "Ethernet23", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "22", 
+            "lanes": "22", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet24": {
+            "admin_status": "up", 
+            "alias": "Ethernet24", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "23", 
+            "lanes": "23", 
+            "media_type": "copper", 
+            "mtu": "9216", 
+            "speed": "1000"
+        }, 
+        "Ethernet25": {
+            "admin_status": "up", 
+            "alias": "Ethernet25", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "24", 
+            "lanes": "48", 
+            "media_type": "fiber", 
+            "mtu": "9216", 
+            "speed": "25000"
+        }, 
+        "Ethernet26": {
+            "admin_status": "up", 
+            "alias": "Ethernet26", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "25", 
+            "lanes": "49", 
+            "media_type": "fiber", 
+            "mtu": "9216", 
+            "speed": "25000"
+        }, 
+        "Ethernet27": {
+            "admin_status": "up", 
+            "alias": "Ethernet27", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "26", 
+            "lanes": "50", 
+            "media_type": "fiber", 
+            "mtu": "9216", 
+            "speed": "25000"
+        }, 
+        "Ethernet28": {
+            "admin_status": "up", 
+            "alias": "Ethernet28", 
+            "autoneg": "0", 
+            "fec": "none", 
+            "index": "27", 
+            "lanes": "51", 
+            "media_type": "fiber", 
+            "mtu": "9216", 
+            "speed": "25000"
+        }
+    }
+}

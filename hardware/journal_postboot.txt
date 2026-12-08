@@ -1,0 +1,400 @@
+Dec 08 11:02:22 sonic containerd[1729]: time="2026-12-08T11:02:22.284889360Z" level=warning msg="runtime v1 is deprecated since containerd v1.4, consider using runtime v2"
+Dec 08 11:02:22 sonic containerd[1729]: time="2026-12-08T11:02:22.388471560Z" level=info msg="shim containerd-shim started" address="unix:///run/containerd/s/a097a74729199d3b8f8ebca1f63daebd06cdc3ca0b0a0a11e45e56a64733ebfb" debug=false pid=6619
+Dec 08 11:02:22 sonic containerd[1729]: time="2026-12-08T11:02:22.449285720Z" level=warning msg="runtime v1 is deprecated since containerd v1.4, consider using runtime v2"
+Dec 08 11:02:22 sonic containerd[1729]: time="2026-12-08T11:02:22.464593320Z" level=info msg="shim containerd-shim started" address="unix:///run/containerd/s/6e0c04ce2fcaea80a550138f73f6fd4f6f773996cd88fd16cd19297bf4252512" debug=false pid=6634
+Dec 08 11:02:22 sonic containerd[1729]: time="2026-12-08T11:02:22.508882000Z" level=info msg="shim containerd-shim started" address="unix:///run/containerd/s/92e9fd790559dc9d9d4889f26f29664c292f04275d1fa345f72734c4990326d0" debug=false pid=6625
+Dec 08 11:02:23 sonic lldp.sh[6038]: lldp
+Dec 08 11:02:23 sonic procdockerstatsd[2577]: Detected docker event at 2026-12-08T11:02:23.00000000Z: container lldp start, container id is 6a1e7df8db60
+Dec 08 11:02:23 sonic procdockerstatsd[2577]: Updating container 'lldp' information to stateDB..
+Dec 08 11:02:23 sonic dhclient[5366]: XMT: Solicit on eth0, interval 64770ms.
+Dec 08 11:02:24 sonic audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=proxy comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:24 sonic systemd[1]: Started Neighbor proxy container.
+Dec 08 11:02:24 sonic slad.sh[6035]: slad
+Dec 08 11:02:24 sonic procdockerstatsd[2577]: Detected docker event at 2026-12-08T11:02:24.00000000Z: container slad start, container id is 8529ea51f025
+Dec 08 11:02:24 sonic procdockerstatsd[2577]: Updating container 'slad' information to stateDB..
+Dec 08 11:02:24 sonic dhcp_relay.sh[6036]: dhcp_relay
+Dec 08 11:02:24 sonic procdockerstatsd[2577]: Detected docker event at 2026-12-08T11:02:24.00000000Z: container dhcp_relay start, container id is e2c643cc8468
+Dec 08 11:02:24 sonic procdockerstatsd[2577]: Updating container 'dhcp_relay' information to stateDB..
+Dec 08 11:02:26 sonic systemd[1]: Stopping System Logging Service...
+Dec 08 11:02:26 sonic rsyslogd[2751]:  [origin software="rsyslogd" swVersion="8.1901.0" x-pid="2751" x-info="https://www.rsyslog.com"] exiting on signal 15.
+Dec 08 11:02:26 sonic systemd[1]: Stopped System Logging Service.
+Dec 08 11:02:26 sonic audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsyslog comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:26 sonic systemd[1]: Starting System Logging Service...
+Dec 08 11:02:26 sonic systemd[1]: Started System Logging Service.
+Dec 08 11:02:26 sonic audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rsyslog comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:26 sonic rsyslogd[6853]: imuxsock: Acquired UNIX socket '/run/systemd/journal/syslog' (fd 3) from systemd.  [v8.1901.0]
+Dec 08 11:02:26 sonic rsyslogd[6853]:  [origin software="rsyslogd" swVersion="8.1901.0" x-pid="6853" x-info="https://www.rsyslog.com"] start
+Dec 08 11:02:26 sonic sonic-ztp[5449]: Installing ZTP configuration profile to initiate ZTP discovery.
+Dec 08 11:02:27 sonic systemd[1]: Started LLDP container.
+Dec 08 11:02:27 sonic audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=lldp comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:27 sonic audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=mgmt_vlan comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:27 sonic systemd[1]: Started Management VLAN configuration daemon.
+Dec 08 11:02:27 sonic integrity_check[6042]: System is starting, waiting...
+Dec 08 11:02:28 sonic audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=dhcp_relay comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:28 sonic systemd[1]: Started DHCP relay container.
+Dec 08 11:02:28 sonic systemd[1]: Starting Update NTP configuration...
+Dec 08 11:02:28 sonic audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=slad comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:28 sonic systemd[1]: Started SLAD container.
+Dec 08 11:02:28 sonic klish::[6141]: startup
+Dec 08 11:02:28 sonic klish::[6141]: end
+Dec 08 11:02:29 sonic mgmt_vlan[6879]: Starting management VLAN auto-provisioning service...
+Dec 08 11:02:29 sonic klish::[6141]: screen-paging disable
+Dec 08 11:02:29 sonic klish::[6141]: end
+Dec 08 11:02:29 sonic klish::[6141]: end
+Dec 08 11:02:29 sonic klish::[6141]: ! "cx-controller 1"
+Dec 08 11:02:29 sonic ucentral-client[6039]: ===== Run sonic commands(1) finish...
+Dec 08 11:02:29 sonic ucentral-client[6039]: Get UCENTRAL_CLIENT|SERVER mode: redis: nil
+Dec 08 11:02:29 sonic ucentral-client[6039]: InitAlarmSubsystem start ...
+Dec 08 11:02:29 sonic ucentral-client[6039]: Empty COUNTERS:USER_DEFINED_PORT_STATS:All rx_util : redis: nil
+Dec 08 11:02:29 sonic ucentral-client[6039]: Empty COUNTERS:USER_DEFINED_PORT_STATS:All tx_util : redis: nil
+Dec 08 11:02:29 sonic ucentral-client[6039]: Device reboot detected!
+Dec 08 11:02:30 sonic ucentral-client[6039]: PSubscribe keys:[__keyspace@6__:FRR_LOG_INFO_TABLE|BGP:* __keyspace@6__:IP_CONFLICT_* __keyspace@6__:MCLAG_TABLE|* __keyspace@6__:PORTAL_SERVER|Portal|IPv4|* __keyspace@6__:TRANSCEIVER_DOM_SENSOR|Ethernet* __keyspace@6__:TRANSCEIVER_STATUS|Ethernet* __keyspace@2__:COUNTERS:USER_DEFINED_PORT_STATS:Ethernet* __keyspace@2__:COUNTERS:USER_DEFINED_PORT_STATS:All __keyspace@6__:DOT1X_RADIUS_SERVER|IPv4|* __keyspace@6__:SYSTEM_INFO|fs_info __keyspace@0__:PORT_TABLE:Ethernet* __keyspace@6__:IP_FLAPPING_STATUS* __keyspace@6__:SYSTEM_INFO|cfgdb_change_info __keyspace@6__:MAC_FLAPPING_STATUS* __keyspace@6__:DHCP_RELAY* __keyspace@6__:POE_INFO|Ethernet* __keyspace@6__:FRR_LOG_INFO_TABLE|BFD:* __keyspace@6__:DOCKER_STATS|*]
+Dec 08 11:02:30 sonic ucentral-client[6039]: InitAlarmSubsystem finish .
+Dec 08 11:02:30 sonic sudo[6944]:     root : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/decode-syseeprom -s
+Dec 08 11:02:30 sonic audit[6944]: USER_CMD pid=6944 uid=0 auid=4294967295 ses=4294967295 msg='cwd="/home/admin" cmd=6465636F64652D737973656570726F6D202D73 terminal=? res=success'
+Dec 08 11:02:30 sonic audit[6944]: CRED_REFR pid=6944 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:30 sonic sudo[6944]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:02:30 sonic audit[6944]: USER_START pid=6944 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:34 sonic sudo[6944]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:02:34 sonic audit[6944]: USER_END pid=6944 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:34 sonic audit[6944]: CRED_DISP pid=6944 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:34 sonic ucentral-client[6039]: Sonic Build Number: 520180299
+Dec 08 11:02:34 sonic ucentral-client[6039]: fnotify system initialized ...
+Dec 08 11:02:34 sonic ucentral-client[6039]: touch /etc/sonic/config_db_tmp.json finish
+Dec 08 11:02:34 sonic ucentral-client[6039]: fnotify system start ...
+Dec 08 11:02:35 sonic config[6931]: Load default setting is executing
+Dec 08 11:02:37 sonic integrity_check[6042]: System is starting, waiting...
+Dec 08 11:02:38 sonic ntp-config.sh[6906]: Enabling NTP long jump for reboot type cold ...
+Dec 08 11:02:38 sonic systemd[1]: Stopping LSB: Start NTP daemon...
+Dec 08 11:02:38 sonic ntpd[5446]: ntpd exiting on signal 15 (Terminated)
+Dec 08 11:02:38 sonic ntp[7016]: Stopping NTP server: ntpd.
+Dec 08 11:02:38 sonic systemd[1]: Stopped LSB: Start NTP daemon.
+Dec 08 11:02:38 sonic audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=ntp comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:38 sonic systemd[1]: Starting LSB: Start NTP daemon...
+Dec 08 11:02:39 sonic sudo[7050]:     root : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/usr/bin/decode-syseeprom -m
+Dec 08 11:02:39 sonic audit[7050]: USER_CMD pid=7050 uid=0 auid=4294967295 ses=4294967295 msg='cwd="/" cmd=6465636F64652D737973656570726F6D202D6D terminal=? res=success'
+Dec 08 11:02:39 sonic audit[7050]: CRED_REFR pid=7050 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:39 sonic sudo[7050]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:02:39 sonic audit[7050]: USER_START pid=7050 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:42 sonic sshd[7069]: error: Could not load host key: /etc/ssh/ssh_host_ecdsa_key
+Dec 08 11:02:42 sonic sshd[7069]: error: Could not load host key: /etc/ssh/ssh_host_ed25519_key
+Dec 08 11:02:42 sonic sudo[7050]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:02:42 sonic audit[7050]: USER_END pid=7050 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:42 sonic audit[7050]: CRED_DISP pid=7050 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:43 sonic audit[7069]: USER_AUTH pid=7069 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:02:43 sonic audit[7069]: USER_ACCT pid=7069 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:02:43 sonic sshd[7069]: Accepted password for admin from 172.17.1.1 port 57890 ssh2
+Dec 08 11:02:43 sonic audit[7069]: CRED_ACQ pid=7069 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:02:43 sonic audit[7069]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=4 a0=4 a1=fffff769c910 a2=4 a3=fffff769c928 items=0 ppid=1731 pid=7069 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=7 comm="sshd" exe="/usr/sbin/sshd" key=(null)
+Dec 08 11:02:43 sonic audit: PROCTITLE proctitle=737368643A2061646D696E205B707269765D
+Dec 08 11:02:43 sonic sshd[7069]: pam_unix(sshd:session): session opened for user admin by (uid=0)
+Dec 08 11:02:43 sonic audit[7069]: USER_START pid=7069 uid=0 auid=1000 ses=7 msg='op=PAM:session_open acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:02:43 sonic audit[7079]: CRED_ACQ pid=7079 uid=0 auid=1000 ses=7 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:02:46 sonic ntpd[7102]: ntpd 4.2.8p10@1.3728-o Sun Feb 25 21:18:21 UTC 2018 (1): Starting
+Dec 08 11:02:46 sonic ntpd[7102]: Command line: /usr/sbin/ntpd -p /var/run/ntpd.pid -g -u 107:111
+Dec 08 11:02:46 sonic ntp[7030]: Starting NTP server: ntpdStarting NTP server in default-vrf: ntpd.
+Dec 08 11:02:46 sonic audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=ntp comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:46 sonic audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=ntp-config comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:46 sonic audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=ntp-config comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:46 sonic systemd[1]: Started LSB: Start NTP daemon.
+Dec 08 11:02:46 sonic systemd[1]: Started Update NTP configuration.
+Dec 08 11:02:46 sonic systemd[1]: Reached target Multi-User System.
+Dec 08 11:02:46 sonic systemd[1]: Reached target Graphical Interface.
+Dec 08 11:02:46 sonic systemd[1]: Starting Update UTMP about System Runlevel Changes...
+Dec 08 11:02:46 sonic ntpd[7104]: proto: precision = 0.200 usec (-22)
+Dec 08 11:02:46 sonic ntpd[7104]: restrict 0.0.0.0: KOD does nothing without LIMITED.
+Dec 08 11:02:46 sonic audit[7106]: SYSTEM_RUNLEVEL pid=7106 uid=0 auid=4294967295 ses=4294967295 msg='old-level=N new-level=5 comm="systemd-update-utmp" exe="/lib/systemd/systemd-update-utmp" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:46 sonic ntpd[7104]: restrict ::: KOD does nothing without LIMITED.
+Dec 08 11:02:46 sonic audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-update-utmp-runlevel comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:46 sonic audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-update-utmp-runlevel comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:46 sonic ntpd[7104]: Listen normally on 0 lo 127.0.0.1:123
+Dec 08 11:02:46 sonic systemd[1]: Started Update UTMP about System Runlevel Changes.
+Dec 08 11:02:46 sonic ntpd[7104]: Listen normally on 1 Loopback0 10.1.0.1:123
+Dec 08 11:02:46 sonic systemd[1]: Startup finished in 2.893s (kernel) + 3min 43.081s (userspace) = 3min 45.974s.
+Dec 08 11:02:46 sonic ntpd[7104]: Listening on routing socket on fd #18 for interface updates
+Dec 08 11:02:47 sonic integrity_check[6042]: System fully started (running), begin integrity check.
+Dec 08 11:02:47 sonic integrity_check[6042]: === Waiting for all containers to be fully ready ===
+Dec 08 11:02:49 sonic sudo[7147]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/docker ps
+Dec 08 11:02:49 sonic audit[7147]: USER_CMD pid=7147 uid=1000 auid=1000 ses=7 msg='cwd="/home/admin" cmd=646F636B6572207073 terminal=? res=success'
+Dec 08 11:02:49 sonic audit[7147]: CRED_REFR pid=7147 uid=0 auid=1000 ses=7 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:49 sonic sudo[7147]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:02:49 sonic audit[7147]: USER_START pid=7147 uid=0 auid=1000 ses=7 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:50 sonic sudo[7147]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:02:50 sonic audit[7147]: USER_END pid=7147 uid=0 auid=1000 ses=7 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:50 sonic audit[7147]: CRED_DISP pid=7147 uid=0 auid=1000 ses=7 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:51 sonic sudo[7188]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/bin/cat /etc/OEM
+Dec 08 11:02:51 sonic audit[7188]: USER_CMD pid=7188 uid=1000 auid=1000 ses=7 msg='cwd="/home/admin" cmd=636174202F6574632F4F454D terminal=? res=success'
+Dec 08 11:02:51 sonic audit[7188]: CRED_REFR pid=7188 uid=0 auid=1000 ses=7 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:51 sonic sudo[7188]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:02:51 sonic audit[7188]: USER_START pid=7188 uid=0 auid=1000 ses=7 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:51 sonic sudo[7188]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:02:51 sonic audit[7188]: USER_END pid=7188 uid=0 auid=1000 ses=7 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:51 sonic audit[7188]: CRED_DISP pid=7188 uid=0 auid=1000 ses=7 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:51 sonic sudo[7199]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/decode-syseeprom -s
+Dec 08 11:02:51 sonic audit[7199]: USER_CMD pid=7199 uid=1000 auid=1000 ses=7 msg='cwd="/home/admin" cmd=6465636F64652D737973656570726F6D202D73 terminal=? res=success'
+Dec 08 11:02:51 sonic audit[7199]: CRED_REFR pid=7199 uid=0 auid=1000 ses=7 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:51 sonic audit[7199]: USER_START pid=7199 uid=0 auid=1000 ses=7 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:51 sonic sudo[7199]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:02:52 sonic sudo[7205]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/bin/cat /etc/OEM
+Dec 08 11:02:52 sonic audit[7205]: USER_CMD pid=7205 uid=1000 auid=1000 ses=7 msg='cwd="/home/admin" cmd=636174202F6574632F4F454D terminal=? res=success'
+Dec 08 11:02:52 sonic audit[7205]: CRED_REFR pid=7205 uid=0 auid=1000 ses=7 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:52 sonic audit[7205]: USER_START pid=7205 uid=0 auid=1000 ses=7 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:52 sonic sudo[7205]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:02:52 sonic audit[7205]: USER_END pid=7205 uid=0 auid=1000 ses=7 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:52 sonic audit[7205]: CRED_DISP pid=7205 uid=0 auid=1000 ses=7 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:52 sonic sudo[7205]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:02:52 sonic sudo[7213]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/bin/cat /etc/OEM
+Dec 08 11:02:52 sonic audit[7213]: USER_CMD pid=7213 uid=1000 auid=1000 ses=7 msg='cwd="/home/admin" cmd=636174202F6574632F4F454D terminal=? res=success'
+Dec 08 11:02:52 sonic audit[7213]: CRED_REFR pid=7213 uid=0 auid=1000 ses=7 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:52 sonic sudo[7213]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:02:52 sonic audit[7213]: USER_START pid=7213 uid=0 auid=1000 ses=7 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:52 sonic audit[7213]: USER_END pid=7213 uid=0 auid=1000 ses=7 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:52 sonic audit[7213]: CRED_DISP pid=7213 uid=0 auid=1000 ses=7 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:52 sonic sudo[7213]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:02:53 sonic integrity_check[6042]: Container ucentral-client does not exist yet, waiting...
+Dec 08 11:02:53 sonic sshd[7079]: Received disconnect from 172.17.1.1 port 57890:11: disconnected by user
+Dec 08 11:02:53 sonic sshd[7079]: Disconnected from 172.17.1.1 port 57890
+Dec 08 11:02:53 sonic sshd[7069]: pam_unix(sshd:session): session closed for user admin
+Dec 08 11:02:53 sonic audit[7069]: USER_END pid=7069 uid=0 auid=1000 ses=7 msg='op=PAM:session_close acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:02:53 sonic audit[7069]: CRED_DISP pid=7069 uid=0 auid=1000 ses=7 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:02:53 sonic mgmt_vlan[6879]: Subscribing to LLDP_CUSTOM_TLV changes...
+Dec 08 11:02:56 sonic sudo[7199]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:02:56 sonic audit[7199]: USER_END pid=7199 uid=0 auid=1000 ses=7 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:56 sonic audit[7199]: CRED_DISP pid=7199 uid=0 auid=1000 ses=7 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:02:58 sonic config[7237]: Load default setting is executing
+Dec 08 11:03:01 sonic sudo[7285]:     root : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/usr/bin/decode-syseeprom -m
+Dec 08 11:03:01 sonic audit[7285]: USER_CMD pid=7285 uid=0 auid=4294967295 ses=4294967295 msg='cwd="/" cmd=6465636F64652D737973656570726F6D202D6D terminal=? res=success'
+Dec 08 11:03:01 sonic audit[7285]: CRED_REFR pid=7285 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:01 sonic sudo[7285]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:03:01 sonic audit[7285]: USER_START pid=7285 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:01 sonic audit[7289]: NETFILTER_CFG table=filter family=3 entries=4 op=xt_replace pid=7289 comm="arptables"
+Dec 08 11:03:01 sonic audit[7289]: SYSCALL arch=c00000b7 syscall=208 success=yes exit=0 a0=4 a1=0 a2=60 a3=aaaabebe84a0 items=0 ppid=7288 pid=7289 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=4294967295 comm="arptables" exe="/sbin/arptables" key=(null)
+Dec 08 11:03:01 sonic audit: PROCTITLE proctitle=6172707461626C6573002D5A
+Dec 08 11:03:02 sonic audit[7294]: USER_ACCT pid=7294 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 11:03:02 sonic audit[7294]: CRED_ACQ pid=7294 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 11:03:02 sonic audit[7294]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=fffff901ed10 a2=1 a3=fffff901ed28 items=0 ppid=1712 pid=7294 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=8 comm="cron" exe="/usr/sbin/cron" key=(null)
+Dec 08 11:03:02 sonic audit: PROCTITLE proctitle=2F7573722F7362696E2F43524F4E002D66
+Dec 08 11:03:02 sonic CRON[7294]: pam_unix(cron:session): session opened for user root by (uid=0)
+Dec 08 11:03:02 sonic audit[7294]: USER_START pid=7294 uid=0 auid=0 ses=8 msg='op=PAM:session_open acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 11:03:02 sonic CRON[7295]: (root) CMD (/usr/bin/feedbmc > /dev/null 2>&1)
+Dec 08 11:03:02 sonic audit[7294]: CRED_DISP pid=7294 uid=0 auid=0 ses=8 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 11:03:02 sonic CRON[7294]: pam_unix(cron:session): session closed for user root
+Dec 08 11:03:02 sonic audit[7294]: USER_END pid=7294 uid=0 auid=0 ses=8 msg='op=PAM:session_close acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 11:03:03 sonic audit[7285]: USER_END pid=7285 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:03 sonic audit[7285]: CRED_DISP pid=7285 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:03 sonic sudo[7285]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:03:04 sonic audit[7327]: USER_CMD pid=7327 uid=0 auid=4294967295 ses=4294967295 msg='cwd="/" cmd=6465636F64652D737973656570726F6D202D6D terminal=? res=success'
+Dec 08 11:03:04 sonic audit[7327]: CRED_REFR pid=7327 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:04 sonic audit[7327]: USER_START pid=7327 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:04 sonic sudo[7327]:     root : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/usr/bin/decode-syseeprom -m
+Dec 08 11:03:04 sonic sudo[7327]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:03:07 sonic integrity_check[6042]: All containers fully ready.
+Dec 08 11:03:07 sonic integrity_check[6042]: === Run ALL integrity check ===
+Dec 08 11:03:07 sonic audit[7327]: USER_END pid=7327 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:07 sonic audit[7327]: CRED_DISP pid=7327 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:07 sonic sudo[7327]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:03:07 sonic integrity_check[6042]: Container dot1x is not running, skip AIDE check
+Dec 08 11:03:08 sonic sonic-ztp[5449]: Waiting for system online status before continuing ZTP. (This may take 30--120 seconds).
+Dec 08 11:03:08 sonic integrity_check[6042]: Container mstpd is not running, skip AIDE check
+Dec 08 11:03:11 sonic procdockerstatsd[2577]: system is started, status is running!
+Dec 08 11:03:11 sonic integrity_check[6042]: AIDE run: docker exec syncd /usr/bin/aide --check --config /etc/aide/aide.conf
+Dec 08 11:03:11 sonic integrity_check[6042]: AIDE integrity check passed
+Dec 08 11:03:12 sonic integrity_check[6042]: AIDE run: docker exec lldp /usr/bin/aide --check --config /etc/aide/aide.conf
+Dec 08 11:03:12 sonic integrity_check[6042]: AIDE integrity check passed
+Dec 08 11:03:12 sonic sudo[7671]:     root : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/usr/bin/docker ps
+Dec 08 11:03:12 sonic audit[7671]: USER_CMD pid=7671 uid=0 auid=4294967295 ses=4294967295 msg='cwd="/" cmd=646F636B6572207073 terminal=? res=success'
+Dec 08 11:03:12 sonic audit[7671]: CRED_REFR pid=7671 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:12 sonic sudo[7671]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:03:12 sonic audit[7671]: USER_START pid=7671 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:13 sonic sudo[7671]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:03:13 sonic audit[7671]: USER_END pid=7671 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:13 sonic audit[7671]: CRED_DISP pid=7671 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:13 sonic integrity_check[6042]: AIDE run: docker exec pmon /usr/bin/aide --check --config /etc/aide/aide.conf
+Dec 08 11:03:13 sonic integrity_check[6042]: AIDE integrity check passed
+Dec 08 11:03:13 sonic sonic-ztp[5449]: System is ready to respond.
+Dec 08 11:03:13 sonic systemd[1]: Starting Update interfaces configuration...
+Dec 08 11:03:13 sonic integrity_check[6042]: Container exporter is not running, skip AIDE check
+Dec 08 11:03:14 sonic integrity_check[6042]: Container iccpd is not running, skip AIDE check
+Dec 08 11:03:14 sonic integrity_check[6042]: Container snooping is not running, skip AIDE check
+Dec 08 11:03:14 sonic ucentral-client[6039]: Connection is out of sync: dial tcp: lookup openwifi.wlan.local on 8.8.8.8:53: read udp 172.17.1.11:38495->8.8.8.8:53: i/o timeout, retrying in 20s...
+Dec 08 11:03:14 sonic integrity_check[6042]: Container l2mcd is not running, skip AIDE check
+Dec 08 11:03:16 sonic integrity_check[6042]: AIDE run: docker exec bgp /usr/bin/aide --check --config /etc/aide/aide.conf
+Dec 08 11:03:16 sonic integrity_check[6042]: AIDE integrity check passed
+Dec 08 11:03:16 sonic integrity_check[6042]: Container sflow is not running, skip AIDE check
+Dec 08 11:03:16 sonic integrity_check[6042]: Container snmp is not running, skip AIDE check
+Dec 08 11:03:17 sonic integrity_check[6042]: Container ptp is not running, skip AIDE check
+Dec 08 11:03:17 sonic dhclient[7924]: DHCPRELEASE on eth0 to 172.17.1.1 port 67
+Dec 08 11:03:17 sonic integrity_check[6042]: Container macsec is not running, skip AIDE check
+Dec 08 11:03:18 sonic integrity_check[6042]: Container radv is not running, skip AIDE check
+Dec 08 11:03:18 sonic audit[7997]: USER_AUTH pid=7997 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="root" exe="/usr/bin/vtysh" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:19 sonic integrity_check[6042]: AIDE run: docker exec proxy /usr/bin/aide --check --config /etc/aide/aide.conf
+Dec 08 11:03:19 sonic integrity_check[6042]: AIDE integrity check passed
+Dec 08 11:03:19 sonic integrity_check[6042]: Container ucentral-client is not running, skip AIDE check
+Dec 08 11:03:20 sonic integrity_check[6042]: Container telemetry is not running, skip AIDE check
+Dec 08 11:03:20 sonic integrity_check[6042]: AIDE run: docker exec dhcp_relay /usr/bin/aide --check --config /etc/aide/aide.conf
+Dec 08 11:03:20 sonic integrity_check[6042]: AIDE integrity check passed
+Dec 08 11:03:21 sonic integrity_check[6042]: AIDE run: docker exec slad /usr/bin/aide --check --config /etc/aide/aide.conf
+Dec 08 11:03:21 sonic integrity_check[6042]: AIDE integrity check passed
+Dec 08 11:03:23 sonic integrity_check[6042]: AIDE run: docker exec swss /usr/bin/aide --check --config /etc/aide/aide.conf
+Dec 08 11:03:23 sonic integrity_check[6042]: AIDE integrity check passed
+Dec 08 11:03:24 sonic integrity_check[6042]: AIDE run: docker exec database /usr/bin/aide --check --config /etc/aide/aide.conf
+Dec 08 11:03:24 sonic integrity_check[6042]: AIDE integrity check passed
+Dec 08 11:03:25 sonic integrity_check[6042]: AIDE run: docker exec teamd /usr/bin/aide --check --config /etc/aide/aide.conf
+Dec 08 11:03:25 sonic integrity_check[6042]: AIDE integrity check passed
+Dec 08 11:03:26 sonic kernel: mvneta 7f020000.ethernet eth0: Link is Down
+Dec 08 11:03:28 sonic interfaces-config.sh[7722]: net.ipv6.conf.eth0.accept_ra_defrtr = 1
+Dec 08 11:03:28 sonic interfaces-config.sh[7722]: net.ipv6.conf.eth0.accept_ra = 1
+Dec 08 11:03:31 sonic systemd[1]: Stopping LSB: Start NTP daemon...
+Dec 08 11:03:31 sonic ntpd[7104]: ntpd exiting on signal 15 (Terminated)
+Dec 08 11:03:31 sonic ntp[8454]: Stopping NTP server: ntpd.
+Dec 08 11:03:31 sonic systemd[1]: Stopped LSB: Start NTP daemon.
+Dec 08 11:03:31 sonic audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=ntp comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:31 sonic systemd[1]: Stopping ifupdown2 networking initialization...
+Dec 08 11:03:31 sonic networking[8468]: networking: Deconfiguring network interfaces
+Dec 08 11:03:32 sonic networking[8468]: warning: netlink: ip link show: netlink: cannot get ifname for index 6: operation failed with 'No such device' (19)
+Dec 08 11:03:32 sonic networking[8468]: warning: netlink: ip link show: netlink: cannot get ifname for index 9: operation failed with 'No such device' (19)
+Dec 08 11:03:32 sonic networking[8468]: error: docker0: parsing birdge IFLA_INFO_DATA 30: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:32 sonic networking[8468]: error: docker0: parsing birdge IFLA_INFO_DATA 31: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:32 sonic networking[8468]: error: docker0: parsing birdge IFLA_INFO_DATA 32: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:32 sonic networking[8468]: error: docker0: parsing birdge IFLA_INFO_DATA 33: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:32 sonic networking[8468]: error: docker0: parsing birdge IFLA_INFO_DATA 34: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:32 sonic networking[8468]: error: docker0: parsing birdge IFLA_INFO_DATA 35: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:32 sonic networking[8468]: error: Bridge: parsing birdge IFLA_INFO_DATA 30: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:32 sonic networking[8468]: error: Bridge: parsing birdge IFLA_INFO_DATA 31: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:32 sonic networking[8468]: error: Bridge: parsing birdge IFLA_INFO_DATA 32: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:32 sonic networking[8468]: error: Bridge: parsing birdge IFLA_INFO_DATA 33: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:32 sonic networking[8468]: error: Bridge: parsing birdge IFLA_INFO_DATA 34: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:32 sonic networking[8468]: error: Bridge: parsing birdge IFLA_INFO_DATA 35: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:32 sonic audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=networking comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:32 sonic systemd[1]: Stopped ifupdown2 networking initialization.
+Dec 08 11:03:32 sonic systemd[1]: Starting ifupdown2 networking initialization...
+Dec 08 11:03:32 sonic networking[8485]: networking: Configuring network interfaces
+Dec 08 11:03:33 sonic networking[8485]: warning: netlink: ip link show: netlink: cannot get ifname for index 6: operation failed with 'No such device' (19)
+Dec 08 11:03:33 sonic networking[8485]: warning: netlink: ip link show: netlink: cannot get ifname for index 9: operation failed with 'No such device' (19)
+Dec 08 11:03:33 sonic networking[8485]: error: docker0: parsing birdge IFLA_INFO_DATA 30: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:33 sonic networking[8485]: error: docker0: parsing birdge IFLA_INFO_DATA 31: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:33 sonic networking[8485]: error: docker0: parsing birdge IFLA_INFO_DATA 32: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:33 sonic networking[8485]: error: docker0: parsing birdge IFLA_INFO_DATA 33: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:33 sonic networking[8485]: error: docker0: parsing birdge IFLA_INFO_DATA 34: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:33 sonic networking[8485]: error: docker0: parsing birdge IFLA_INFO_DATA 35: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:33 sonic networking[8485]: error: Bridge: parsing birdge IFLA_INFO_DATA 30: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:33 sonic networking[8485]: error: Bridge: parsing birdge IFLA_INFO_DATA 31: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:33 sonic networking[8485]: error: Bridge: parsing birdge IFLA_INFO_DATA 32: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:33 sonic networking[8485]: error: Bridge: parsing birdge IFLA_INFO_DATA 33: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:33 sonic networking[8485]: error: Bridge: parsing birdge IFLA_INFO_DATA 34: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:33 sonic networking[8485]: error: Bridge: parsing birdge IFLA_INFO_DATA 35: unsupported operand type(s) for /: 'NoneType' and 'int'
+Dec 08 11:03:33 sonic kernel: mvneta 7f020000.ethernet eth0: PHY [7f022004.mdio-mii:01] driver [Marvell 88E1510] (irq=POLL)
+Dec 08 11:03:33 sonic kernel: mvneta 7f020000.ethernet eth0: configuring for phy/sgmii link mode
+Dec 08 11:03:34 sonic audit[8538]: USER_AUTH pid=8538 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="root" exe="/usr/bin/vtysh" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:36 sonic kernel: mvneta 7f020000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+Dec 08 11:03:36 sonic kernel: IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+Dec 08 11:03:42 sonic dhclient[8508]: DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 5
+Dec 08 11:03:50 sonic dhclient[8676]: DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 5
+Dec 08 11:03:50 sonic dhclient[8801]: DHCPREQUEST of 172.17.1.11 on eth0 to 255.255.255.255 port 67
+Dec 08 11:03:50 sonic dhclient[8801]: DHCPOFFER of 172.17.1.11 from 172.17.1.1
+Dec 08 11:03:50 sonic dhclient[8801]: DHCPACK of 172.17.1.11 from 172.17.1.1
+Dec 08 11:03:51 sonic audit[8836]: USER_AUTH pid=8836 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="root" exe="/usr/bin/vtysh" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:52 sonic integrity_check[6042]: AIDE run: /usr/bin/aide --check --config /etc/aide/aide.conf
+Dec 08 11:03:52 sonic integrity_check[6042]: AIDE integrity check passed
+Dec 08 11:03:52 sonic integrity_check[6042]: Filesystem mount check passed
+Dec 08 11:03:53 sonic sudo[8896]:     root : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/usr/bin/decode-syseeprom -m
+Dec 08 11:03:53 sonic audit[8896]: USER_CMD pid=8896 uid=0 auid=4294967295 ses=4294967295 msg='cwd="/" cmd=6465636F64652D737973656570726F6D202D6D terminal=? res=success'
+Dec 08 11:03:53 sonic audit[8896]: CRED_REFR pid=8896 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:53 sonic sudo[8896]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:03:53 sonic audit[8896]: USER_START pid=8896 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:54 sonic sshd[8906]: error: Could not load host key: /etc/ssh/ssh_host_ecdsa_key
+Dec 08 11:03:54 sonic sshd[8906]: error: Could not load host key: /etc/ssh/ssh_host_ed25519_key
+Dec 08 11:03:54 sonic audit[8906]: USER_AUTH pid=8906 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:03:54 sonic audit[8906]: USER_ACCT pid=8906 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:03:54 sonic sshd[8906]: Accepted password for admin from 172.17.1.1 port 59850 ssh2
+Dec 08 11:03:54 sonic audit[8906]: CRED_ACQ pid=8906 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:03:54 sonic audit[8906]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=4 a0=4 a1=ffffe930d550 a2=4 a3=ffffe930d568 items=0 ppid=1731 pid=8906 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=9 comm="sshd" exe="/usr/sbin/sshd" key=(null)
+Dec 08 11:03:54 sonic audit: PROCTITLE proctitle=737368643A2061646D696E205B707269765D
+Dec 08 11:03:54 sonic sshd[8906]: pam_unix(sshd:session): session opened for user admin by (uid=0)
+Dec 08 11:03:54 sonic audit[8906]: USER_START pid=8906 uid=0 auid=1000 ses=9 msg='op=PAM:session_open acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:03:54 sonic audit[8929]: CRED_ACQ pid=8929 uid=0 auid=1000 ses=9 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:03:55 sonic sudo[8933]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/bin/dmesg
+Dec 08 11:03:55 sonic audit[8933]: USER_CMD pid=8933 uid=1000 auid=1000 ses=9 msg='cwd="/home/admin" cmd="dmesg" terminal=? res=success'
+Dec 08 11:03:55 sonic audit[8933]: CRED_REFR pid=8933 uid=0 auid=1000 ses=9 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:55 sonic audit[8933]: USER_START pid=8933 uid=0 auid=1000 ses=9 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:55 sonic sudo[8933]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:03:55 sonic sudo[8933]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:03:55 sonic audit[8933]: USER_END pid=8933 uid=0 auid=1000 ses=9 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:55 sonic audit[8933]: CRED_DISP pid=8933 uid=0 auid=1000 ses=9 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:55 sonic sshd[8929]: Received disconnect from 172.17.1.1 port 59850:11: disconnected by user
+Dec 08 11:03:55 sonic sshd[8929]: Disconnected from 172.17.1.1 port 59850
+Dec 08 11:03:55 sonic sshd[8906]: pam_unix(sshd:session): session closed for user admin
+Dec 08 11:03:55 sonic audit[8906]: USER_END pid=8906 uid=0 auid=1000 ses=9 msg='op=PAM:session_close acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:03:55 sonic audit[8906]: CRED_DISP pid=8906 uid=0 auid=1000 ses=9 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:03:55 sonic sudo[8896]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:03:55 sonic audit[8896]: USER_END pid=8896 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:55 sonic audit[8896]: CRED_DISP pid=8896 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:56 sonic sudo[8960]:     root : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/usr/bin/decode-syseeprom -m
+Dec 08 11:03:56 sonic audit[8960]: USER_CMD pid=8960 uid=0 auid=4294967295 ses=4294967295 msg='cwd="/" cmd=6465636F64652D737973656570726F6D202D6D terminal=? res=success'
+Dec 08 11:03:56 sonic audit[8960]: CRED_REFR pid=8960 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:56 sonic sudo[8960]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:03:56 sonic audit[8960]: USER_START pid=8960 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:58 sonic sudo[8960]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:03:58 sonic audit[8960]: USER_END pid=8960 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:03:58 sonic audit[8960]: CRED_DISP pid=8960 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:04:00 sonic sudo[9049]:     root : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/usr/bin/decode-syseeprom -m
+Dec 08 11:04:00 sonic audit[9049]: USER_CMD pid=9049 uid=0 auid=4294967295 ses=4294967295 msg='cwd="/" cmd=6465636F64652D737973656570726F6D202D6D terminal=? res=success'
+Dec 08 11:04:00 sonic audit[9049]: CRED_REFR pid=9049 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:04:00 sonic audit[9049]: USER_START pid=9049 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:04:00 sonic sudo[9049]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:04:01 sonic audit[9061]: USER_ACCT pid=9061 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 11:04:01 sonic audit[9061]: CRED_ACQ pid=9061 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 11:04:01 sonic audit[9061]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=fffff901ed10 a2=1 a3=fffff901ed28 items=0 ppid=1712 pid=9061 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=10 comm="cron" exe="/usr/sbin/cron" key=(null)
+Dec 08 11:04:01 sonic audit: PROCTITLE proctitle=2F7573722F7362696E2F43524F4E002D66
+Dec 08 11:04:01 sonic CRON[9061]: pam_unix(cron:session): session opened for user root by (uid=0)
+Dec 08 11:04:01 sonic audit[9061]: USER_START pid=9061 uid=0 auid=0 ses=10 msg='op=PAM:session_open acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 11:04:01 sonic CRON[9062]: (root) CMD (/usr/bin/feedbmc > /dev/null 2>&1)
+Dec 08 11:04:01 sonic audit[9061]: CRED_DISP pid=9061 uid=0 auid=0 ses=10 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 11:04:01 sonic audit[9061]: USER_END pid=9061 uid=0 auid=0 ses=10 msg='op=PAM:session_close acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 11:04:01 sonic CRON[9061]: pam_unix(cron:session): session closed for user root
+Dec 08 11:04:01 sonic sudo[9049]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:04:01 sonic audit[9049]: USER_END pid=9049 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:04:01 sonic audit[9049]: CRED_DISP pid=9049 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:04:01 sonic integrity_check[6042]: config_db.json check passed
+Dec 08 11:04:01 sonic audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=integrity_check comm="systemd" exe="/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 08 11:04:03 sonic sshd[9098]: error: Could not load host key: /etc/ssh/ssh_host_ecdsa_key
+Dec 08 11:04:03 sonic sshd[9098]: error: Could not load host key: /etc/ssh/ssh_host_ed25519_key
+Dec 08 11:04:03 sonic audit[9098]: USER_AUTH pid=9098 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:04:04 sonic audit[9098]: USER_ACCT pid=9098 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:04:04 sonic sshd[9098]: Accepted password for admin from 172.17.1.1 port 38374 ssh2
+Dec 08 11:04:04 sonic audit[9098]: CRED_ACQ pid=9098 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:04:04 sonic audit[9098]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=4 a0=4 a1=fffff2cc5e90 a2=4 a3=fffff2cc5ea8 items=0 ppid=1731 pid=9098 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=11 comm="sshd" exe="/usr/sbin/sshd" key=(null)
+Dec 08 11:04:04 sonic audit: PROCTITLE proctitle=737368643A2061646D696E205B707269765D
+Dec 08 11:04:04 sonic sshd[9098]: pam_unix(sshd:session): session opened for user admin by (uid=0)
+Dec 08 11:04:04 sonic audit[9098]: USER_START pid=9098 uid=0 auid=1000 ses=11 msg='op=PAM:session_open acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:04:04 sonic audit[9105]: CRED_ACQ pid=9105 uid=0 auid=1000 ses=11 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:04:04 sonic sudo[9110]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/bin/dmesg
+Dec 08 11:04:04 sonic audit[9110]: USER_CMD pid=9110 uid=1000 auid=1000 ses=11 msg='cwd="/home/admin" cmd="dmesg" terminal=? res=success'
+Dec 08 11:04:04 sonic audit[9110]: CRED_REFR pid=9110 uid=0 auid=1000 ses=11 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:04:04 sonic audit[9110]: USER_START pid=9110 uid=0 auid=1000 ses=11 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:04:04 sonic sudo[9110]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:04:04 sonic sudo[9110]: pam_unix(sudo:session): session closed for user root
+Dec 08 11:04:04 sonic audit[9110]: USER_END pid=9110 uid=0 auid=1000 ses=11 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:04:04 sonic audit[9110]: CRED_DISP pid=9110 uid=0 auid=1000 ses=11 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:04:04 sonic sshd[9105]: Received disconnect from 172.17.1.1 port 38374:11: disconnected by user
+Dec 08 11:04:04 sonic sshd[9105]: Disconnected from 172.17.1.1 port 38374
+Dec 08 11:04:04 sonic sshd[9098]: pam_unix(sshd:session): session closed for user admin
+Dec 08 11:04:04 sonic audit[9098]: USER_END pid=9098 uid=0 auid=1000 ses=11 msg='op=PAM:session_close acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:04:04 sonic audit[9098]: CRED_DISP pid=9098 uid=0 auid=1000 ses=11 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:04:04 sonic sshd[9114]: error: Could not load host key: /etc/ssh/ssh_host_ecdsa_key
+Dec 08 11:04:04 sonic sshd[9114]: error: Could not load host key: /etc/ssh/ssh_host_ed25519_key
+Dec 08 11:04:04 sonic audit[9114]: USER_AUTH pid=9114 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:04:04 sonic audit[9114]: USER_ACCT pid=9114 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:04:04 sonic sshd[9114]: Accepted password for admin from 172.17.1.1 port 38380 ssh2
+Dec 08 11:04:04 sonic audit[9114]: CRED_ACQ pid=9114 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:04:04 sonic audit[9114]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=4 a0=4 a1=fffff9a21f80 a2=4 a3=fffff9a21f98 items=0 ppid=1731 pid=9114 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=12 comm="sshd" exe="/usr/sbin/sshd" key=(null)
+Dec 08 11:04:04 sonic audit: PROCTITLE proctitle=737368643A2061646D696E205B707269765D
+Dec 08 11:04:04 sonic sshd[9114]: pam_unix(sshd:session): session opened for user admin by (uid=0)
+Dec 08 11:04:04 sonic audit[9114]: USER_START pid=9114 uid=0 auid=1000 ses=12 msg='op=PAM:session_open acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:04:04 sonic audit[9121]: CRED_ACQ pid=9121 uid=0 auid=1000 ses=12 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 11:04:04 sonic dhclient[8801]: bound to 172.17.1.11 -- renewal in 264 seconds.
+Dec 08 11:04:04 sonic sudo[9123]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/bin/journalctl -b --no-pager
+Dec 08 11:04:04 sonic audit[9123]: USER_CMD pid=9123 uid=1000 auid=1000 ses=12 msg='cwd="/home/admin" cmd=6A6F75726E616C63746C202D62202D2D6E6F2D7061676572 terminal=? res=success'
+Dec 08 11:04:04 sonic audit[9123]: CRED_REFR pid=9123 uid=0 auid=1000 ses=12 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 11:04:04 sonic sudo[9123]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 11:04:04 sonic audit[9123]: USER_START pid=9123 uid=0 auid=1000 ses=12 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'

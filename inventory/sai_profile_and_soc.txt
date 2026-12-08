@@ -1,0 +1,90 @@
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Led:
+total 0
+drwxr-xr-x  2 root root    0 Dec  8 10:38 .
+drwxr-xr-x 10 root root    0 Dec  8 10:38 ..
+-rw-r--r--  1 root root 4096 Dec  8 10:38 led_loc
+-rw-r--r--  1 root root 4096 Dec  8 10:38 led_sys
+
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Reset:
+total 0
+drwxr-xr-x  2 root root    0 Dec  8 10:38 .
+drwxr-xr-x 10 root root    0 Dec  8 10:38 ..
+-r--r--r--  1 root root 4096 Dec  8 10:38 hw_reset
+-rw-r--r--  1 root root 4096 Dec  8 10:38 pca9548_rst_ctl
+-rw-r--r--  1 root root 4096 Dec  8 10:38 phy1_rst_ctl
+-rw-r--r--  1 root root 4096 Dec  8 10:38 phy2_rst_ctl
+-rw-r--r--  1 root root 4096 Dec  8 10:38 phy3_rst_ctl
+-rw-r--r--  1 root root 4096 Dec  8 10:38 phy4_rst_ctl
+-rw-r--r--  1 root root 4096 Dec  8 10:38 phy5_rst_ctl
+-rw-r--r--  1 root root 4096 Dec  8 10:38 phy6_rst_ctl
+
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Sensor:
+total 0
+drwxr-xr-x  2 root root    0 Dec  8 10:38 .
+drwxr-xr-x 10 root root    0 Dec  8 10:38 ..
+-r--r--r--  1 root root 4096 Dec  8 10:38 ac5x_lm75
+
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SFP:
+total 0
+drwxr-xr-x  2 root root    0 Dec  8 10:38 .
+drwxr-xr-x 10 root root    0 Dec  8 10:38 ..
+-r--r--r--  1 root root 4096 Dec  8 10:38 SFP_present
+-r--r--r--  1 root root 4096 Dec  8 10:38 SFP_rx_loss
+-rw-r--r--  1 root root 4096 Dec  8 10:38 SFP_tx_ctrl_49
+-rw-r--r--  1 root root 4096 Dec  8 10:38 SFP_tx_ctrl_50
+-rw-r--r--  1 root root 4096 Dec  8 10:38 SFP_tx_ctrl_51
+-rw-r--r--  1 root root 4096 Dec  8 10:38 SFP_tx_ctrl_52
+-r--r--r--  1 root root 4096 Dec  8 10:38 SFP_tx_fault
+-r--r--r--  1 root root 4096 Dec  8 10:38 SFP_tx_stat
+=== SAI PROFILE
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW1-M-AC/buffers.json.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW1-M-AC/buffers_config.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW1-M-AC/buffers_defaults_t0.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW1-M-AC/buffers_defaults_t1.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW1-M-AC/platform.ini
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW1-M-AC/port_config.ini
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW1-M-AC/profile.ini
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW1-M-AC/qos.json.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW1-M-AC/sai.profile
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW2-M-AC/buffers.json.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW2-M-AC/buffers_config.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW2-M-AC/buffers_defaults_t0.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW2-M-AC/buffers_defaults_t1.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW2-M-AC/platform.ini
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW2-M-AC/port_config.ini
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW2-M-AC/profile.ini
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW2-M-AC/qos.json.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-HPW2-M-AC/sai.profile
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-AC/buffers.json.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-AC/buffers_config.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-AC/buffers_defaults_t0.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-AC/buffers_defaults_t1.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-AC/platform.ini
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-AC/port_config.ini
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-AC/profile.ini
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-AC/qos.json.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-AC/sai.profile
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/buffers.json.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/buffers_config.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/buffers_defaults_t0.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/buffers_defaults_t1.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/platform.ini
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/port_config.ini
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/profile.ini
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/qos.json.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/sai.profile
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-SWP2/buffers.json.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-SWP2/buffers_config.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-SWP2/buffers_defaults_t0.j2
+/usr/share/sonic/device/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-SWP2/buffers_defaults_t1.j2
+=== SOC FILES
+/usr/share/sonic/device/x86_64-accton_as4630_54pe-r0/led_proc_init.soc
+/usr/share/sonic/device/x86_64-accton_as5712_54x-r0/led_proc_init.soc
+/usr/share/sonic/device/x86_64-accton_as5812_54t-r0/led_proc_init.soc
+/usr/share/sonic/device/x86_64-accton_as5812_54x-r0/led_proc_init.soc
+/usr/share/sonic/device/x86_64-accton_as6712_32x-r0/led_proc_init.soc
+/usr/share/sonic/device/x86_64-accton_as7312_54x-r0/led_proc_init.soc
+/usr/share/sonic/device/x86_64-accton_as7312_54xs-r0/led_proc_init.soc
+/usr/share/sonic/device/x86_64-accton_as7315_27xb-r0/led_proc_init.soc
+/usr/share/sonic/device/x86_64-accton_as7326_56x-r0/led_proc_init.soc
+/usr/share/sonic/device/x86_64-accton_as7712_32x-r0/led_proc_init.soc

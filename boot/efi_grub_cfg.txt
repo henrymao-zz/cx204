@@ -1,0 +1,35 @@
+insmod sleep
+terminal_input console
+terminal_output console
+
+set timeout=5
+source $prefix/grubenv
+set default=0
+set default="${saved_entry}"
+menuentry 'SONiC-OS-V5.2R018P02-20261117.222917' {
+        search --no-floppy --label --set=root SONiC-OS
+        echo    'Loading SONiC-OS OS kernel ...'
+        insmod gzio
+        insmod part_msdos
+        insmod ext2
+        devicetree /image-V5.2R018P02-20261117.222917/boot/ac5x-204.dtb
+        linux   /image-V5.2R018P02-20261117.222917/boot/vmlinuz-5.10.34-103 root=UUID=df815f57-6f38-4d91-ad2a-8ee621141b9e rw console=tty0 console=ttyS0,115200n8 quiet                  net.ifnames=0 biosdevname=0                 loop=/image-V5.2R018P02-20261117.222917/fs.squashfs loopfstype=squashfs                 default_hugepagesz=32M hugepagesz=32M hugepages=4                 apparmor=1 security=apparmor varlog_size=4096 usbcore.autosuspend=-1                 efi_pstore.pstore_disable=1 pstore.backend=ramoops
+        echo    'Loading SONiC-OS OS initial ramdisk ...'
+        initrd  /image-V5.2R018P02-20261117.222917/boot/initrd.img-5.10.34-103
+}
+menuentry 'SONiC-OS-0-V5.2R018P02-20261117.222917' {
+        search --no-floppy --label --set=root SONiC-OS
+        echo    'Loading SONiC-OS OS kernel ...'
+        insmod gzio
+        insmod part_msdos
+        insmod ext2
+        devicetree /image-0-V5.2R018P02-20261117.222917/boot/ac5x-204.dtb
+        linux   /image-0-V5.2R018P02-20261117.222917/boot/vmlinuz-5.10.34-103 root=UUID=df815f57-6f38-4d91-ad2a-8ee621141b9e rw console=tty0 console=ttyS0,115200n8 quiet                  net.ifnames=0 biosdevname=0                 loop=/image-0-V5.2R018P02-20261117.222917/fs.squashfs loopfstype=squashfs                 default_hugepagesz=32M hugepagesz=32M hugepages=4                 apparmor=1 security=apparmor varlog_size=4096 usbcore.autosuspend=-1                 efi_pstore.pstore_disable=1 pstore.backend=ramoops
+        echo    'Loading SONiC-OS OS initial ramdisk ...'
+        initrd  /image-0-V5.2R018P02-20261117.222917/boot/initrd.img-5.10.34-103
+}
+menuentry 'ONIE INSTALL' {
+        search --no-floppy --fs-uuid --set=root 0000-0050
+        echo    'Loading ONIE ...'
+        chainloader /EFI/onie/grubaa64.efi
+}

@@ -1,0 +1,62 @@
+=== SYSEEPROM
+TlvInfo Header:
+   Id String:    TlvInfo
+   Version:      1
+   Total Length: 240
+TLV Name             Code Len Value
+-------------------- ---- --- -----
+Product Name         0x21  15 CX204Y-24GT-M-S
+Part Number          0x22  28 GESP1U-M2-4Y24GT-HPW0-F1AC65
+Serial Number        0x23  11 F03716BC349
+Base MAC Address     0x24   6 60:EB:5A:01:92:D3
+Manufacture Date     0x25  19 26/11/2026 10:36:15
+Device Version       0x26   1 1
+Label Revision       0x27   1 0
+Platform Name        0x28  34 arm64-asterfusion_cx204y_24gt_c-r0
+ONIE Version         0x29   4 none
+MAC Addresses        0x2A   2 2
+Manufacturer         0x2B  11 Asterfusion
+Manufacture Country  0x2C   2 CN
+Vendor Name          0x2D  11 Asterfusion
+Diag Version         0x2E   4 none
+Service Tag          0x2F   1 X
+Switch Vendor        0x30   7 Marvell
+Main Board Version   0x31  25 SW-AC5X-C1-V2.0-25100C349
+Board2 Version       0x32   4 none
+Board3 Version       0x33   4 none
+Board4 Version       0x34   4 none
+CRC-32               0xFE   4 0x6463A990
+(checksum valid)
+=== show platform syseeprom
+TlvInfo Header:
+   Id String:    TlvInfo
+   Version:      1
+   Total Length: 240
+TLV Name             Code Len Value
+-------------------- ---- --- -----
+Product Name         0x21  15 CX204Y-24GT-M-S
+Part Number          0x22  28 GESP1U-M2-4Y24GT-HPW0-F1AC65
+Serial Number        0x23  11 F03716BC349
+Base MAC Address     0x24   6 60:EB:5A:01:92:D3
+Manufacture Date     0x25  19 26/11/2026 10:36:15
+Device Version       0x26   1 1
+Label Revision       0x27   1 0
+Platform Name        0x28  34 arm64-asterfusion_cx204y_24gt_c-r0
+ONIE Version         0x29   4 none
+MAC Addresses        0x2A   2 2
+Manufacturer         0x2B  11 Asterfusion
+Manufacture Country  0x2C   2 CN
+Vendor Name          0x2D  11 Asterfusion
+Diag Version         0x2E   4 none
+Service Tag          0x2F   1 X
+Switch Vendor        0x30   7 Marvell
+Main Board Version   0x31  25 SW-AC5X-C1-V2.0-25100C349
+Board2 Version       0x32   4 none
+Board3 Version       0x33   4 none
+Board4 Version       0x34   4 none
+CRC-32               0xFE   4 0x6463A990
+
+(checksum valid)
+
+=== LEDS
+--- /sys/class/leds/*

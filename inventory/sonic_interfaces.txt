@@ -1,0 +1,111 @@
+  Interface    Lanes    Speed    Auto Neg    MTU    FEC       Alias    Oper    Admin    Optical Type    Asym PFC    If Type
+-----------  -------  -------  ----------  -----  -----  ----------  ------  -------  --------------  ----------  ---------
+  Ethernet1        0       1G          on   9216   none   Ethernet1      up       up             N/A         N/A
+  Ethernet2        1       1G          on   9216   none   Ethernet2      up       up             N/A         N/A
+  Ethernet3        2       1G          on   9216   none   Ethernet3    down       up             N/A         N/A
+  Ethernet4        3       1G          on   9216   none   Ethernet4    down       up             N/A         N/A
+  Ethernet5        4       1G          on   9216   none   Ethernet5    down       up             N/A         N/A
+  Ethernet6        5       1G          on   9216   none   Ethernet6    down       up             N/A         N/A
+  Ethernet7        6       1G          on   9216   none   Ethernet7    down       up             N/A         N/A
+  Ethernet8        7       1G          on   9216   none   Ethernet8    down       up             N/A         N/A
+  Ethernet9        8       1G          on   9216   none   Ethernet9    down       up             N/A         N/A
+ Ethernet10        9       1G          on   9216   none  Ethernet10    down       up             N/A         N/A
+ Ethernet11       10       1G          on   9216   none  Ethernet11    down       up             N/A         N/A
+ Ethernet12       11       1G          on   9216   none  Ethernet12    down       up             N/A         N/A
+ Ethernet13       12       1G          on   9216   none  Ethernet13    down       up             N/A         N/A
+ Ethernet14       13       1G          on   9216   none  Ethernet14    down       up             N/A         N/A
+ Ethernet15       14       1G          on   9216   none  Ethernet15    down       up             N/A         N/A
+ Ethernet16       15       1G          on   9216   none  Ethernet16    down       up             N/A         N/A
+ Ethernet17       16       1G          on   9216   none  Ethernet17    down       up             N/A         N/A
+ Ethernet18       17       1G          on   9216   none  Ethernet18    down       up             N/A         N/A
+ Ethernet19       18       1G          on   9216   none  Ethernet19    down       up             N/A         N/A
+ Ethernet20       19       1G          on   9216   none  Ethernet20    down       up             N/A         N/A
+ Ethernet21       20       1G          on   9216   none  Ethernet21    down       up             N/A         N/A
+ Ethernet22       21       1G          on   9216   none  Ethernet22    down       up             N/A         N/A
+ Ethernet23       22       1G          on   9216   none  Ethernet23    down       up             N/A         N/A
+ Ethernet24       23       1G          on   9216   none  Ethernet24    down       up             N/A         N/A
+ Ethernet25       48      25G          on   9216   none  Ethernet25    down       up  SFP/SFP+/SFP28         N/A
+ Ethernet26       49      25G          on   9216   none  Ethernet26    down       up  SFP/SFP+/SFP28         N/A
+ Ethernet27       50      25G          on   9216   none  Ethernet27    down       up             N/A         N/A
+ Ethernet28       51      25G          on   9216   none  Ethernet28    down       up             N/A         N/A
+===TRANSCEIVER
+Ethernet1: SFP EEPROM Not detected
+
+Ethernet2: SFP EEPROM Not detected
+
+Ethernet3: SFP EEPROM Not detected
+
+Ethernet4: SFP EEPROM Not detected
+
+Ethernet5: SFP EEPROM Not detected
+
+Ethernet6: SFP EEPROM Not detected
+
+Ethernet7: SFP EEPROM Not detected
+
+Ethernet8: SFP EEPROM Not detected
+
+Ethernet9: SFP EEPROM Not detected
+
+Ethernet10: SFP EEPROM Not detected
+
+Ethernet11: SFP EEPROM Not detected
+
+Ethernet12: SFP EEPROM Not detected
+
+Ethernet13: SFP EEPROM Not detected
+
+Ethernet14: SFP EEPROM Not detected
+
+Ethernet15: SFP EEPROM Not detected
+
+Ethernet16: SFP EEPROM Not detected
+
+Ethernet17: SFP EEPROM Not detected
+
+Ethernet18: SFP EEPROM Not detected
+
+Ethernet19: SFP EEPROM Not detected
+
+Ethernet20: SFP EEPROM Not detected
+
+Ethernet21: SFP EEPROM Not detected
+
+Ethernet22: SFP EEPROM Not detected
+
+Ethernet23: SFP EEPROM Not detected
+
+Ethernet24: SFP EEPROM Not detected
+
+Ethernet25: SFP EEPROM detected
+        Connector: LC
+        Encoding: 64B/66B
+        Extended Identifier: GBIC/SFP defined by twowire interface ID
+        Extended RateSelect Compliance: Unspecified
+        Identifier: SFP/SFP+/SFP28
+        LengthOM3(UnitsOf10m): 30
+        Nominal Bit Rate(100Mbs): 103
+        Specification compliance: 
+                10GEthernetComplianceCode: 10G Base-SR
+        Vendor Date Code(YYYY-MM-DD Lot): 2026-10-21 
+        Vendor Name: OEM
+        Vendor OUI: 00-90-65
+        Vendor PN: SFP-10G-SR
+        Vendor Rev: A
+        Vendor SN: 022610210572
+
+Ethernet26: SFP EEPROM detected
+        Connector: LC
+        Encoding: 64B/66B
+        Extended Identifier: GBIC/SFP defined by twowire interface ID
+        Extended RateSelect Compliance: Unspecified
+        Identifier: SFP/SFP+/SFP28
+        LengthOM3(UnitsOf10m): 30
+        Nominal Bit Rate(100Mbs): 103
+        Specification compliance: 
+                10GEthernetComplianceCode: 10G Base-SR
+        Vendor Date Code(YYYY-MM-DD Lot): 2026-10-21 
+        Vendor Name: OEM
+        Vendor OUI: 00-90-65
+        Vendor PN: SFP-10G-SR
+        Vendor Rev: A

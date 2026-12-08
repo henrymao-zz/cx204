@@ -1,0 +1,42 @@
+arch=arm
+baudrate=115200
+board=mvebu_alleycat-5
+board_name=mvebu_alleycat-5
+bootdelay=3
+console=console=ttyS0,115200 earlycon=uart8250,mmio32,0xf0512000
+cpu=armv8
+cpuidle=cpuidle.off=1
+eth1addr=00:51:82:11:22:01
+eth2addr=00:51:82:11:22:02
+eth3addr=00:51:82:11:22:03
+eth4addr=00:51:82:11:22:04
+ethaddr=00:51:82:11:22:00
+ethprime=eth0
+extra_params=pci=pcie_bus_safe
+fdt_addr_r=0x201000000
+fdt_high=0xffffffffffffffff
+fdt_name=fdt.dtb
+gatewayip=10.4.50.254
+get_images=tftpboot $kernel_addr_r $image_name; tftpboot $fdt_addr_r $fdt_name; run get_ramfs
+get_ramfs=if test "${ramfs_name}" != "-"; then setenv ramdisk_addr_r 0x8000000; tftpboot $ramdisk_addr_r $ramfs_name; else setenv ramdisk_addr_r -;fi
+hostname=marvell
+image_name=Image
+initrd_addr=0x206000000
+initrd_size=0x2000000
+ipaddr=0.0.0.0
+kernel_addr_r=0x202000000
+loadaddr=0x202000000
+netdev=eth0
+netmask=255.255.255.0
+ramdisk_addr_r=0x206000000
+ramfs_name=-
+root=root=/dev/nfs rw
+rootpath=/srv/nfs/
+serverip=0.0.0.0
+set_bootargs=setenv bootargs $console $root ip=$ipaddr:$serverip:$gatewayip:$netmask:$hostname:$netdev:none nfsroot=$serverip:$rootpath,tcp,v3 $extra_params $cpuidle
+soc=mvebu
+vendor=Marvell
+efi_image=EFI/SONiC-OS/grubaa64.efi
+pse_auto_on=i2c dev 1 && i2c mw 0x7f 0x12 0x00 && i2c mw 0x7f 0x13 0x0f && i2c mw 0x7f 0x14 0x00 && i2c mw 0x7f 0x1d 0xbc && i2c mw 0x7f 0xd7 0x10
+bootefi=fatload mmc 0:1 $kernel_addr_r $efi_image;bootefi $kernel_addr_r
+bootcmd=run bootefi

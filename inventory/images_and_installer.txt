@@ -1,0 +1,23 @@
+=== sonic_installer list
+Root privileges required for this operation
+=== show boot
+Current: SONiC-OS-V5.2R018P02-20261117.222917
+Next: SONiC-OS-V5.2R018P02-20261117.222917
+Available: 
+SONiC-OS-V5.2R018P02-20261117.222917
+SONiC-OS-0-V5.2R018P02-20261117.222917
+
+=== images
+drwxr-xr-x  6 root root  4096 Jan  1  1970 image-0-V5.2R018P02-20261117.222917
+drwxr-xr-x  7 root root  4096 Jan  1  2000 image-V5.2R018P02-20261117.222917
+=== docker ps
+lldp Up 12 minutes
+dhcp_relay Up 12 minutes
+proxy Up 12 minutes
+slad Up 12 minutes
+pmon Up 14 minutes
+syncd Up 14 minutes
+teamd Up 14 minutes
+bgp Up 14 minutes
+swss Up 14 minutes
+database Up 15 minutes

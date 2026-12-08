@@ -1,0 +1,24 @@
+mvcpss.ko: filename:       /home/henrymao/asterfusion/cx204/backup/modules/extra/mvcpss.ko
+mvcpss.ko: license:        Dual BSD/GPL
+mvcpss.ko: srcversion:     pt-gen-jenk@vvenus180:/local/store/cpss_regression/cpss_4.3.12_NIGHT_RUN/cpss
+mvcpss.ko: srcversion:     7e4e5de495 Automatic pre-baseline update (dirty=1)
+mvcpss.ko: version:        CPSS_4.3.12_030
+mvcpss.ko: description:    Marvell's CPSS kernel module
+mvcpss.ko: author:         Yuval Shaia <yshaia@marvell.com>
+mvcpss.ko: license:        GPL
+mvcpss.ko: license:        GPL
+mvcpss.ko: srcversion:     E60B1FFA649BDA4ABEFE0B0
+mvcpss.ko: depends:        
+mvcpss.ko: name:           mvcpss
+mvcpss.ko: vermagic:       5.10.34-103 SMP preempt mod_unload aarch64
+mvcpss.ko: parm:           en_func_pci:Enable PCI function 0/1 (uint)
+mvcpss.ko: parm:           en_func_int:Enable INT function 0/1 (uint)
+mvcpss.ko: parm:           en_func_mbus:Enable MBUS function 0/1 (uint)
+x204y-24gt.ko: filename:       /home/henrymao/asterfusion/cx204/backup/modules/extra/x204y-24gt.ko
+x204y-24gt.ko: license:        GPL
+x204y-24gt.ko: description:    Asterfusion X204Y-24GT-M i2c Driver
+x204y-24gt.ko: author:         Asterfusion Inc.
+x204y-24gt.ko: alias:          i2c:x204y_24gt
+x204y-24gt.ko: depends:        
+x204y-24gt.ko: name:           x204y_24gt
+x204y-24gt.ko: vermagic:       5.10.34-103 SMP preempt mod_unload aarch64

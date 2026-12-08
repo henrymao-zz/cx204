@@ -1,0 +1,443 @@
+/dts-v1/;
+
+/ {
+	model = "Marvell EV-RD-DX1508M-8G4XG board";
+	compatible = "marvell,armada3700";
+	interrupt-parent = <0x01>;
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+
+	reserved-memory {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+
+		buffer@200M {
+			compatible = "shared-dma-pool";
+			no-map;
+			reg = <0x02 0x00 0x00 0x400000>;
+			phandle = <0x02>;
+		};
+	};
+
+	mvDma {
+		compatible = "marvell,mv_dma";
+		memory-region = <0x02>;
+		status = "okay";
+	};
+
+	aliases {
+		serial0 = "/soc/internal-regs@7f000000/serial@12000";
+		serial1 = "/soc/internal-regs@7f000000/serial@12100";
+		spiflash0 = "/soc/spi@805a0000/spi-flash@0";
+		gpio0 = "/soc/internal-regs@7f000000/gpio@18100";
+		ethernet0 = "/soc/behind-32bit-controller@7f000000/ethernet@20000";
+		ethernet1 = "/soc/behind-32bit-controller@7f000000/ethernet@24000";
+		sdhci0 = "/soc/mmc-dma-peripherals@80500000/sdhci@805c0000";
+		pcie0 = "/soc/pcie@800a0000";
+		spi0 = "/soc/spi@805a0000";
+	};
+
+	psci {
+		compatible = "arm,psci-0.2";
+		method = "smc";
+	};
+
+	timer {
+		compatible = "arm,armv8-timer";
+		interrupts = <0x01 0x09 0x04 0x01 0x08 0x04 0x01 0x0a 0x04 0x01 0x07 0x04>;
+		clock-frequency = <0x17d7840>;
+	};
+
+	pmu {
+		compatible = "arm,armv8-pmuv3";
+		interrupts = <0x01 0x0c 0x04>;
+	};
+
+	soc {
+		compatible = "simple-bus";
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+		dma-ranges;
+
+		internal-regs@7f000000 {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+			compatible = "simple-bus";
+			ranges = <0x00 0x00 0x7f000000 0x1000000>;
+			dma-coherent;
+
+			serial@12000 {
+				compatible = "snps,dw-apb-uart";
+				reg = <0x12000 0x100>;
+				reg-shift = <0x02>;
+				interrupts = <0x00 0x53 0x04>;
+				reg-io-width = <0x01>;
+				clock-frequency = <0x138ce200>;
+				status = "okay";
+			};
+
+			serial@12100 {
+				compatible = "snps,dw-apb-uart";
+				reg = <0x12100 0x100>;
+				reg-shift = <0x02>;
+				interrupts = <0x00 0x54 0x04>;
+				reg-io-width = <0x01>;
+				clock-frequency = <0x138ce200>;
+				status = "okay";
+			};
+
+			mdio@20000 {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				compatible = "marvell,orion-mdio";
+				reg = <0x22004 0x04>;
+				clocks = <0x03>;
+				status = "okay";
+
+				ethernet-phy@0 {
+					marvell,reg-init = <0x03 0x10 0x00 0x17>;
+					reg = <0x01>;
+					phandle = <0x0d>;
+				};
+			};
+
+			i2c@11000 {
+				compatible = "marvell,mv78230-i2c";
+				reg = <0x11000 0x20>;
+				clocks = <0x03>;
+				clock-names = "core";
+				interrupts = <0x00 0x5b 0x04>;
+				clock-frequency = <0x186a0>;
+				status = "okay";
+
+				rtc@68 {
+					compatible = "dallas,ds1339";
+					reg = <0x68>;
+				};
+			};
+
+			i2c@11100 {
+				compatible = "marvell,mv78230-i2c";
+				reg = <0x11100 0x20>;
+				clocks = <0x03>;
+				clock-names = "core";
+				interrupts = <0x00 0x5c 0x04>;
+				clock-frequency = <0x186a0>;
+				status = "okay";
+			};
+
+			gpio@18100 {
+				compatible = "marvell,ac5-gpio";
+				#gpio-cells = <0x02>;
+				gpio-controller;
+				reg = <0x18100 0x200>;
+				ngpios = <0x2e>;
+				phandle = <0x06>;
+			};
+		};
+
+		mmc-dma-peripherals@80500000 {
+			compatible = "simple-bus";
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			ranges;
+			reg = <0x00 0x80500000 0x00 0x100000>;
+			dma-ranges = <0x00 0x00 0x02 0x00 0x00 0x80000000>;
+			dma-coherent;
+
+			sdhci@805c0000 {
+				compatible = "marvell,ac5-sdhci", "marvell,armada-ap806-sdhci";
+				reg = <0x00 0x806d0000 0x00 0x300>;
+				reg-names = "ctrl", "decoder";
+				interrupts = <0x00 0x58 0x04>;
+				clocks = <0x07 0x03>;
+				clock-names = "core", "axi";
+				status = "okay";
+				bus-width = <0x08>;
+				non-removable;
+				no-1-8-v;
+				mmc-ddr-3_3v;
+			};
+		};
+
+		behind-32bit-controller@7f000000 {
+			compatible = "simple-bus";
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			ranges = <0x00 0x00 0x00 0x7f000000 0x00 0x1000000>;
+			dma-ranges = <0x00 0x00 0x02 0x00 0x01 0x00>;
+			dma-coherent;
+
+			ethernet@20000 {
+				compatible = "marvell,armada-ac5-neta";
+				reg = <0x00 0x20000 0x00 0x4000>;
+				interrupts = <0x00 0x2d 0x04>;
+				clocks = <0x03>;
+				status = "okay";
+				phy-mode = "sgmii";
+				phy = <0x0d>;
+			};
+
+			ethernet@24000 {
+				compatible = "marvell,armada-ac5-neta";
+				reg = <0x00 0x24000 0x00 0x4000>;
+				interrupts = <0x00 0x37 0x04>;
+				clocks = <0x03>;
+				status = "disabled";
+				phy-mode = "sgmii";
+
+				fixed-link {
+					speed = <0x64>;
+					full-duplex;
+				};
+			};
+
+			usbphy {
+				compatible = "usb-nop-xceiv";
+				#phy-cells = <0x00>;
+			};
+
+			usb@80000 {
+				compatible = "marvell,ac5-ehci", "marvell,orion-ehci";
+				reg = <0x00 0x80000 0x00 0x500>;
+				interrupts = <0x00 0x43 0x04>;
+				status = "okay";
+			};
+
+			usb@A0000 {
+				reg = <0x00 0xa0000 0x00 0x500>;
+				interrupts = <0x00 0x45 0x04>;
+				status = "okay";
+			};
+		};
+
+		pinctrl@80020100 {
+			compatible = "marvell,ac5-pinctrl", "syscon", "simple-mfd";
+			reg = <0x00 0x80020100 0x00 0x20>;
+
+			i2c-mpps {
+				marvell,pins = "mpp26", "mpp27";
+				marvell,function = "i2c0-opt";
+				phandle = <0x04>;
+			};
+
+			i2c-gpio {
+				marvell,pins = "mpp26", "mpp27";
+				marvell,function = "gpio";
+				phandle = <0x05>;
+			};
+		};
+
+		pcie@800a0000 {
+			compatible = "marvell,ac5-pcie", "snps,dw-pcie";
+			reg = <0x00 0x800a0000 0x00 0x20000 0x00 0x3fff0000 0x00 0x10000>;
+			reg-names = "ctrl", "config";
+			#address-cells = <0x03>;
+			#size-cells = <0x02>;
+			#interrupt-cells = <0x01>;
+			device_type = "pci";
+			dma-coherent;
+			bus-range = <0x00 0xff>;
+			ranges = <0x82000000 0x00 0x30000000 0x00 0x30000000 0x00 0xfff0000>;
+			interrupt-map-mask = <0x00 0x00 0x00 0x01>;
+			interrupt-map = <0x00 0x00 0x00 0x01 0x01 0x00 0x63 0x04>;
+			interrupts = <0x00 0x63 0x04>;
+			num-lanes = <0x01>;
+			status = "okay";
+			clocks = <0x03>;
+		};
+
+		edac_ddr@80100000 {
+			compatible = "marvell,prestera-edac-mc";
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			reg = <0x00 0x80100000 0x00 0x1000>;
+			status = "disabled";
+		};
+
+		edac_pci@800A0000 {
+			compatible = "marvell,prestera-edac-pci";
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			reg = <0x00 0x800a0000 0x00 0x1000>;
+			status = "disabled";
+		};
+
+		edac_a55@0 {
+			compatible = "arm,armv8-a55-edac";
+			status = "disabled";
+		};
+
+		cnm_clock@0 {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x13d92d40>;
+			phandle = <0x03>;
+		};
+
+		spi_clock@0 {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x1dcd6500>;
+			phandle = <0x08>;
+		};
+
+		nand_clock@0 {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x17d78400>;
+			phandle = <0x09>;
+		};
+
+		emmc_clock@0 {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x17d78400>;
+			phandle = <0x07>;
+		};
+
+		spi@805a0000 {
+			compatible = "marvell,armada-3700-spi";
+			reg = <0x00 0x806b0000 0x00 0x50>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			clocks = <0x08>;
+			interrupts = <0x00 0x48 0x04>;
+			num-cs = <0x01>;
+			status = "okay";
+
+			spi-flash@0 {
+				compatible = "spi-nor";
+				spi-max-frequency = <0x2faf080>;
+				spi-tx-bus-width = <0x01>;
+				spi-rx-bus-width = <0x01>;
+				reg = <0x00>;
+				#address-cells = <0x01>;
+				#size-cells = <0x01>;
+
+				partition@0 {
+					label = "spi_flash_part0";
+					reg = <0x00 0x400000>;
+				};
+			};
+		};
+
+		spi@805a8000 {
+			compatible = "marvell,armada-3700-spi";
+			reg = <0x00 0x806b8000 0x00 0x50>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			clocks = <0x08>;
+			interrupts = <0x00 0x49 0x04>;
+			num-cs = <0x01>;
+			status = "disabled";
+		};
+
+		nand@805b00 {
+			compatible = "marvell,ac5-nand-controller";
+			reg = <0x00 0x805b0000 0x00 0x54 0x00 0x840f8204 0x00 0x04 0x00 0x80013010 0x00 0x20>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			interrupts = <0x00 0x59 0x04>;
+			clocks = <0x09>;
+			status = "disabled";
+
+			nand@0 {
+				reg = <0x00>;
+				label = "main-storage";
+				nand-rb = <0x00>;
+				nand-ecc-mode = "hw";
+				nand-on-flash-bbt;
+				nand-ecc-strength = <0x0c>;
+				nand-ecc-step-size = <0x200>;
+			};
+		};
+
+		prestera {
+			compatible = "marvell,armada-ac5-switch";
+			interrupts = <0x00 0x23 0x04>;
+			status = "okay";
+		};
+
+		GWD@80216000 {
+			compatible = "marvell,ac5-wd";
+			reg = <0x00 0x80216000 0x00 0x1000 0x00 0x80215000 0x00 0x1000>;
+			interrupts = <0x00 0x7c 0x04>;
+			timeout-sec = <0x1e>;
+		};
+	};
+
+	interrupt-controller@80600000 {
+		compatible = "arm,gic-v3";
+		#interrupt-cells = <0x03>;
+		interrupt-controller;
+		redistributor-stride = <0x00 0x20000>;
+		reg = <0x00 0x80600000 0x00 0x10000 0x00 0x80660000 0x00 0x40000>;
+		interrupts = <0x01 0x06 0x04>;
+		phandle = <0x01>;
+	};
+
+	cpus {
+		#address-cells = <0x02>;
+		#size-cells = <0x00>;
+
+		cpu-map {
+
+			cluster0 {
+
+				core0 {
+					cpu = <0x0a>;
+				};
+
+				core1 {
+					cpu = <0x0b>;
+				};
+			};
+		};
+
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,armv8";
+			reg = <0x00 0x00>;
+			enable-method = "psci";
+			next-level-cache = <0x0c>;
+			phandle = <0x0a>;
+		};
+
+		cpu@1 {
+			device_type = "cpu";
+			compatible = "arm,armv8";
+			reg = <0x00 0x100>;
+			enable-method = "psci";
+			next-level-cache = <0x0c>;
+			phandle = <0x0b>;
+		};
+
+		l2-cache0 {
+			compatible = "cache";
+			phandle = <0x0c>;
+		};
+	};
+
+	memory@00000000 {
+		device_type = "memory";
+		reg = <0x02 0x00 0x00 0x40000000>;
+	};
+
+	firmware {
+
+		sdei {
+			compatible = "arm,sdei-1.0";
+			method = "smc";
+		};
+	};
+
+	drv-sdei-event {
+		compatible = "marvell,drv-sdei-event";
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		event-id = <0x43a>;
+	};
+};

@@ -1,0 +1,67 @@
+=== syncd env
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+HOSTNAME=sonic
+DEBIAN_FRONTEND=noninteractive
+HOME=/root
+=== syncd etc
+total 472
+drwxr-xr-x 1 root root    4096 Dec  7 23:29 .
+drwxr-xr-x 1 root root    4096 Nov  3  2016 ..
+-rw------- 1 root root       0 Jun 22  2022 .pwd.lock
+-rw-r--r-- 1 root root    2981 Jun 22  2022 adduser.conf
+drwxr-xr-x 2 root root    4096 Jan  1  1970 aide
+drwxr-xr-x 1 root root    4096 Jan  1  1970 alternatives
+drwxr-xr-x 1 root root    4096 Jan  1  1970 apt
+-rw-r--r-- 1 root root    1863 May 15  2017 bash.bashrc
+-rw-r--r-- 1 root root     367 Mar  2  2018 bindresvport.blacklist
+-rw-r--r-- 1 root root    5989 Jul 24 11:36 ca-certificates.conf
+drwxr-xr-x 1 root root    4096 Jan  1  1970 cron.daily
+-rw-r--r-- 1 root root    2969 May 21  2017 debconf.conf
+-rw-r--r-- 1 root root       5 Jul 10  2020 debian_version
+drwxr-xr-x 1 root root    4096 Jan  1  1970 default
+-rw-r--r-- 1 root root     604 Jun 26  2016 deluser.conf
+drwxr-xr-x 1 root root    4096 Jan  1  1970 dpkg
+-rw-r--r-- 1 root root       0 Jun 22  2022 environment
+-rw-r--r-- 1 root root      37 Jun 22  2022 fstab
+-rw-r--r-- 1 root root    2584 Aug  2  2016 gai.conf
+drwxr-xr-x 2 root root    4096 Jan  1  1970 gdb
+-rw-r--r-- 1 root root     459 Jul 24 11:38 group
+-rw------- 1 root root     446 Jun 22  2022 group-
+-rw-r----- 1 root shadow   384 Jul 24 11:38 gshadow
+-rw------- 1 root root     374 Jun 22  2022 gshadow-
+drwxr-xr-x 3 root root    4096 Jan  1  1970 gss
+-rw-r--r-- 1 root root       9 Aug  7  2006 host.conf
+-rw-r--r-- 1 root root       6 Dec  7 23:29 hostname
+-rw-r--r-- 1 root root      42 Dec  7 23:29 hosts
+-rw-r--r-- 1 root root     411 Jul 24 11:38 hosts.allow
+-rw-r--r-- 1 root root     711 Jul 24 11:38 hosts.deny
+-rw-r--r-- 1 root root     206 Jun 24  2020 idmapd.conf
+drwxr-xr-x 2 root root    4096 Jan  1  1970 init
+drwxr-xr-x 1 root root    4096 Jan  1  1970 init.d
+-rw-r--r-- 1 root root    1748 May 15  2017 inputrc
+drwxr-xr-x 2 root root    4096 Jan  1  1970 insserv.conf.d
+drwxr-xr-x 3 root root    4096 Jan  1  1970 iproute2
+-rw-r--r-- 1 root root      26 Jul 10  2020 issue
+-rw-r--r-- 1 root root      19 Jul 10  2020 issue.net
+drwxr-xr-x 3 root root    4096 Jan  1  1970 kernel
+-rw-r--r-- 1 root root   17293 Nov 17 16:50 ld.so.cache
+-rw-r--r-- 1 root root      34 Mar  2  2018 ld.so.conf
+drwxr-xr-x 2 root root    4096 Jan  1  1970 ld.so.conf.d
+drwxr-xr-x 2 root root    4096 Jan  1  1970 ldap
+-rw-r--r-- 1 root root     191 Apr 12  2017 libaudit.conf
+drwxr-xr-x 2 root root    4096 Jan  1  1970 libnl-3
+lrwxrwxrwx 1 root root      27 Dec  7 23:29 localtime -> /usr/share/zoneinfo/Etc/UTC
+drwxr-xr-x 3 root root    4096 Jan  1  1970 logcheck
+-rw-r--r-- 1 root root   10477 May 17  2017 login.defs
+drwxr-xr-x 1 root root    4096 Jan  1  1970 logrotate.d
+-rw-r--r-- 1 root root     598 Jan  1  1970 machine.conf
+-rw-r--r-- 1 root root    2514 Jul 24 11:36 mailcap
+-rw-r--r-- 1 root root     449 May  1  2016 mailcap.order
+-rw-r--r-- 1 root root   24301 May  1  2016 mime.types
+-rw-r--r-- 1 root root     973 Sep 25  2019 mke2fs.conf
+-rw-r--r-- 1 root root     286 Jul 10  2020 motd
+lrwxrwxrwx 1 root root      12 Nov  3  2016 mtab -> /proc/mounts
+-rw-r--r-- 1 root root     767 Aug 31  2018 netconfig
+-rw-r--r-- 1 root root     497 Feb  6  2019 nsswitch.conf
+drwxr-xr-x 2 root root    4096 Jun 22  2022 opt
+=== libsai NEEDED

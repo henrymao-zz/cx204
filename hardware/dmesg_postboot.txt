@@ -1,0 +1,496 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] Linux version 5.10.34-103 (root@aaee67673eb4) (gcc (Debian 6.3.0-18+deb9u1) 6.3.0 20170516, GNU ld (GNU Binutils for Debian) 2.28) #1 SMP PREEMPT Wed Oct 28 07:34:36 UTC 2026
+[    0.000000] Machine model: Marvell AC5X 4G DB board
+[    0.000000] efi: EFI v2.70 by Das U-Boot
+[    0.000000] efi: MEMRESERVE=0x27cbfc040 
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000200000000, size 4 MiB
+[    0.000000] OF: reserved mem: initialized node buffer@0x200000000, compatible id shared-dma-pool
+[    0.000000] cma: Reserved 256 MiB at 0x00000002f0000000
+[    0.000000] NUMA: No NUMA configuration found
+[    0.000000] NUMA: Faking a node at [mem 0x0000000200000000-0x00000002ffffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0x2ef7f5100-0x2ef7f6fff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000200000000-0x00000002ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000200000000-0x00000002003fffff]
+[    0.000000]   node   0: [mem 0x0000000200400000-0x000000027e5edfff]
+[    0.000000]   node   0: [mem 0x000000027e5ee000-0x000000027e5f7fff]
+[    0.000000]   node   0: [mem 0x000000027e5f8000-0x000000027ffc1fff]
+[    0.000000]   node   0: [mem 0x000000027ffc2000-0x000000027ffc2fff]
+[    0.000000]   node   0: [mem 0x000000027ffc3000-0x00000002ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000200000000-0x00000002ffffffff]
+[    0.000000] On node 0 totalpages: 1048576
+[    0.000000]   DMA zone: 16384 pages used for memmap
+[    0.000000]   DMA zone: 0 pages reserved
+[    0.000000]   DMA zone: 1048576 pages, LIFO batch:63
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.1
+[    0.000000] percpu: Embedded 26 pages/cpu s68376 r8192 d29928 u106496
+[    0.000000] pcpu-alloc: s68376 r8192 d29928 u106496 alloc=26*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GIC system register CPU interface
+[    0.000000] CPU features: detected: Virtualization Host Extensions
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: patching kernel code
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1032192
+[    0.000000] Policy zone: DMA
+[    0.000000] Kernel command line: BOOT_IMAGE=/image-V5.2R018P02-20261117.222917/boot/vmlinuz-5.10.34-103 root=UUID=df815f57-6f38-4d91-ad2a-8ee621141b9e rw console=tty0 console=ttyS0,115200n8 quiet net.ifnames=0 biosdevname=0 loop=/image-V5.2R018P02-20261117.222917/fs.squashfs loopfstype=squashfs default_hugepagesz=32M hugepagesz=32M hugepages=4 apparmor=1 security=apparmor varlog_size=4096 usbcore.autosuspend=-1 efi_pstore.pstore_disable=1 pstore.backend=ramoops
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] Memory: 3685432K/4194304K available (15936K kernel code, 1122K rwdata, 5256K rodata, 2432K init, 415K bss, 246728K reserved, 262144K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=96 to nr_cpu_ids=2.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 128 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] GICv3: Distributor has no Range Selector support
+[    0.000000] GICv3: 16 PPIs implemented
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000080660000
+[    0.000000] ITS: No ITS available, not enabling LPIs
+[    0.000000] rcu: 	Offload RCU callbacks from CPUs: (none).
+[    0.000000] random: get_random_bytes called from start_kernel+0x32c/0x4b8 with crng_init=0
+[    0.000000] arch_timer: cp15 timer(s) running at 25.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5c40939b5, max_idle_ns: 440795202646 ns
+[    0.000003] sched_clock: 56 bits at 25MHz, resolution 40ns, wraps every 4398046511100ns
+[    0.000114] Console: colour dummy device 80x25
+[    0.000142] printk: console [tty0] enabled
+[    0.000212] Calibrating delay loop (skipped), value calculated using timer frequency.. 50.00 BogoMIPS (lpj=100000)
+[    0.000222] pid_max: default: 32768 minimum: 301
+[    0.000278] LSM: Security Framework initializing
+[    0.000359] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.000400] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.001729] rcu: Hierarchical SRCU implementation.
+[    0.001913] Remapping and enabling EFI services.
+[    0.002126] smp: Bringing up secondary CPUs ...
+[    0.002456] Detected VIPT I-cache on CPU1
+[    0.002488] GICv3: CPU1: found redistributor 100 region 0:0x0000000080680000
+[    0.002536] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.002636] smp: Brought up 1 node, 2 CPUs
+[    0.002642] SMP: Total of 2 processors activated.
+[    0.002646] CPU features: detected: Privileged Access Never
+[    0.002648] CPU features: detected: LSE atomic instructions
+[    0.002651] CPU features: detected: User Access Override
+[    0.002655] CPU features: detected: 32-bit EL0 Support
+[    0.002658] CPU features: detected: Common not Private translations
+[    0.002662] CPU features: detected: Data cache clean to Point of Persistence
+[    0.002664] CPU features: detected: RAS Extension Support
+[    0.002667] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.002670] CPU features: detected: CRC32 instructions
+[    0.002672] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.002675] CPU features: detected: 32-bit EL1 Support
+[    0.021498] CPU: All CPU(s) started at EL2
+[    0.023119] devtmpfs: initialized
+[    0.025503] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.025524] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.030997] pinctrl core: initialized pinctrl subsystem
+[    0.031831] DMI not present or invalid.
+[    0.032407] NET: Registered protocol family 16
+[    0.033943] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.034020] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.034090] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.034154] audit: initializing netlink subsys (disabled)
+[    0.034287] audit: type=2000 audit(0.032:1): state=initialized audit_enabled=0 res=1
+[    0.034912] thermal_sys: Registered thermal governor 'step_wise'
+[    0.035887] cpuidle: using governor ladder
+[    0.035966] cpuidle: using governor menu
+[    0.036434] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.036507] ASID allocator initialised with 65536 entries
+[    0.036702] Serial: AMBA PL011 UART driver
+[    0.037317] pstore: Registered ramoops as persistent store backend
+[    0.037322] ramoops: using 0x100000@0x200400000, ecc: 0
+[    0.078880] HugeTLB registered 32.0 MiB page size, pre-allocated 4 pages
+[    0.078898] HugeTLB registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.078902] HugeTLB registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.078906] HugeTLB registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.082682] cryptd: max_cpu_qlen set to 1000
+[    0.084976] register name blkext with major 259
+[    0.084989] major 259 to index 4
+[    0.152743] raid6: neonx8   gen()  2855 MB/s
+[    0.220798] raid6: neonx8   xor()  2130 MB/s
+[    0.289258] raid6: neonx4   gen()  2839 MB/s
+[    0.356934] raid6: neonx4   xor()  2097 MB/s
+[    0.425005] raid6: neonx2   gen()  2763 MB/s
+[    0.493054] raid6: neonx2   xor()  1944 MB/s
+[    0.561122] raid6: neonx1   gen()  2000 MB/s
+[    0.629176] raid6: neonx1   xor()  1467 MB/s
+[    0.697252] raid6: int64x8  gen()  1744 MB/s
+[    0.765302] raid6: int64x8  xor()   926 MB/s
+[    0.833402] raid6: int64x4  gen()  2109 MB/s
+[    0.901424] raid6: int64x4  xor()  1026 MB/s
+[    0.969486] raid6: int64x2  gen()  1763 MB/s
+[    1.037540] raid6: int64x2  xor()   958 MB/s
+[    1.105614] raid6: int64x1  gen()  1326 MB/s
+[    1.173657] raid6: int64x1  xor()   708 MB/s
+[    1.173661] raid6: using algorithm neonx8 gen() 2855 MB/s
+[    1.173663] raid6: .... xor() 2130 MB/s, rmw enabled
+[    1.173667] raid6: using neon recovery algorithm
+[    1.174032] ACPI: Interpreter disabled.
+[    1.174501] iommu: Default domain type: Passthrough 
+[    1.174672] vgaarb: loaded
+[    1.175008] SCSI subsystem initialized
+[    1.175163] libata version 3.00 loaded.
+[    1.175471] usbcore: registered new interface driver usbfs
+[    1.175523] usbcore: registered new interface driver hub
+[    1.175563] usbcore: registered new device driver usb
+[    1.175782] usb_phy_generic soc:32bit-dma-peripherals@7f000000:usbphy: supply vcc not found, using dummy regulator
+[    1.176410] pps_core: LinuxPPS API ver. 1 registered
+[    1.176419] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.176472] PTP clock support registered
+[    1.176935] register name md with major 9
+[    1.176941] major 9 to index 9
+[    1.176945] register name mdp with major 0
+[    1.176948] major 254 to index 254
+[    1.176981] EDAC MC: Ver: 3.0.0
+[    1.177953] Registered efivars operations
+[    1.179631] clocksource: Switched to clocksource arch_sys_counter
+[    1.179816] VFS: Disk quotas dquot_6.6.0
+[    1.179874] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.180029] pnp: PnP ACPI: disabled
+[    1.186679] NET: Registered protocol family 2
+[    1.187243] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    1.187280] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    1.187451] TCP bind hash table entries: 32768 (order: 7, 524288 bytes, linear)
+[    1.188101] TCP: Hash tables configured (established 32768 bind 32768)
+[    1.188378] MPTCP token hash table entries: 4096 (order: 4, 98304 bytes, linear)
+[    1.188502] UDP hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    1.188555] UDP-Lite hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    1.188770] NET: Registered protocol family 1
+[    1.190470] RPC: Registered named UNIX socket transport module.
+[    1.190477] RPC: Registered udp transport module.
+[    1.190480] RPC: Registered tcp transport module.
+[    1.190482] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    1.190495] PCI: CLS 0 bytes, default 64
+[    1.190630] Trying to unpack rootfs image as initramfs...
+[    1.335731] Freeing initrd memory: 4984K
+[    1.336575] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
+[    1.336788] kvm [1]: IPA Size Limit: 40 bits
+[    1.336806] kvm [1]: GICv3: no GICV resource entry
+[    1.336810] kvm [1]: disabling GICv2 emulation
+[    1.336833] kvm [1]: GIC system register CPU interface enabled
+[    1.336885] kvm [1]: vgic interrupt IRQ9
+[    1.336973] kvm [1]: VHE mode initialized successfully
+[    1.341687] Initialise system trusted keyrings
+[    1.341898] workingset: timestamp_bits=44 max_order=20 bucket_order=0
+[    1.346820] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    1.347406] NFS: Registering the id_resolver key type
+[    1.347432] Key type id_resolver registered
+[    1.347435] Key type id_legacy registered
+[    1.347498] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    1.347509] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    1.347512] Installing knfsd (copyright (C) 1996 okir@monad.swb.de).
+[    1.347585] jffs2: version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
+[    1.348069] SGI XFS with security attributes, no debug enabled
+[    1.377751] xor: measuring software checksum speed
+[    1.381129]    8regs           :  2975 MB/sec
+[    1.383736]    32regs          :  3794 MB/sec
+[    1.386905]    arm64_neon      :  3107 MB/sec
+[    1.386907] xor: using function: 32regs (3794 MB/sec)
+[    1.386917] async_tx: api initialized (async)
+[    1.386924] Key type asymmetric registered
+[    1.386928] Asymmetric key parser 'x509' registered
+[    1.386974] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+[    1.387008] io scheduler mq-deadline registered
+[    1.387012] io scheduler kyber registered
+[    1.388871] ac5-pinctrl 80020100.pinctrl: registered pinctrl driver
+[    1.395897] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.398820] printk: console [ttyS0] disabled
+[    1.418993] 7f012000.serial: ttyS0 at MMIO 0x7f012000 (irq = 15, base_baud = 20500000) is a 16550A
+[    1.419100] printk: console [ttyS0] enabled
+[    1.440107] 7f012200.serial: ttyS1 at MMIO 0x7f012200 (irq = 16, base_baud = 20500000) is a 16550A
+[    1.441649] register name ramdisk with major 1
+[    1.441662] major 1 to index 1
+[    1.442764] brd: module loaded
+[    1.442858] register name loop with major 7
+[    1.442862] major 7 to index 7
+[    1.450214] loop: module loaded
+[    1.450238] register name virtblk with major 0
+[    1.450242] major 253 to index 253
+[    1.451174] megaraid cmm: 2.20.2.7 (Release Date: Sun Jul 16 00:01:03 EST 2006)
+[    1.451345] megaraid: 2.20.5.1 (Release Date: Thu Nov 16 15:32:35 EST 2006)
+[    1.451433] megasas: 07.714.04.00-rc1
+[    1.451545] mpt3sas version 35.100.00.00 loaded
+[    1.452217] register name sd with major 8
+[    1.452224] major 8 to index 8
+[    1.452230] register name sd with major 65
+[    1.452232] major 65 to index 65
+[    1.452237] register name sd with major 66
+[    1.452240] major 66 to index 66
+[    1.452243] register name sd with major 67
+[    1.452245] major 67 to index 67
+[    1.452254] register name sd with major 68
+[    1.452256] major 68 to index 68
+[    1.452259] register name sd with major 69
+[    1.452262] major 69 to index 69
+[    1.452265] register name sd with major 70
+[    1.452267] major 70 to index 70
+[    1.452269] register name sd with major 71
+[    1.452272] major 71 to index 71
+[    1.452274] register name sd with major 128
+[    1.452277] major 128 to index 128
+[    1.452281] register name sd with major 129
+[    1.452283] major 129 to index 129
+[    1.452286] register name sd with major 130
+[    1.452288] major 130 to index 130
+[    1.452291] register name sd with major 131
+[    1.452293] major 131 to index 131
+[    1.452296] register name sd with major 132
+[    1.452298] major 132 to index 132
+[    1.452301] register name sd with major 133
+[    1.452303] major 133 to index 133
+[    1.452306] register name sd with major 134
+[    1.452308] major 134 to index 134
+[    1.452310] register name sd with major 135
+[    1.452312] major 135 to index 135
+[    1.454388] register name mtdblock with major 31
+[    1.454400] major 31 to index 31
+[    1.455611] spi-nor spi0.0: w25q32 (4096 Kbytes)
+[    1.455688] 3 fixed-partitions partitions found on MTD device spi0.0
+[    1.455692] Creating 3 MTD partitions on "spi0.0":
+[    1.455699] 0x000000000000-0x000000800000 : "spi_flash_part0"
+[    1.455703] mtd: partition "spi_flash_part0" extends beyond the end of device "spi0.0" -- size truncated to 0x400000
+[    1.460570] 0x000000800000-0x000000f00000 : "spi_flash_part1"
+[    1.460579] mtd: partition "spi_flash_part1" is out of reach -- disabled
+[    1.464402] 0x000000f00000-0x000001000000 : "spi_flash_part2"
+[    1.464413] mtd: partition "spi_flash_part2" is out of reach -- disabled
+[    1.470956] libphy: Fixed MDIO Bus: probed
+[    1.472824] tun: Universal TUN/TAP device driver, 1.6
+[    1.473618] thunder_xcv, ver 1.0
+[    1.473681] thunder_bgx, ver 1.0
+[    1.473716] nicpf, ver 1.0
+[    1.473750] nicvf, ver 1.0
+[    1.473780] e100: Intel(R) PRO/100 Network Driver
+[    1.473784] e100: Copyright(c) 1999-2006 Intel Corporation
+[    1.473848] e1000: Intel(R) PRO/1000 Network Driver
+[    1.473851] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    1.473898] e1000e: Intel(R) PRO/1000 Network Driver
+[    1.473901] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    1.474445] libphy: orion_mdio_bus: probed
+[    1.480330] sky2: driver version 1.30
+[    1.480377] rvu_af: Marvell OcteonTX2 RVU Admin Function Driver
+[    1.480585] rvu_nicpf: Marvell RVU NIC Physical Function Driver
+[    1.480619] rvu_nicvf: Marvell RVU NIC Virtual Function Driver
+[    1.481041] PPP generic driver version 2.4.2
+[    1.481292] PPP MPPE Compression module registered
+[    1.481351] usbcore: registered new interface driver catc
+[    1.481391] usbcore: registered new interface driver kaweth
+[    1.481396] pegasus: v0.9.3 (2013/04/25), Pegasus/Pegasus II USB Ethernet driver
+[    1.481438] usbcore: registered new interface driver pegasus
+[    1.481470] usbcore: registered new interface driver rtl8150
+[    1.481502] usbcore: registered new interface driver r8152
+[    1.481505] hso: drivers/net/usb/hso.c: Option Wireless
+[    1.481567] usbcore: registered new interface driver hso
+[    1.481601] usbcore: registered new interface driver lan78xx
+[    1.481630] usbcore: registered new interface driver asix
+[    1.481660] usbcore: registered new interface driver ax88179_178a
+[    1.481694] usbcore: registered new interface driver cdc_ether
+[    1.481722] usbcore: registered new interface driver cdc_eem
+[    1.481751] usbcore: registered new interface driver dm9601
+[    1.481782] usbcore: registered new interface driver sr9700
+[    1.481817] usbcore: registered new interface driver CoreChips
+[    1.481861] usbcore: registered new interface driver smsc75xx
+[    1.481904] usbcore: registered new interface driver smsc95xx
+[    1.481934] usbcore: registered new interface driver gl620a
+[    1.481961] usbcore: registered new interface driver net1080
+[    1.481992] usbcore: registered new interface driver plusb
+[    1.482024] usbcore: registered new interface driver rndis_host
+[    1.482063] usbcore: registered new interface driver cdc_subset
+[    1.482094] usbcore: registered new interface driver zaurus
+[    1.482124] usbcore: registered new interface driver MOSCHIP usb-ethernet driver
+[    1.482162] usbcore: registered new interface driver int51x1
+[    1.482201] usbcore: registered new interface driver kalmia
+[    1.482231] usbcore: registered new interface driver ipheth
+[    1.482266] usbcore: registered new interface driver sierra_net
+[    1.482300] usbcore: registered new interface driver cx82310_eth
+[    1.482347] usbcore: registered new interface driver cdc_ncm
+[    1.482379] usbcore: registered new interface driver huawei_cdc_ncm
+[    1.482404] usbcore: registered new interface driver lg-vl600
+[    1.482432] usbcore: registered new interface driver qmi_wwan
+[    1.482461] usbcore: registered new interface driver cdc_mbim
+[    1.482494] usbcore: registered new interface driver ch9200
+[    1.482535] usbcore: registered new interface driver aqc111
+[    1.482789] VFIO - User Level meta-driver version: 0.3
+[    1.484246] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    1.484258] ehci-pci: EHCI PCI platform driver
+[    1.484304] ehci-platform: EHCI generic platform driver
+[    1.484383] ehci-orion: EHCI orion driver
+[    1.484584] orion-ehci 7f080000.usb: EHCI Host Controller
+[    1.484606] orion-ehci 7f080000.usb: new USB bus registered, assigned bus number 1
+[    1.484705] orion-ehci 7f080000.usb: irq 21, io mem 0x7f080000
+[    1.499679] orion-ehci 7f080000.usb: USB 2.0 started, EHCI 1.00
+[    1.500347] hub 1-0:1.0: USB hub found
+[    1.500379] hub 1-0:1.0: 1 port detected
+[    1.500746] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    1.500776] ohci-pci: OHCI PCI platform driver
+[    1.500905] ohci-platform: OHCI generic platform driver
+[    1.501397] usbcore: registered new interface driver cdc_acm
+[    1.501402] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    1.501457] usbcore: registered new interface driver cdc_wdm
+[    1.501540] usbcore: registered new interface driver usb-storage
+[    1.501656] usbcore: registered new interface driver ftdi_sio
+[    1.501691] usbserial: USB Serial support registered for FTDI USB Serial Device
+[    1.506384] mousedev: PS/2 mouse device common for all mice
+[    1.508275] register name device-mapper with major 0
+[    1.508288] major 252 to index 252
+[    1.508579] device-mapper: ioctl: 4.43.0-ioctl (2020-10-01) initialised: dm-devel@redhat.com
+[    1.509132] register name mmc with major 179
+[    1.509141] major 179 to index 179
+[    1.509186] sdhci: Secure Digital Host Controller Interface driver
+[    1.509189] sdhci: Copyright(c) Pierre Ossman
+[    1.509448] Synopsys Designware Multimedia Card Interface Driver
+[    1.509752] usbcore: registered new interface driver ushc
+[    1.509759] sdhci-pltfm: SDHCI platform and OF driver helper
+[    1.510336] xenon-sdhci 805c0000.sdhci: AP SDHC is running in slow mode
+[    1.535651] mmc0: SDHCI controller on 805c0000.sdhci [805c0000.sdhci] using PIO
+[    1.536499] hid: raw HID events driver (C) Jiri Kosina
+[    1.537713] usbcore: registered new interface driver usbhid
+[    1.537727] usbhid: USB HID core driver
+[    1.539369] NET: Registered protocol family 10
+[    1.540378] Segment Routing with IPv6
+[    1.540935] NET: Registered protocol family 17
+[    1.540991] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[    1.541394] NET: Registered protocol family 41
+[    1.541466] 8021q: 802.1Q VLAN Support v1.8
+[    1.541516] Key type dns_resolver registered
+[    1.541520] mpls_gso: MPLS GSO support
+[    1.542176] registered taskstats version 1
+[    1.542187] Loading compiled-in X.509 certificates
+[    1.545042] Btrfs loaded, crc32c=crc32c-generic
+[    1.545346] pstore: Using crash dump compression: deflate
+[    1.548372] Freeing unused kernel memory: 2432K
+[    1.567690] Run /init as init process
+[    1.567693]   with arguments:
+[    1.567696]     /init
+[    1.567698]   with environment:
+[    1.567700]     HOME=/
+[    1.567702]     TERM=linux
+[    1.567705]     BOOT_IMAGE=/image-V5.2R018P02-20261117.222917/boot/vmlinuz-5.10.34-103
+[    1.567707]     biosdevname=0
+[    1.567709]     loop=/image-V5.2R018P02-20261117.222917/fs.squashfs
+[    1.567712]     loopfstype=squashfs
+[    1.567714]     apparmor=1
+[    1.567716]     varlog_size=4096
+[    1.611155] random: systemd-udevd: uninitialized urandom read (16 bytes read)
+[    1.611474] random: systemd-udevd: uninitialized urandom read (16 bytes read)
+[    1.611507] random: systemd-udevd: uninitialized urandom read (16 bytes read)
+[    1.628296] xenon-sdhci 805c0000.sdhci: Timing issue might occur in DDR mode
+[    1.628377] mmc0: new DDR MMC card at address 0001
+[    1.632180] mmcblk0: mmc0:0001 A3A55B 28.9 GiB 
+[    1.632499] mmcblk0boot0: mmc0:0001 A3A55B partition 1 4.00 MiB
+[    1.632799] mmcblk0boot1: mmc0:0001 A3A55B partition 2 4.00 MiB
+[    1.633057] mmcblk0rpmb: mmc0:0001 A3A55B partition 3 16.0 MiB, chardev (239:0)
+[    1.636311]  mmcblk0: p1 p2 p3
+[    1.706038] random: fast init done
+[    1.770557] mv64xxx_i2c 7f011000.i2c: can't get pinctrl, bus recovery not supported
+[    1.787378] mv64xxx_i2c 7f011100.i2c: can't get pinctrl, bus recovery not supported
+[    1.787833] mvneta 7f020000.ethernet eth0: Using hardware mac address 00:51:82:11:22:00
+[    1.921402] rtc-ds1307 0-0068: registered as rtc0
+[    1.936570] rtc-ds1307 0-0068: setting system clock to 2026-12-08T10:59:02 UTC (1796727542)
+[    2.012809] i2c /dev entries driver
+[    2.461422] EXT4-fs (mmcblk0p3): recovery complete
+[    2.461606] EXT4-fs (mmcblk0p3): mounted filesystem with ordered data mode. Opts: (null)
+[    2.600601] EXT4-fs (loop1): mounted filesystem with ordered data mode. Opts: (null)
+[    2.933754] efivars: get_next_variable: status=8000000000000007
+[    2.964267] systemd[1]: systemd 232 running in system mode. (+PAM +AUDIT +SELINUX +IMA +APPARMOR +SMACK +SYSVINIT +UTMP +LIBCRYPTSETUP +GCRYPT +GNUTLS +ACL +XZ +LZ4 +SECCOMP +BLKID +ELFUTILS +KMOD +IDN)
+[    2.964584] systemd[1]: Detected architecture arm64.
+[    2.965246] systemd[1]: Set hostname to <sonic>.
+[    3.154750] systemd[1]: Configuration file /lib/systemd/system/x204y_24gt-platform-init.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+[    3.157121] systemd[1]: Configuration file /lib/systemd/system/sonic-hostservice.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+[    3.172080] systemd[1]: Listening on Syslog Socket.
+[    3.172392] systemd[1]: Reached target Swap.
+[    3.172673] systemd[1]: Listening on Journal Audit Socket.
+[    3.172722] systemd[1]: Reached target Network is Online.
+[    3.172895] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[    3.563029] systemd-journald[1590]: Received request to flush runtime journal from PID 1
+[    3.895429] bpfilter: Loaded bpfilter_umh pid 1654
+[    3.896388] Started bpfilter
+[    6.542760] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[    9.553893] IPv6: ADDRCONF(NETDEV_CHANGE): va2: link becomes ready
+[    9.554023] IPv6: ADDRCONF(NETDEV_CHANGE): va1: link becomes ready
+[    9.651050] IPv6: ADDRCONF(NETDEV_CHANGE): vb1: link becomes ready
+[   10.230622] mvneta 7f020000.ethernet eth0: PHY [7f022004.mdio-mii:01] driver [Marvell 88E1510] (irq=POLL)
+[   10.230991] mvneta 7f020000.ethernet eth0: configuring for phy/sgmii link mode
+[   12.336465] mvcpss: loading out-of-tree module taints kernel.
+[   12.337634] mvcpss: Function PCI loaded
+[   12.337871] mvMbusDrv mvMbusDrv: Device created, major 237, minor 1
+[   12.337901] mvcpss: Function MBUS loaded
+[   12.338018] mvIntDrv mvIntDrv: Device created, major 236, minor 1
+[   12.338022] mvcpss: Function INT loaded
+[   12.355729] i2c i2c-0: Added multiplexed i2c bus 2
+[   12.355929] i2c i2c-0: Added multiplexed i2c bus 3
+[   12.356091] i2c i2c-0: Added multiplexed i2c bus 4
+[   12.356240] i2c i2c-0: Added multiplexed i2c bus 5
+[   12.356387] i2c i2c-0: Added multiplexed i2c bus 6
+[   12.356543] i2c i2c-0: Added multiplexed i2c bus 7
+[   12.356681] i2c i2c-0: Added multiplexed i2c bus 8
+[   12.356819] i2c i2c-0: Added multiplexed i2c bus 9
+[   12.356830] pca954x 0-0075: registered 8 multiplexed busses for I2C switch pca9548
+[   12.356929] i2c i2c-0: new_device: Instantiated device pca9548 at 0x75
+[   12.363049] at24 7-0050: supply vcc not found, using dummy regulator
+[   12.376128] at24 7-0050: 8192 byte 24c64 EEPROM, writable, 1 bytes/write
+[   12.376243] i2c i2c-7: new_device: Instantiated device 24c64 at 0x50
+[   12.392222] i2c i2c-1: Added multiplexed i2c bus 10
+[   12.392421] i2c i2c-1: Added multiplexed i2c bus 11
+[   12.392583] i2c i2c-1: Added multiplexed i2c bus 12
+[   12.392742] i2c i2c-1: Added multiplexed i2c bus 13
+[   12.392887] i2c i2c-1: Added multiplexed i2c bus 14
+[   12.393027] i2c i2c-1: Added multiplexed i2c bus 15
+[   12.393172] i2c i2c-1: Added multiplexed i2c bus 16
+[   12.393330] i2c i2c-1: Added multiplexed i2c bus 17
+[   12.393341] pca954x 1-0076: registered 8 multiplexed busses for I2C switch pca9548
+[   12.393428] i2c i2c-1: new_device: Instantiated device pca9548 at 0x76
+[   12.415766] optoe 10-0050: 33152 byte optoe2 EEPROM, read/write
+[   12.415831] i2c i2c-10: new_device: Instantiated device optoe2 at 0x50
+[   12.431847] optoe 11-0050: 33152 byte optoe2 EEPROM, read/write
+[   12.431956] i2c i2c-11: new_device: Instantiated device optoe2 at 0x50
+[   12.449619] optoe 12-0050: 33152 byte optoe2 EEPROM, read/write
+[   12.449711] i2c i2c-12: new_device: Instantiated device optoe2 at 0x50
+[   12.465604] optoe 13-0050: 33152 byte optoe2 EEPROM, read/write
+[   12.465697] i2c i2c-13: new_device: Instantiated device optoe2 at 0x50
+[   12.494316] x204y_24gt 6-0040: chip found
+[   12.494397] x204y_24gt 6-0040: hwmon_device_register() is deprecated. Please convert the driver to use hwmon_device_register_with_info().
+[   12.494457] x204y_24gt 6-0040: hwmon1: 'x204y_24gt'
+[   13.871750] random: crng init done
+[   13.871769] random: 7 urandom warning(s) missed due to ratelimiting
+[   14.337790] mvneta 7f020000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+[   14.337852] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[   15.164143] Bridge firewalling registered
+[   23.807523] cgroup: cgroup: disabling cgroup2 socket matching due to net_prio or net_cls activation
+[   29.722958] mvneta 7f020000.ethernet eth0: Link is Down
+[   29.812725] mvneta 7f020000.ethernet eth0: PHY [7f022004.mdio-mii:01] driver [Marvell 88E1510] (irq=POLL)
+[   29.812988] mvneta 7f020000.ethernet eth0: configuring for phy/sgmii link mode
+[   33.888190] mvneta 7f020000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+[   33.888250] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[   58.371307] mvneta 7f020000.ethernet eth0: Link is Down
+[   79.009322] mvneta 7f020000.ethernet eth0: PHY [7f022004.mdio-mii:01] driver [Marvell 88E1510] (irq=POLL)
+[   79.015985] mvneta 7f020000.ethernet eth0: configuring for phy/sgmii link mode
+[   82.080176] mvneta 7f020000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+[   82.080230] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[   88.795763] Bridge: port 1(dummy) entered blocking state
+[   88.795821] Bridge: port 1(dummy) entered disabled state
+[   88.808009] device dummy entered promiscuous mode
+[   88.850077] Bridge: port 1(dummy) entered blocking state
+[   88.850092] Bridge: port 1(dummy) entered forwarding state
+[  113.378340] remap_pfn_range(phys=0x80000000, PAGE_SHIFT=c, 0xffff2c000000, 0x80000, 0x40000000, 0x68000000000fd3)
+[  113.381581] remap_pfn_range(phys=0x7f000000, PAGE_SHIFT=c, 0xffff781e7000, 0x7f000, 0x1000000, 0x68000000000fd3)
+[  113.381669] remap_pfn_range(phys=0x94400000, PAGE_SHIFT=c, 0xffff780e7000, 0x94400, 0x100000, 0x68000000000fd3)
+[  115.784466] mvIntDrv: C(25, 0, 0)
+[  115.784548] intConnect: connected IRQ - 25 slot 0
+[  266.320942] mvneta 7f020000.ethernet eth0: Link is Down
+[  273.107965] mvneta 7f020000.ethernet eth0: PHY [7f022004.mdio-mii:01] driver [Marvell 88E1510] (irq=POLL)
+[  273.108200] mvneta 7f020000.ethernet eth0: configuring for phy/sgmii link mode
+[  276.160181] mvneta 7f020000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+[  276.160237] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready

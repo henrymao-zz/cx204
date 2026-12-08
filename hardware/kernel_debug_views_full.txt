@@ -1,0 +1,112 @@
+===CLK
+                                 enable  prepare  protect                                duty
+   clock                          count    count    count        rate   accuracy phase  cycle
+---------------------------------------------------------------------------------------------
+ spi_clock                            0        1        0   200000000          0     0  50000
+ axi_clock                            0        0        0   325000000          0     0  50000
+ core_clock                           4        4        0   400000000          0     0  50000
+===REGULATOR
+ regulator                      use open bypass  opmode voltage current     min     max
+---------------------------------------------------------------------------------------
+ regulator-dummy                  2    2      0 unknown     0mV     0mA     0mV     0mV 
+    7-0050-vcc                    0                                 0mA     0mV     0mV
+    soc:32bit-dma-peripherals@7f000000:usbphy-vcc   1                                 0mA     0mV     0mV
+===GPIO
+===PINS
+--- /sys/kernel/debug/pinctrl/80020100.pinctrl/pins
+registered pins: 46
+pin 0 (PIN0) 0:? 
+pin 1 (PIN1) 0:? 
+pin 2 (PIN2) 0:? 
+pin 3 (PIN3) 0:? 
+pin 4 (PIN4) 0:? 
+pin 5 (PIN5) 0:? 
+pin 6 (PIN6) 0:? 
+pin 7 (PIN7) 0:? 
+pin 8 (PIN8) 0:? 
+pin 9 (PIN9) 0:? 
+pin 10 (PIN10) 0:? 
+pin 11 (PIN11) 0:? 
+pin 12 (PIN12) 0:? 
+pin 13 (PIN13) 0:? 
+pin 14 (PIN14) 0:? 
+pin 15 (PIN15) 0:? 
+pin 16 (PIN16) 0:? 
+pin 17 (PIN17) 0:? 
+pin 18 (PIN18) 0:? 
+pin 19 (PIN19) 0:? 
+pin 20 (PIN20) 0:? 
+pin 21 (PIN21) 0:? 
+pin 22 (PIN22) 0:? 
+pin 23 (PIN23) 0:? 
+pin 24 (PIN24) 0:? 
+pin 25 (PIN25) 0:? 
+pin 26 (PIN26) 0:? 
+pin 27 (PIN27) 0:? 
+pin 28 (PIN28) 0:? 
+pin 29 (PIN29) 0:? 
+pin 30 (PIN30) 0:? 
+pin 31 (PIN31) 0:? 
+pin 32 (PIN32) 0:? 
+pin 33 (PIN33) 0:? 
+pin 34 (PIN34) 0:? 
+pin 35 (PIN35) 0:? 
+pin 36 (PIN36) 0:? 
+pin 37 (PIN37) 0:? 
+pin 38 (PIN38) 0:? 
+pin 39 (PIN39) 0:? 
+pin 40 (PIN40) 0:? 
+pin 41 (PIN41) 0:? 
+pin 42 (PIN42) 0:? 
+pin 43 (PIN43) 0:? 
+pin 44 (PIN44) 0:? 
+pin 45 (PIN45) 0:? 
+===PINMAPS
+Pinctrl maps:
+===MMC0
+clock:		52000000 Hz
+actual clock:	50000000 Hz
+vdd:		21 (3.3 ~ 3.4 V)
+bus mode:	2 (push-pull)
+chip select:	0 (don't care)
+power mode:	2 (on)
+bus width:	3 (8 bits)
+timing spec:	8 (mmc DDR52)
+signal voltage:	0 (3.30 V)
+driver type:	0 (driver type B)
+===MTD
+===IOMEM
+7f011000-7f01101f : 7f011000.i2c i2c@11000
+7f011100-7f01111f : 7f011100.i2c i2c@11100
+7f012000-7f01201f : serial
+7f012200-7f01221f : serial
+7f020000-7f023fff : 7f020000.ethernet ethernet@20000
+7f080000-7f0804ff : 7f080000.usb usb@80000
+7f0a0000-7f0a04ff : usb@A0000
+  7f0a0000-7f0a04ff : ci_hdrc.0 usb@A0000
+80020100-8002011f : 80020100.pinctrl pinctrl@80020100
+805a0000-805a004f : 805a0000.spi spi@805a0000
+805c0000-805c02ff : 805c0000.sdhci ctrl
+200000000-2003fffff : reserved
+200400000-27e5edfff : System RAM
+  200400000-2004fffff : reserved
+  27cbf9000-27cbf9fff : reserved
+  27cbfc000-27cbfcfff : reserved
+27e5ee000-27e5f7fff : reserved
+27e5f8000-27ffc1fff : System RAM
+27ffc2000-27ffc2fff : reserved
+27ffc3000-2ffffffff : System RAM
+  2bcce0000-2bcce2fff : reserved
+  2bd000000-2be4cffff : Kernel code
+  2be4d0000-2be72ffff : reserved
+  2be730000-2be8bffff : Kernel data
+  2be9a3000-2bee81fff : reserved
+  2e2000000-2e9ffffff : reserved
+  2eb000000-2eeffffff : reserved
+  2ef1b8000-2ef7b8fff : reserved
+  2ef7b9000-2ef7ecfff : reserved
+  2ef7ef000-2ef7f0fff : reserved
+  2ef7f1000-2ef7f1fff : reserved
+  2ef7f2000-2ef7f7fff : reserved
+  2ef7f8000-2ef800fff : reserved
+  2ef801000-2ffffffff : reserved

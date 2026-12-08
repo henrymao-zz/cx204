@@ -1,0 +1,303 @@
+Dec 08 10:38:11 sonic sudo[8270]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/docker ps
+Dec 08 10:38:11 sonic audit[8270]: USER_CMD pid=8270 uid=1000 auid=1000 ses=1131 msg='cwd="/home/admin" cmd=646F636B6572207073 terminal=? res=success'
+Dec 08 10:38:11 sonic audit[8270]: CRED_REFR pid=8270 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:11 sonic sudo[8270]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 10:38:11 sonic audit[8270]: USER_START pid=8270 uid=0 auid=1000 ses=1131 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:11 sonic sudo[8270]: pam_unix(sudo:session): session closed for user root
+Dec 08 10:38:11 sonic audit[8270]: USER_END pid=8270 uid=0 auid=1000 ses=1131 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:11 sonic audit[8270]: CRED_DISP pid=8270 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:12 sonic sudo[8303]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/usr/local/bin/sensors fans
+Dec 08 10:38:12 sonic audit[8303]: USER_CMD pid=8303 uid=1000 auid=1000 ses=1131 msg='cwd="/home/admin" cmd=73656E736F72732066616E73 terminal=? res=success'
+Dec 08 10:38:12 sonic audit[8303]: CRED_REFR pid=8303 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:12 sonic audit[8303]: USER_START pid=8303 uid=0 auid=1000 ses=1131 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:12 sonic sudo[8303]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 10:38:12 sonic sudo[8305]:     root : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/python /usr/local/bin/asterfusion_x204y_24gt_sensors.py show fans
+Dec 08 10:38:12 sonic audit[8305]: USER_CMD pid=8305 uid=0 auid=1000 ses=1131 msg='cwd="/home/admin" cmd=707974686F6E202F7573722F6C6F63616C2F62696E2F6173746572667573696F6E5F78323034795F323467745F73656E736F72732E70792073686F772066616E73 terminal=? res=success'
+Dec 08 10:38:12 sonic audit[8305]: CRED_REFR pid=8305 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:12 sonic audit[8305]: USER_START pid=8305 uid=0 auid=1000 ses=1131 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:12 sonic sudo[8305]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 10:38:12 sonic dhclient[8096]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 13
+Dec 08 10:38:12 sonic sudo[8305]: pam_unix(sudo:session): session closed for user root
+Dec 08 10:38:12 sonic audit[8305]: USER_END pid=8305 uid=0 auid=1000 ses=1131 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:12 sonic audit[8305]: CRED_DISP pid=8305 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:12 sonic sudo[8303]: pam_unix(sudo:session): session closed for user root
+Dec 08 10:38:12 sonic audit[8303]: USER_END pid=8303 uid=0 auid=1000 ses=1131 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:12 sonic audit[8303]: CRED_DISP pid=8303 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:13 sonic sonic-ztp[5443]: ZTP find  current config_db is same with factory.
+Dec 08 10:38:14 sonic dhclient[8096]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 11
+Dec 08 10:38:16 sonic sudo[8352]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/docker ps
+Dec 08 10:38:16 sonic audit[8352]: USER_CMD pid=8352 uid=1000 auid=1000 ses=1131 msg='cwd="/home/admin" cmd=646F636B6572207073 terminal=? res=success'
+Dec 08 10:38:16 sonic audit[8352]: CRED_REFR pid=8352 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:16 sonic audit[8352]: USER_START pid=8352 uid=0 auid=1000 ses=1131 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:16 sonic sudo[8352]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 10:38:17 sonic sudo[8352]: pam_unix(sudo:session): session closed for user root
+Dec 08 10:38:17 sonic audit[8352]: USER_END pid=8352 uid=0 auid=1000 ses=1131 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:17 sonic audit[8352]: CRED_DISP pid=8352 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:17 sonic sudo[8374]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/usr/local/bin/sensors temps
+Dec 08 10:38:17 sonic audit[8374]: USER_CMD pid=8374 uid=1000 auid=1000 ses=1131 msg='cwd="/home/admin" cmd=73656E736F72732074656D7073 terminal=? res=success'
+Dec 08 10:38:17 sonic audit[8374]: CRED_REFR pid=8374 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:17 sonic audit[8374]: USER_START pid=8374 uid=0 auid=1000 ses=1131 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:17 sonic sudo[8374]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 10:38:17 sonic sudo[8376]:     root : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/python /usr/local/bin/asterfusion_x204y_24gt_sensors.py show temps
+Dec 08 10:38:17 sonic audit[8376]: USER_CMD pid=8376 uid=0 auid=1000 ses=1131 msg='cwd="/home/admin" cmd=707974686F6E202F7573722F6C6F63616C2F62696E2F6173746572667573696F6E5F78323034795F323467745F73656E736F72732E70792073686F772074656D7073 terminal=? res=success'
+Dec 08 10:38:17 sonic audit[8376]: CRED_REFR pid=8376 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:17 sonic sudo[8376]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 10:38:17 sonic audit[8376]: USER_START pid=8376 uid=0 auid=1000 ses=1131 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:18 sonic sudo[8376]: pam_unix(sudo:session): session closed for user root
+Dec 08 10:38:18 sonic audit[8376]: USER_END pid=8376 uid=0 auid=1000 ses=1131 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:18 sonic audit[8376]: CRED_DISP pid=8376 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:18 sonic audit[8374]: USER_END pid=8374 uid=0 auid=1000 ses=1131 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:18 sonic audit[8374]: CRED_DISP pid=8374 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:18 sonic sudo[8374]: pam_unix(sudo:session): session closed for user root
+Dec 08 10:38:19 sonic sshd[8138]: Received disconnect from 172.17.1.1 port 44238:11: disconnected by user
+Dec 08 10:38:19 sonic sshd[8138]: Disconnected from 172.17.1.1 port 44238
+Dec 08 10:38:19 sonic sshd[8132]: pam_unix(sshd:session): session closed for user admin
+Dec 08 10:38:19 sonic audit[8132]: USER_END pid=8132 uid=0 auid=1000 ses=1131 msg='op=PAM:session_close acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:38:19 sonic audit[8132]: CRED_DISP pid=8132 uid=0 auid=1000 ses=1131 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:38:23 sonic sonic-ztp[5443]: ZTP find  current config_db is same with factory.
+Dec 08 10:38:25 sonic dhclient[8096]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 14
+Dec 08 10:38:25 sonic dhclient[8096]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 14
+Dec 08 10:38:33 sonic sonic-ztp[5443]: ZTP find  current config_db is same with factory.
+Dec 08 10:38:33 sonic dhclient[8542]: Internet Systems Consortium DHCP Client 4.3.5
+Dec 08 10:38:33 sonic dhclient[8542]: Copyright 2004-2016 Internet Systems Consortium.
+Dec 08 10:38:33 sonic dhclient[8542]: All rights reserved.
+Dec 08 10:38:33 sonic dhclient[8542]: For info, please visit https://www.isc.org/software/dhcp/
+Dec 08 10:38:33 sonic dhclient[8542]: 
+Dec 08 10:38:37 sonic config[8541]: Load default setting is executing
+Dec 08 10:38:39 sonic dhclient[8096]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 15
+Dec 08 10:38:39 sonic sudo[8630]:     root : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/usr/bin/decode-syseeprom -m
+Dec 08 10:38:39 sonic audit[8630]: USER_CMD pid=8630 uid=0 auid=4294967295 ses=4294967295 msg='cwd="/" cmd=6465636F64652D737973656570726F6D202D6D terminal=? res=success'
+Dec 08 10:38:39 sonic audit[8630]: CRED_REFR pid=8630 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:39 sonic sudo[8630]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 10:38:39 sonic audit[8630]: USER_START pid=8630 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:39 sonic dhclient[8096]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 8
+Dec 08 10:38:41 sonic sudo[8630]: pam_unix(sudo:session): session closed for user root
+Dec 08 10:38:41 sonic audit[8630]: USER_END pid=8630 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:41 sonic audit[8630]: CRED_DISP pid=8630 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:47 sonic dhclient[8096]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 7
+Dec 08 10:38:54 sonic dhclient[8096]: No DHCPOFFERS received.
+Dec 08 10:38:54 sonic dhclient[8096]: Unable to obtain a lease on first try.  Exiting.
+Dec 08 10:38:55 sonic sshd[8884]: error: Could not load host key: /etc/ssh/ssh_host_ecdsa_key
+Dec 08 10:38:55 sonic sshd[8884]: error: Could not load host key: /etc/ssh/ssh_host_ed25519_key
+Dec 08 10:38:56 sonic audit[8884]: USER_AUTH pid=8884 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:38:56 sonic audit[8884]: USER_ACCT pid=8884 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:38:56 sonic sshd[8884]: Accepted password for admin from 172.17.1.1 port 38714 ssh2
+Dec 08 10:38:56 sonic audit[8884]: CRED_ACQ pid=8884 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:38:56 sonic audit[8884]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=4 a0=4 a1=ffffcbd42dc0 a2=4 a3=ffffcbd42dd8 items=0 ppid=1731 pid=8884 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1132 comm="sshd" exe="/usr/sbin/sshd" key=(null)
+Dec 08 10:38:56 sonic audit: PROCTITLE proctitle=737368643A2061646D696E205B707269765D
+Dec 08 10:38:56 sonic sshd[8884]: pam_unix(sshd:session): session opened for user admin by (uid=0)
+Dec 08 10:38:56 sonic audit[8884]: USER_START pid=8884 uid=0 auid=1000 ses=1132 msg='op=PAM:session_open acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:38:56 sonic audit[8902]: CRED_ACQ pid=8902 uid=0 auid=1000 ses=1132 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:38:56 sonic sudo[8904]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/bin/ls -la /sys/bus/i2c/devices/6-0040/X204Y_24GT_Sensor /sys/bus/i2c/devices/6-0040/X204Y_24GT_SFP /sys/bus/i2c/devices/6-0040/X204Y_24GT_Led /sys/bus/i2c/devices/6-0040/X204Y_24GT_Reset
+Dec 08 10:38:56 sonic audit[8904]: USER_CMD pid=8904 uid=1000 auid=1000 ses=1132 msg='cwd="/home/admin" cmd=6C73202D6C61202F7379732F6275732F6932632F646576696365732F362D303034302F58323034595F323447545F53656E736F72202F7379732F6275732F6932632F646576696365732F362D303034302F58323034595F323447545F534650202F7379732F6275732F6932632F646576696365732F362D303034302F58323034595F323447545F4C6564202F7379732F6275732F6932632F646576696365732F362D303034302F58323034595F323447545F5265736574 terminal=? res=success'
+Dec 08 10:38:56 sonic audit[8904]: CRED_REFR pid=8904 uid=0 auid=1000 ses=1132 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:56 sonic sudo[8904]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 10:38:56 sonic audit[8904]: USER_START pid=8904 uid=0 auid=1000 ses=1132 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:56 sonic sudo[8904]: pam_unix(sudo:session): session closed for user root
+Dec 08 10:38:56 sonic audit[8904]: USER_END pid=8904 uid=0 auid=1000 ses=1132 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:56 sonic audit[8904]: CRED_DISP pid=8904 uid=0 auid=1000 ses=1132 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:38:58 sonic sshd[8902]: Received disconnect from 172.17.1.1 port 38714:11: disconnected by user
+Dec 08 10:38:58 sonic sshd[8902]: Disconnected from 172.17.1.1 port 38714
+Dec 08 10:38:58 sonic sshd[8884]: pam_unix(sshd:session): session closed for user admin
+Dec 08 10:38:58 sonic audit[8884]: USER_END pid=8884 uid=0 auid=1000 ses=1132 msg='op=PAM:session_close acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:38:58 sonic audit[8884]: CRED_DISP pid=8884 uid=0 auid=1000 ses=1132 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:39:01 sonic audit[8973]: USER_ACCT pid=8973 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:39:01 sonic audit[8973]: CRED_ACQ pid=8973 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:39:01 sonic audit[8973]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffe92a4bf0 a2=1 a3=ffffe92a4c08 items=0 ppid=1724 pid=8973 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1133 comm="cron" exe="/usr/sbin/cron" key=(null)
+Dec 08 10:39:01 sonic audit: PROCTITLE proctitle=2F7573722F7362696E2F43524F4E002D66
+Dec 08 10:39:01 sonic CRON[8973]: pam_unix(cron:session): session opened for user root by (uid=0)
+Dec 08 10:39:01 sonic audit[8973]: USER_START pid=8973 uid=0 auid=0 ses=1133 msg='op=PAM:session_open acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:39:01 sonic CRON[8974]: (root) CMD (/usr/bin/feedbmc > /dev/null 2>&1)
+Dec 08 10:39:01 sonic audit[8973]: CRED_DISP pid=8973 uid=0 auid=0 ses=1133 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:39:01 sonic CRON[8973]: pam_unix(cron:session): session closed for user root
+Dec 08 10:39:01 sonic audit[8973]: USER_END pid=8973 uid=0 auid=0 ses=1133 msg='op=PAM:session_close acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:39:18 sonic dhclient[8542]: Listening on LPF/eth0/60:eb:5a:01:92:d4
+Dec 08 10:39:18 sonic dhclient[8542]: Sending on   LPF/eth0/60:eb:5a:01:92:d4
+Dec 08 10:39:18 sonic dhclient[8542]: Listening on LPF/Ethernet2/60:eb:5a:01:92:d3
+Dec 08 10:39:18 sonic dhclient[8542]: Sending on   LPF/Ethernet2/60:eb:5a:01:92:d3
+Dec 08 10:39:18 sonic dhclient[8542]: Listening on LPF/Ethernet1/60:eb:5a:01:92:d3
+Dec 08 10:39:18 sonic dhclient[8542]: Sending on   LPF/Ethernet1/60:eb:5a:01:92:d3
+Dec 08 10:39:18 sonic dhclient[8542]: Sending on        Socket/fallback
+Dec 08 10:39:18 sonic dhclient[8542]: DHCPREQUEST of 172.17.1.11 on eth0 to 255.255.255.255 port 67
+Dec 08 10:39:18 sonic dhclient[8542]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 3
+Dec 08 10:39:18 sonic dhclient[8542]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 5
+Dec 08 10:39:18 sonic dhclient[8542]: DHCPACK of 172.17.1.11 from 172.17.1.1
+Dec 08 10:39:19 sonic audit[9259]: USER_AUTH pid=9259 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="root" exe="/usr/bin/vtysh" hostname=? addr=? terminal=? res=success'
+Dec 08 10:39:28 sonic dhclient[8542]: bound to 172.17.1.11 -- renewal in 290 seconds.
+Dec 08 10:39:28 sonic dhclient[9405]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 4
+Dec 08 10:39:28 sonic dhclient[9405]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 5
+Dec 08 10:39:32 sonic dhclient[9405]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 10
+Dec 08 10:39:33 sonic dhclient[9405]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 5
+Dec 08 10:39:38 sonic sonic-ztp[5443]: ZTP find  current config_db is same with factory.
+Dec 08 10:39:38 sonic dhclient[9405]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 8
+Dec 08 10:39:39 sonic dhclient[8720]: DHCPREQUEST of 172.17.1.11 on eth0 to 172.17.1.1 port 67
+Dec 08 10:39:39 sonic dhclient[8720]: DHCPACK of 172.17.1.11 from 172.17.1.1
+Dec 08 10:39:40 sonic audit[9557]: USER_AUTH pid=9557 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="root" exe="/usr/bin/vtysh" hostname=? addr=? terminal=? res=success'
+Dec 08 10:39:42 sonic dhclient[9405]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 10
+Dec 08 10:39:46 sonic dhclient[9405]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 11
+Dec 08 10:39:48 sonic sonic-ztp[5443]: ZTP find  current config_db is same with factory.
+Dec 08 10:39:51 sonic config[9660]: Load default setting is executing
+Dec 08 10:39:52 sonic dhclient[9405]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 18
+Dec 08 10:39:53 sonic dhclient[8720]: bound to 172.17.1.11 -- renewal in 226 seconds.
+Dec 08 10:39:53 sonic sudo[9736]:     root : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/usr/bin/decode-syseeprom -m
+Dec 08 10:39:53 sonic audit[9736]: USER_CMD pid=9736 uid=0 auid=4294967295 ses=4294967295 msg='cwd="/" cmd=6465636F64652D737973656570726F6D202D6D terminal=? res=success'
+Dec 08 10:39:53 sonic audit[9736]: CRED_REFR pid=9736 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:39:53 sonic audit[9736]: USER_START pid=9736 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:39:53 sonic sudo[9736]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 10:39:54 sonic sudo[9736]: pam_unix(sudo:session): session closed for user root
+Dec 08 10:39:54 sonic audit[9736]: USER_END pid=9736 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:39:54 sonic audit[9736]: CRED_DISP pid=9736 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:39:57 sonic dhclient[9405]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 11
+Dec 08 10:39:58 sonic sonic-ztp[5443]: ZTP find  current config_db is same with factory.
+Dec 08 10:39:58 sonic dhclient[9809]: Internet Systems Consortium DHCP Client 4.3.5
+Dec 08 10:39:58 sonic dhclient[9809]: Copyright 2004-2016 Internet Systems Consortium.
+Dec 08 10:39:58 sonic dhclient[9809]: All rights reserved.
+Dec 08 10:39:58 sonic dhclient[9809]: For info, please visit https://www.isc.org/software/dhcp/
+Dec 08 10:39:58 sonic dhclient[9809]: 
+Dec 08 10:40:01 sonic audit[9855]: USER_ACCT pid=9855 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:01 sonic audit[9855]: CRED_ACQ pid=9855 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:01 sonic audit[9855]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffe92a4bf0 a2=1 a3=ffffe92a4c08 items=0 ppid=1724 pid=9855 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1134 comm="cron" exe="/usr/sbin/cron" key=(null)
+Dec 08 10:40:01 sonic audit: PROCTITLE proctitle=2F7573722F7362696E2F43524F4E002D66
+Dec 08 10:40:01 sonic CRON[9855]: pam_unix(cron:session): session opened for user root by (uid=0)
+Dec 08 10:40:01 sonic audit[9855]: USER_START pid=9855 uid=0 auid=0 ses=1134 msg='op=PAM:session_open acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:01 sonic audit[9853]: USER_ACCT pid=9853 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:01 sonic audit[9853]: CRED_ACQ pid=9853 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:01 sonic audit[9854]: USER_ACCT pid=9854 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:01 sonic audit[9854]: CRED_ACQ pid=9854 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:01 sonic audit[9854]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffe92a4bf0 a2=1 a3=ffffe92a4c08 items=0 ppid=1724 pid=9854 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1136 comm="cron" exe="/usr/sbin/cron" key=(null)
+Dec 08 10:40:01 sonic audit: PROCTITLE proctitle=2F7573722F7362696E2F43524F4E002D66
+Dec 08 10:40:01 sonic CRON[9854]: pam_unix(cron:session): session opened for user root by (uid=0)
+Dec 08 10:40:01 sonic audit[9854]: USER_START pid=9854 uid=0 auid=0 ses=1136 msg='op=PAM:session_open acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:01 sonic audit[9853]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffe92a4bf0 a2=1 a3=ffffe92a4c08 items=0 ppid=1724 pid=9853 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1135 comm="cron" exe="/usr/sbin/cron" key=(null)
+Dec 08 10:40:01 sonic audit: PROCTITLE proctitle=2F7573722F7362696E2F43524F4E002D66
+Dec 08 10:40:01 sonic audit[9853]: USER_START pid=9853 uid=0 auid=0 ses=1135 msg='op=PAM:session_open acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:01 sonic CRON[9853]: pam_unix(cron:session): session opened for user root by (uid=0)
+Dec 08 10:40:01 sonic audit[9852]: USER_ACCT pid=9852 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:01 sonic CRON[9858]: (root) CMD (/usr/bin/memory_monitor > /dev/null 2>&1)
+Dec 08 10:40:01 sonic CRON[9857]: (root) CMD (/usr/bin/systemshow > /dev/null 2>&1)
+Dec 08 10:40:01 sonic audit[9852]: CRED_ACQ pid=9852 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:01 sonic CRON[9859]: (root) CMD (/usr/bin/pkill -9 logrotate > /dev/null 2>&1; /usr/bin/logrotate /etc/logrotate.conf > /dev/null 2>&1)
+Dec 08 10:40:01 sonic audit[9852]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffe92a4bf0 a2=1 a3=ffffe92a4c08 items=0 ppid=1724 pid=9852 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1137 comm="cron" exe="/usr/sbin/cron" key=(null)
+Dec 08 10:40:01 sonic audit: PROCTITLE proctitle=2F7573722F7362696E2F43524F4E002D66
+Dec 08 10:40:01 sonic audit[9852]: USER_START pid=9852 uid=0 auid=0 ses=1137 msg='op=PAM:session_open acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:01 sonic CRON[9852]: pam_unix(cron:session): session opened for user root by (uid=0)
+Dec 08 10:40:02 sonic CRON[9863]: (root) CMD (/usr/bin/feedbmc > /dev/null 2>&1)
+Dec 08 10:40:02 sonic audit[9852]: CRED_DISP pid=9852 uid=0 auid=0 ses=1137 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:02 sonic CRON[9852]: pam_unix(cron:session): session closed for user root
+Dec 08 10:40:02 sonic audit[9852]: USER_END pid=9852 uid=0 auid=0 ses=1137 msg='op=PAM:session_close acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:02 sonic audit[9853]: CRED_DISP pid=9853 uid=0 auid=0 ses=1135 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:02 sonic CRON[9853]: pam_unix(cron:session): session closed for user root
+Dec 08 10:40:02 sonic audit[9853]: USER_END pid=9853 uid=0 auid=0 ses=1135 msg='op=PAM:session_close acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:05 sonic audit[9854]: CRED_DISP pid=9854 uid=0 auid=0 ses=1136 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:05 sonic audit[9854]: USER_END pid=9854 uid=0 auid=0 ses=1136 msg='op=PAM:session_close acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:05 sonic CRON[9854]: pam_unix(cron:session): session closed for user root
+Dec 08 10:40:08 sonic dhclient[9405]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 7
+Dec 08 10:40:08 sonic sysinfo[9860]: CPU usage:99.9%
+Dec 08 10:40:08 sonic dhclient[8979]: XMT: Solicit on eth0, interval 128690ms.
+Dec 08 10:40:09 sonic sysinfo[9860]: ============================================================top10 for cpu usage===========================================================
+Dec 08 10:40:09 sonic sysinfo[9860]: PID   usage status     name
+Dec 08 10:40:09 sonic sysinfo[9860]: 32236 19.20% running    gzip                 ['gzip']
+Dec 08 10:40:09 sonic sysinfo[9860]: 32230 15.40% running    gzip                 ['gzip', '-1']
+Dec 08 10:40:09 sonic sysinfo[9860]: 7259  12.10% sleeping   python2              ['python2', '-m', 'lldp_syncd']
+Dec 08 10:40:09 sonic sysinfo[9860]: 4516  8.50% sleeping   syncd                ['/usr/bin/syncd', '-u', '-p', '/usr/share/sonic/hwsku/sai.profile']
+Dec 08 10:40:09 sonic sysinfo[9860]: 6814  4.80% sleeping   python               ['python', '/usr/bin/mgmt_vlan']
+Dec 08 10:40:09 sonic sysinfo[9860]: 3019  4.00% sleeping   docker               ['docker', 'events', '--format', '{{.Time}} {{.Action}} {{.Actor.ID}} {{.Actor.Attributes.name}} {{.Actor.Attributes.exitCode}}']
+Dec 08 10:40:09 sonic sysinfo[9860]: 2459  3.90% sleeping   redis-server         ['/usr/bin/redis-server 127.0.0.1:6379', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']
+Dec 08 10:40:09 sonic sysinfo[9860]: 32229 2.60% sleeping   docker               ['docker', 'save', '00070b6da2fa', '2862762e1b22', '3397095bb0b0', '3e1be285d8bb', '428e28b019cc', '439c735fd904', '45a0408af88d', '4746b691f319', '52180414031e', '539eb8fb2653', '5b5b2b4c146b', '5e0e9143e575', '720a4667e031', '75d36db34174', '8a630bcf0cd6', '8cf997a5acdc', 'a89c9c6b7534', 'ae2a6888b6df', 'b3480ab04647', 'c37904c226b7', 'c8f344603f36', 'd26e471c6694']
+Dec 08 10:40:09 sonic sysinfo[9860]: 32221 2.60% sleeping   sshd                 ['sshd: admin@notty', '', '', '']
+Dec 08 10:40:09 sonic sysinfo[9860]: ============================================================end for cpu usage=============================================================
+Dec 08 10:40:09 sonic sysinfo[9860]: Memory usage:43.8%
+Dec 08 10:40:09 sonic sysinfo[9860]: Disk usage:22.2%
+Dec 08 10:40:09 sonic sysinfo[9860]: Temperature name:LM75B / AC5X,temp:34.00,low:N/A,high:N/A,cri_low:N/A,cri_high:N/A
+Dec 08 10:40:09 sonic sysinfo[9860]: PSU name:PSU 1,status:OK
+Dec 08 10:40:09 sonic sysinfo[9860]: Fan name:FAN1,speed:3540RPM,direction:exhaust,presence:Present,status:OK
+Dec 08 10:40:09 sonic sysinfo[9860]: Fan name:FAN2,speed:3480RPM,direction:exhaust,presence:Present,status:OK
+Dec 08 10:40:09 sonic audit[9855]: CRED_DISP pid=9855 uid=0 auid=0 ses=1134 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:09 sonic CRON[9855]: pam_unix(cron:session): session closed for user root
+Dec 08 10:40:09 sonic audit[9855]: USER_END pid=9855 uid=0 auid=0 ses=1134 msg='op=PAM:session_close acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:40:10 sonic dhclient[9405]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 9
+Dec 08 10:40:15 sonic dhclient[9405]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 4
+Dec 08 10:40:19 sonic dhclient[9405]: No DHCPOFFERS received.
+Dec 08 10:40:19 sonic dhclient[9405]: Unable to obtain a lease on first try.  Exiting.
+Dec 08 10:40:26 sonic sshd[10215]: error: Could not load host key: /etc/ssh/ssh_host_ecdsa_key
+Dec 08 10:40:26 sonic sshd[10215]: error: Could not load host key: /etc/ssh/ssh_host_ed25519_key
+Dec 08 10:40:26 sonic audit[10215]: USER_AUTH pid=10215 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:40:26 sonic audit[10215]: USER_ACCT pid=10215 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:40:26 sonic sshd[10215]: Accepted password for admin from 172.17.1.1 port 48436 ssh2
+Dec 08 10:40:26 sonic audit[10215]: CRED_ACQ pid=10215 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:40:26 sonic audit[10215]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=4 a0=4 a1=ffffc3195b00 a2=4 a3=ffffc3195b18 items=0 ppid=1731 pid=10215 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1138 comm="sshd" exe="/usr/sbin/sshd" key=(null)
+Dec 08 10:40:26 sonic audit: PROCTITLE proctitle=737368643A2061646D696E205B707269765D
+Dec 08 10:40:26 sonic sshd[10215]: pam_unix(sshd:session): session opened for user admin by (uid=0)
+Dec 08 10:40:27 sonic audit[10215]: USER_START pid=10215 uid=0 auid=1000 ses=1138 msg='op=PAM:session_open acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:40:27 sonic audit[10228]: CRED_ACQ pid=10228 uid=0 auid=1000 ses=1138 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:40:31 sonic sshd[10228]: Received disconnect from 172.17.1.1 port 48436:11: disconnected by user
+Dec 08 10:40:31 sonic sshd[10228]: Disconnected from 172.17.1.1 port 48436
+Dec 08 10:40:31 sonic sshd[10215]: pam_unix(sshd:session): session closed for user admin
+Dec 08 10:40:31 sonic audit[10215]: USER_END pid=10215 uid=0 auid=1000 ses=1138 msg='op=PAM:session_close acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:40:31 sonic audit[10215]: CRED_DISP pid=10215 uid=0 auid=1000 ses=1138 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:40:38 sonic dhclient[9809]: Listening on LPF/eth0/60:eb:5a:01:92:d4
+Dec 08 10:40:38 sonic dhclient[9809]: Sending on   LPF/eth0/60:eb:5a:01:92:d4
+Dec 08 10:40:38 sonic dhclient[9809]: Listening on LPF/Ethernet2/60:eb:5a:01:92:d3
+Dec 08 10:40:38 sonic dhclient[9809]: Sending on   LPF/Ethernet2/60:eb:5a:01:92:d3
+Dec 08 10:40:38 sonic dhclient[9809]: Listening on LPF/Ethernet1/60:eb:5a:01:92:d3
+Dec 08 10:40:38 sonic dhclient[9809]: Sending on   LPF/Ethernet1/60:eb:5a:01:92:d3
+Dec 08 10:40:38 sonic dhclient[9809]: Sending on        Socket/fallback
+Dec 08 10:40:38 sonic dhclient[9809]: DHCPREQUEST of 172.17.1.11 on eth0 to 255.255.255.255 port 67
+Dec 08 10:40:38 sonic dhclient[9809]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 4
+Dec 08 10:40:38 sonic dhclient[9809]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 3
+Dec 08 10:40:38 sonic dhclient[9809]: DHCPACK of 172.17.1.11 from 172.17.1.1
+Dec 08 10:40:40 sonic audit[10551]: USER_AUTH pid=10551 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="root" exe="/usr/bin/vtysh" hostname=? addr=? terminal=? res=success'
+Dec 08 10:40:49 sonic dhclient[9809]: bound to 172.17.1.11 -- renewal in 242 seconds.
+Dec 08 10:40:49 sonic dhclient[10699]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 6
+Dec 08 10:40:49 sonic dhclient[10699]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 9
+Dec 08 10:40:55 sonic dhclient[10699]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 8
+Dec 08 10:40:58 sonic dhclient[10699]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 15
+Dec 08 10:40:59 sonic sonic-ztp[5443]: ZTP find  current config_db is same with factory.
+Dec 08 10:41:00 sonic config[10793]: Load default setting is executing
+Dec 08 10:41:01 sonic audit[10833]: USER_ACCT pid=10833 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:41:01 sonic audit[10833]: CRED_ACQ pid=10833 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:41:01 sonic audit[10833]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffe92a4bf0 a2=1 a3=ffffe92a4c08 items=0 ppid=1724 pid=10833 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1139 comm="cron" exe="/usr/sbin/cron" key=(null)
+Dec 08 10:41:01 sonic audit: PROCTITLE proctitle=2F7573722F7362696E2F43524F4E002D66
+Dec 08 10:41:01 sonic CRON[10833]: pam_unix(cron:session): session opened for user root by (uid=0)
+Dec 08 10:41:01 sonic audit[10833]: USER_START pid=10833 uid=0 auid=0 ses=1139 msg='op=PAM:session_open acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:41:01 sonic CRON[10834]: (root) CMD (/usr/bin/feedbmc > /dev/null 2>&1)
+Dec 08 10:41:01 sonic audit[10833]: CRED_DISP pid=10833 uid=0 auid=0 ses=1139 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:41:01 sonic audit[10833]: USER_END pid=10833 uid=0 auid=0 ses=1139 msg='op=PAM:session_close acct="root" exe="/usr/sbin/cron" hostname=? addr=? terminal=cron res=success'
+Dec 08 10:41:01 sonic CRON[10833]: pam_unix(cron:session): session closed for user root
+Dec 08 10:41:02 sonic sudo[10848]:     root : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/usr/bin/decode-syseeprom -m
+Dec 08 10:41:02 sonic audit[10848]: USER_CMD pid=10848 uid=0 auid=4294967295 ses=4294967295 msg='cwd="/" cmd=6465636F64652D737973656570726F6D202D6D terminal=? res=success'
+Dec 08 10:41:02 sonic audit[10848]: CRED_REFR pid=10848 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:41:02 sonic sudo[10848]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 10:41:02 sonic audit[10848]: USER_START pid=10848 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:41:03 sonic dhclient[10699]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 14
+Dec 08 10:41:04 sonic sudo[10848]: pam_unix(sudo:session): session closed for user root
+Dec 08 10:41:04 sonic audit[10848]: USER_END pid=10848 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:41:04 sonic audit[10848]: CRED_DISP pid=10848 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:41:09 sonic sonic-ztp[5443]: ZTP find  current config_db is same with factory.
+Dec 08 10:41:13 sonic dhclient[10699]: DHCPDISCOVER on Ethernet2 to 255.255.255.255 port 67 interval 18
+Dec 08 10:41:16 sonic sshd[10998]: error: Could not load host key: /etc/ssh/ssh_host_ecdsa_key
+Dec 08 10:41:16 sonic sshd[10998]: error: Could not load host key: /etc/ssh/ssh_host_ed25519_key
+Dec 08 10:41:16 sonic audit[10998]: USER_AUTH pid=10998 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:41:16 sonic audit[10998]: USER_ACCT pid=10998 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:41:16 sonic sshd[10998]: Accepted password for admin from 172.17.1.1 port 32846 ssh2
+Dec 08 10:41:16 sonic audit[10998]: CRED_ACQ pid=10998 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:41:16 sonic audit[10998]: SYSCALL arch=c00000b7 syscall=64 success=yes exit=4 a0=4 a1=ffffdc71a940 a2=4 a3=ffffdc71a958 items=0 ppid=1731 pid=10998 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1140 comm="sshd" exe="/usr/sbin/sshd" key=(null)
+Dec 08 10:41:16 sonic audit: PROCTITLE proctitle=737368643A2061646D696E205B707269765D
+Dec 08 10:41:16 sonic sshd[10998]: pam_unix(sshd:session): session opened for user admin by (uid=0)
+Dec 08 10:41:16 sonic audit[10998]: USER_START pid=10998 uid=0 auid=1000 ses=1140 msg='op=PAM:session_open acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:41:16 sonic audit[11010]: CRED_ACQ pid=11010 uid=0 auid=1000 ses=1140 msg='op=PAM:setcred acct="admin" exe="/usr/sbin/sshd" hostname=172.17.1.1 addr=172.17.1.1 terminal=ssh res=success'
+Dec 08 10:41:16 sonic sudo[11012]:    admin : TTY=unknown ; PWD=/home/admin ; USER=root ; COMMAND=/bin/journalctl -b --no-pager
+Dec 08 10:41:16 sonic audit[11012]: USER_CMD pid=11012 uid=1000 auid=1000 ses=1140 msg='cwd="/home/admin" cmd=6A6F75726E616C63746C202D62202D2D6E6F2D7061676572 terminal=? res=success'
+Dec 08 10:41:16 sonic audit[11012]: CRED_REFR pid=11012 uid=0 auid=1000 ses=1140 msg='op=PAM:setcred acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:41:16 sonic sudo[11012]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Dec 08 10:41:16 sonic audit[11012]: USER_START pid=11012 uid=0 auid=1000 ses=1140 msg='op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+Dec 08 10:41:17 sonic dhclient[10699]: DHCPDISCOVER on Ethernet1 to 255.255.255.255 port 67 interval 15
+Dec 08 10:41:19 sonic sonic-ztp[5443]: ZTP find  current config_db is same with factory.
+Dec 08 10:41:19 sonic dhclient[11047]: Internet Systems Consortium DHCP Client 4.3.5
+Dec 08 10:41:19 sonic dhclient[11047]: Copyright 2004-2016 Internet Systems Consortium.
+Dec 08 10:41:19 sonic dhclient[11047]: All rights reserved.
+Dec 08 10:41:19 sonic dhclient[11047]: For info, please visit https://www.isc.org/software/dhcp/
+Dec 08 10:41:19 sonic dhclient[11047]: 
+=== PS
+USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         1  0.1  0.1  10612  6956 ?        Ss
