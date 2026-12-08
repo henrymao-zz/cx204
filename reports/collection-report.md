@@ -94,6 +94,12 @@ SPI flash mtd0 (4 MiB, HMIT header)
   partition raw images (p1/p2), GPT head/backup, docker images, platform files and
   configs are all captured separately. Raw p3 (28.5 GiB) was not dumped; if needed:
   `sudo dd if=/dev/mmcblk0p3 bs=4M | gzip -1 > emmc_p3.img.gz`.
+- **Boot test (2026-12-08):** Ubuntu's GRUB 2.14 (official signed `grubaa64.efi`
+  2.14-2ubuntu1 and a minimal image built from Ubuntu 2.14 modules) **cannot be
+  chain-loaded from the stock U-Boot 2018.03**. `bootefi` takes a `Synchronous Abort`
+  (`ESR 0x96000007`, `FAR 0`) inside U-Boot before GRUB runs; U-Boot resets and the
+  stock GRUB 2.04 boots. Use the stock GRUB 2.04 with an Ubuntu menuentry, or U-Boot
+  `booti`/`bootm` directly. Evidence: `reports/grub214-test/`.
 
 ## 6. Ubuntu 26.04 bring-up notes
 

@@ -1,0 +1,14 @@
+
+===== start 2026-12-08 03:52:29 =====
+
+===== hit-any-key; aborting =====
+
+===== fatload small image =====
+
+===== bootefi small image =====
+
+===== outcome: uboot-crash =====
+
+===== wait for SONiC login after crash/reset =====
+
+===== done =====

@@ -365,10 +365,17 @@ kernel tree (no `/lib/modules/.../build` link, no headers on the device).
 
 ## 9. Ubuntu 26.04 bring-up notes
 
-1. **Boot path**: U-Boot always loads `EFI/SONiC-OS/grubaa64.efi` from eMMC p1. Either
-   install Ubuntu to p3 (or a new partition) and add a GRUB menuentry to the p1
-   `/grub/grub.cfg`, or point `bootcmd`/`efi_image` at an Ubuntu GRUB binary.
-   GRUB must load `ac5x-204.dtb` and use `console=ttyS0,115200`.
+1. **Boot path**: U-Boot always loads `EFI/SONiC-OS/grubaa64.efi` from eMMC p1.
+   **Verified 2026-12-08: Ubuntu's GRUB 2.14 cannot be chain-loaded from this
+   U-Boot** — both the official signed `grubaa64.efi` and a minimal image built
+   from Ubuntu's 2.14 modules make `bootefi` take a `Synchronous Abort`
+   (`ESR 0x96000007`, `FAR 0`) inside U-Boot before GRUB starts; U-Boot resets
+   and the stock GRUB 2.04 boots normally. Details: `reports/grub214-test/`.
+   Options: (a) install Ubuntu to p3 (or a new partition) and add a menuentry to the
+   **stock GRUB 2.04** config on p1 (`/grub/grub.cfg`), which is proven to work;
+   (b) bypass GRUB with U-Boot `booti`/`bootm` (both present in the U-Boot binary)
+   using the Ubuntu `Image` + DTB + initramfs; or (c) upgrade U-Boot and retest.
+   Whichever path is used, load `ac5x-204.dtb` and use `console=ttyS0,115200`.
 2. **Kernel**: use `config-5.10.34-103` as the baseline. Ensure the AC5X/Marvell
    drivers are present: `pinctrl-ac5`, `gpio-mvebu`, `sdhci-xenon`, `spi-armada-3700`,
    `mtd/spi-nor`, `i2c-mv64xxx`, `i2c-mux-pca954x`, `optoe`, `lm75`, `at24`,

@@ -1,0 +1,30 @@
+
+===== start 2026-12-08 03:47:50 =====
+
+===== A: wait for U-Boot =====
+
+===== A: hit-any-key seen, aborting =====
+
+===== B: fatload grubaa64.efi =====
+
+===== C: bootefi =====
+
+===== CMD: version =====
+
+===== CMD: ls =====
+
+===== CMD: ls (hd0,gpt1)/ =====
+
+===== CMD: set root=(hd0,gpt3) =====
+
+===== CMD: ls / =====
+
+===== CMD: ls /image-V5.2R018P02-20261117.222917/boot/ =====
+
+===== E: boot test =====
+
+===== F: logging boot =====
+
+===== login prompt seen -> boot OK =====
+
+===== done =====
