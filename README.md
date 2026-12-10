@@ -151,6 +151,46 @@ ONIE partition `/grub/grub.cfg` → ONIE menu.
 
 UEFI variables are not used (no BootOrder); the boot order is entirely U-Boot environment.
 
+### 4.1 What selects the GRUB binary — and how ONIE changes it
+
+`efi_image` is the only boot-order control. The path is relative to eMMC p1 (no leading
+`/`), and anything that edits it changes what the next reboot runs:
+
+| Action | Effect on `efi_image` |
+|---|---|
+| Factory SONiC | `EFI/SONiC-OS/grubaa64.efi` |
+| ONIE uninstaller (`/lib/onie/uninstall-arch`, `uninstall_system`) | `fw_setenv -f efi_image EFI/onie/grubaa64.efi` |
+| Ubuntu-nos installer (`install.aarch64.sh`) | `fw_setenv -f efi_image EFI/SONiC-OS/grubaa64.efi` |
+
+**Observed 2026-12-10:** after an uninstall and a reinstall with an installer that did
+not restore `efi_image`, the install itself completed (`Installation complete.`, ONIE
+printed `NOS install successful`) but the next reboot ran `EFI/onie/grubaa64.efi` →
+ONIE menu → `Booting 'ONIE: Install OS'` → install mode again, even though
+`onie-nos-mode -g` reported `yes` and `onie-boot-mode` reported `ONIE mode: unknown`.
+Setting the variable back to the NOS loader made the very next reboot load `Ubuntu NOS`.
+The installer now restores `efi_image` (ubuntu-nos `39a97a7`). Verified by reinstalling
+from ONIE with `efi_image` pointed at ONIE: the installer logged
+`Pointed U-Boot efi_image at EFI/SONiC-OS/grubaa64.efi` and the reboot loaded
+`Ubuntu NOS 39a97a7`.
+
+Notes on the tools and on ONIE's own menu:
+
+- The environment lives at `/dev/mtd0` offset `0x3F0000`, size `0x10000`
+  (`/etc/fw_env.config` in ONIE). `fw_setenv`/`fw_printenv` are BusyBox 1.25.1 applets.
+- BusyBox `fw_setenv` prints `End of range reached, aborting` and
+  `Error: can't write fw_env to flash` and exits 255 **even though the variable and
+  its CRC are written** — confirm with `fw_printenv` or by reading the flash, not with
+  `$?`. ONIE's uninstaller hides this with `> /dev/null`.
+- ONIE's GRUB on p2 cannot run `serial` or `load_env` in this build
+  (`error: can't find command 'load_env'`), so its `grub.cfg` never reads
+  `onie_mode`/`onie_nos_mode` and the menu always defaults to its first entry,
+  `ONIE: Install OS`. The ONIE image embeds only
+  `boot chainloader configfile echo ext2 gzio linux normal part_gpt search terminal test`;
+  `loadenv.mod` and `serial.mod` exist under `/grub/arm64-efi/` on p2 but the config
+  never `insmod`s them. Selecting `ONIE` from the NOS menu therefore lands in install
+  mode; move the menu cursor to reach Rescue or Uninstall. `onie-nos-mode -s` itself
+  works (`onie-nos-mode -g` prints `yes`), it just has no effect on that menu.
+
 ---
 
 ## 5. Network ports and switching
@@ -387,6 +427,11 @@ kernel tree (no `/lib/modules/.../build` link, no headers on the device).
    (b) bypass GRUB with U-Boot `booti`/`bootm` (both present in the U-Boot binary)
    using the Ubuntu `Image` + DTB + initramfs; or (c) upgrade U-Boot and retest.
    Whichever path is used, load `ac5x-204.dtb` and use `console=ttyS0,115200`.
+   **Status 2026-12-10:** option (a) is implemented in `henrymao-zz/ubuntu-nos`
+   (branch `feat-arm`): the installer ships the stock GRUB 2.04 loader, writes the
+   menu to `EFI/SONiC-OS/grubaa64.efi` + `/grub/grub.cfg` on p1 with an ONIE entry,
+   boots `cx204y-v3-DCA.dtb` (`ac5x-204.dtb` above is the factory DTB and is no longer
+   used), labels p3 `SONiC-OS`, and restores `efi_image` after the install (§4.1).
 2. **Kernel**: use `config-5.10.34-103` as the baseline. Ensure the AC5X/Marvell
    drivers are present: `pinctrl-ac5`, `gpio-mvebu`, `sdhci-xenon`, `spi-armada-3700`,
    `mtd/spi-nor`, `i2c-mv64xxx`, `i2c-mux-pca954x`, `optoe`, `lm75`, `at24`,
