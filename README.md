@@ -168,10 +168,11 @@ printed `NOS install successful`) but the next reboot ran `EFI/onie/grubaa64.efi
 ONIE menu → `Booting 'ONIE: Install OS'` → install mode again, even though
 `onie-nos-mode -g` reported `yes` and `onie-boot-mode` reported `ONIE mode: unknown`.
 Setting the variable back to the NOS loader made the very next reboot load `Ubuntu NOS`.
-The installer now restores `efi_image` (ubuntu-nos `39a97a7`). Verified by reinstalling
-from ONIE with `efi_image` pointed at ONIE: the installer logged
-`Pointed U-Boot efi_image at EFI/SONiC-OS/grubaa64.efi` and the reboot loaded
-`Ubuntu NOS 39a97a7`.
+The installer now restores `efi_image` (ubuntu-nos `39a97a7`, generalized in `1b400a7`:
+it acts whenever `fw_setenv` exists and the firmware environment defines `efi_image`).
+Verified by reinstalling from ONIE with `efi_image` pointed at ONIE: the installer
+logged `Pointed U-Boot efi_image at EFI/SONiC-OS/grubaa64.efi` and the reboot loaded
+`Ubuntu NOS 39a97a7`; repeated with the same result for `1b400a7`.
 
 Notes on the tools and on ONIE's own menu:
 
