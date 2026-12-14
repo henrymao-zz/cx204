@@ -1,0 +1,47 @@
+### cleanup: remove the forced (unprobed) 8-0058 RSMU client, unload rsmu/ptp_clockmatrix
+0x58
+modprobe -r rc=0
+(rsmu/ptp modules unloaded)
+### I2C_DEVICES_NOW
+0-0068 0-0075 1-0076 10-0050 10-0051 11-0050 11-0051 12-0050 12-0051 13-0050 13-0051 6-0040 7-0050 
+### x204y-48gt load test (same CPLD @ 6-0040; hardware is a 24GT so values are NOT meaningful)
+modprobe -r x204y_24gt rc=0
+modprobe x204y-48gt rc=0
+[ 5391.089726] x204y_48gt 6-0040: chip found
+[ 5391.089856] x204y_48gt 6-0040: hwmon_device_register() is deprecated. Please convert the driver to use hwmon_device_register_with_info().
+[ 5391.090020] x204y_48gt 6-0040: hwmon1: 'x204y_48gt'
+x204y_48gt             24576  0
+../../../../../../../../bus/i2c/drivers/x204y_48gt
+x204y_48gt
+X204Y_48GT_FAN X204Y_48GT_Led X204Y_48GT_Reset X204Y_48GT_SFP X204Y_48GT_SYS X204Y_48GT_Sensor 
+hwmon0 -> ../../../7f022004.mdio-mii:01
+hwmon1 -> ../../../6-0040
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_SYS/adc_status = vdd_core_0v8_pg is normal|vcc3v3_pg       is normal|vcc1v2_pg       is normal|vcc1v15_pg      is normal|vcc1v5_pg       is normal|vcc2v5_pg       is normal|vcc5v_pg        is normal|vtt_ddr_pg      is normal||
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_SYS/board_version = Board version is 11|
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_SYS/cpld_version = CPLD version is 21|
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_SYS/eeprom_wp_ctrl = EEPROM_WP status =  0x0||
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_SYS/over_temp_ctrl = OVER_TEMP status =  0x0||
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_SYS/wdt_ctrl = WDT status =  0x0||
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_FAN/fan1_outlet_rpm = 40|
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_FAN/fan1_status = 0|
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_FAN/fan2_outlet_rpm = 40|
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_FAN/fan2_status = 0|
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_FAN/fan3_outlet_rpm = 0|
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_FAN/fan3_status = 0|
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_FAN/fan_mode = 0|
+/sys/bus/i2c/devices/6-0040/X204Y_48GT_FAN/fan_speed = fan_mode_level is 4|
+### restore x204y-24gt
+modprobe -r x204y-48gt rc=0
+modprobe x204y_24gt rc=0
+[ 5391.725667] x204y_24gt 6-0040: chip found
+[ 5391.725790] x204y_24gt 6-0040: hwmon_device_register() is deprecated. Please convert the driver to use hwmon_device_register_with_info().
+[ 5391.725964] x204y_24gt 6-0040: hwmon1: 'x204y_24gt'
+../../../../../../../../bus/i2c/drivers/x204y_24gt
+cpld_version=CPLD version is 21 lm75=61 fan1=40
+### FINAL_LSMod
+x204y_24gt             24576  0
+optoe                  24576  0
+mvcpss                 32768  0
+### FINAL_TAINT
+14848
+### DONE

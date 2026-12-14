@@ -1,0 +1,165 @@
+### HOST
+ubuntu
+7.0.0-1002-sonic
+ 10:00:12 up  1:30,  2 users,  load average: 0.15, 0.11, 0.04
+### DPKG
+ii asterfusion-cx204y-modules-7.0.0-1002-sonic 1.0.2 arm64
+ii linux-image-7.0.0-1002-sonic 7.0.0-1002.2+cx204y1 arm64
+ii linux-modules-7.0.0-1002-sonic 7.0.0-1002.2+cx204y1 arm64
+### EXTRA_MODULES
+total 2328
+drwxr-xr-x 2 root root    4096 Dec 14 09:55 .
+drwxr-xr-x 6 root root    4096 Dec 14 09:55 ..
+-rw-r--r-- 1 root root 1318312 Dec  8 10:10 mvcpss.ko
+-rw-r--r-- 1 root root  527800 Dec  8 10:10 x204y-24gt.ko
+-rw-r--r-- 1 root root  527800 Dec  8 10:10 x204y-48gt.ko
+### DEPMOD_EXTRA
+extra/x204y-24gt.ko:
+extra/mvcpss.ko:
+extra/x204y-48gt.ko:
+### LSMOD_PLATFORM
+x204y_24gt             24576  0
+optoe                  24576  0
+mvcpss                 32768  0
+at24                   32768  0
+i2c_mux_pca954x        20480  0
+rtc_ds1307             45056  0
+mvneta                106496  0
+i2c_mv64xxx            32768  0
+marvell                53248  1
+sdhci_xenon_driver     40960  0
+### LSMOD_COUNT
+38
+### DEV_NODES
+ls: cannot access '/dev/watchdog': No such file or directory
+crw------- 1 root root 511, 1 Dec 14 09:56 /dev/mvIntDrv
+crw------- 1 root root 234, 1 Dec 14 09:56 /dev/mvMbusDrv
+### I2C_BUSES
+i2c-0 name=mv64xxx_i2c adapter
+i2c-1 name=mv64xxx_i2c adapter
+i2c-10 name=i2c-1-mux (chan_id 0)
+i2c-11 name=i2c-1-mux (chan_id 1)
+i2c-12 name=i2c-1-mux (chan_id 2)
+i2c-13 name=i2c-1-mux (chan_id 3)
+i2c-14 name=i2c-1-mux (chan_id 4)
+i2c-15 name=i2c-1-mux (chan_id 5)
+i2c-16 name=i2c-1-mux (chan_id 6)
+i2c-17 name=i2c-1-mux (chan_id 7)
+i2c-2 name=i2c-0-mux (chan_id 0)
+i2c-3 name=i2c-0-mux (chan_id 1)
+i2c-4 name=i2c-0-mux (chan_id 2)
+i2c-5 name=i2c-0-mux (chan_id 3)
+i2c-6 name=i2c-0-mux (chan_id 4)
+i2c-7 name=i2c-0-mux (chan_id 5)
+i2c-8 name=i2c-0-mux (chan_id 6)
+i2c-9 name=i2c-0-mux (chan_id 7)
+### I2C_DEVICES
+0-0068 name=ds1339
+0-0075 name=pca9548
+1-0076 name=pca9548
+10-0050 name=optoe2
+10-0051 name=dummy
+11-0050 name=optoe2
+11-0051 name=dummy
+12-0050 name=optoe2
+12-0051 name=dummy
+13-0050 name=optoe2
+13-0051 name=dummy
+6-0040 name=x204y_24gt
+7-0050 name=24c64
+### I2C_NEW_DEVICE_DIRS
+i2c-0 i2c-1 i2c-10 i2c-11 i2c-12 i2c-13 i2c-14 i2c-15 i2c-16 i2c-17 i2c-2 i2c-3 i2c-4 i2c-5 i2c-6 i2c-7 i2c-8 i2c-9 
+### HWMON
+hwmon0: name=7f022004mdiomii01 temp1=23000
+hwmon1: name= temp1=
+### THERMAL
+thermal_zone*:  
+### X204Y_SYSFS
+X204Y_24GT_FAN
+X204Y_24GT_Led
+X204Y_24GT_Reset
+X204Y_24GT_SFP
+X204Y_24GT_SYS
+X204Y_24GT_Sensor
+hwmon
+name
+13
+### NETDEV
+eth0
+lo
+### SFP_SYSFS
+0-0068 0-0075 1-0076 10-0050 10-0051 11-0050 11-0051 12-0050 12-0051 13-0050 13-0051 6-0040 7-0050 i2c-0 i2c-1 i2c-10 i2c-11 i2c-12 i2c-13 i2c-14 i2c-15 i2c-16 i2c-17 i2c-2 i2c-3 i2c-4 i2c-5 i2c-6 i2c-7 i2c-8 i2c-9 
+### PLATFORM_DEVICES
+7f011000.i2c 7f011100.i2c 7f012000.serial 7f012200.serial 7f018100.gpio 7f018140.gpio 7f020000.ethernet 7f022004.mdio 7f080000.usb 80020100.pinctrl 80500000.bus 805a0000.spi 805c0000.mmc efivars.0 kgdboc pmu psci rtc-efi.0 serial8250 soc soc:behind-32bit-controller@7f000000 soc:bus@7f000000 soc:prestera timer watchdog 
+### DT_COMPAT
+asterfusion,cx204y-48gt
+marvell,ac5x
+marvell,ac5
+### DT_MODEL
+Asterfusion CX204Y-48GT-M
+### I2C_MUX_CHANNELS
+/sys/bus/i2c/devices/0-0075: channels=89
+/sys/bus/i2c/devices/1-0076: channels=95
+### MODULE_PARAMS
+ls: cannot access '/sys/module/x204y_24gt/parameters': No such file or directory
+/sys/module/mvcpss/parameters:
+en_func_int
+en_func_mbus
+en_func_pci
+### DMESG_PLATFORM
+[ 5201.817426] mvcpss: Function PCI loaded
+[ 5201.818790] mvcpss: Function MBUS loaded
+[ 5201.819193] mvcpss: Function INT loaded
+[ 5202.289647] optoe 10-0050: 33152 byte optoe2 EEPROM, read/write
+[ 5202.289722] i2c i2c-10: new_device: Instantiated device optoe2 at 0x50
+[ 5202.357969] optoe 11-0050: 33152 byte optoe2 EEPROM, read/write
+[ 5202.358040] i2c i2c-11: new_device: Instantiated device optoe2 at 0x50
+[ 5202.417193] optoe 12-0050: 33152 byte optoe2 EEPROM, read/write
+[ 5202.417263] i2c i2c-12: new_device: Instantiated device optoe2 at 0x50
+[ 5202.476108] optoe 13-0050: 33152 byte optoe2 EEPROM, read/write
+[ 5202.476186] i2c i2c-13: new_device: Instantiated device optoe2 at 0x50
+[ 5202.844555] x204y_24gt 6-0040: chip found
+[ 5202.844683] x204y_24gt 6-0040: hwmon_device_register() is deprecated. Please convert the driver to use hwmon_device_register_with_info().
+[ 5202.844872] x204y_24gt 6-0040: hwmon1: 'x204y_24gt'
+[ 5281.755668] rsmu-i2c 8-0058: i2c_transfer failed at addr: 0024!
+[ 5281.761723] rsmu-i2c 8-0058: Failed to read offset address 0x24
+[ 5281.768434] rsmu-i2c 8-0058: i2c_transfer failed at addr: 0025!
+[ 5281.774458] rsmu-i2c 8-0058: Failed to read offset address 0x25
+[ 5281.781069] rsmu-i2c 8-0058: i2c_transfer failed at addr: 0026!
+[ 5281.787023] rsmu-i2c 8-0058: Failed to read offset address 0x26
+[ 5281.793567] rsmu-i2c 8-0058: i2c_transfer failed at addr: 0032!
+[ 5281.799569] rsmu-i2c 8-0058: Failed to read offset address 0x32
+[ 5281.806166] rsmu-i2c 8-0058: i2c_transfer failed at addr: 00fa!
+[ 5281.812154] rsmu-i2c 8-0058: Failed to read offset address 0xfa
+[ 5281.818729] rsmu-i2c 8-0058: i2c_transfer failed at addr: 0036!
+[ 5281.824711] rsmu-i2c 8-0058: Failed to read offset address 0x36
+[ 5281.839697] rsmu-i2c 8-0058: i2c_transfer failed at addr: 0014!
+[ 5281.845674] rsmu-i2c 8-0058: Failed to read offset address 0x14
+[ 5281.852289] rsmu-i2c 8-0058: i2c_transfer failed at addr: 005d!
+[ 5281.858280] rsmu-i2c 8-0058: Failed to read offset address 0x5d
+[ 5281.864875] rsmu-i2c 8-0058: i2c_transfer failed at addr: 006f!
+[ 5281.870866] rsmu-i2c 8-0058: Failed to read offset address 0x6f
+[ 5281.891309] i2c i2c-8: new_device: Instantiated device 8a34000 at 0x58
+[ 5390.618504] i2c i2c-8: delete_device: Deleting device 8a34000 at 0x58
+[ 5391.089726] x204y_48gt 6-0040: chip found
+[ 5391.089856] x204y_48gt 6-0040: hwmon_device_register() is deprecated. Please convert the driver to use hwmon_device_register_with_info().
+[ 5391.090020] x204y_48gt 6-0040: hwmon1: 'x204y_48gt'
+[ 5391.725667] x204y_24gt 6-0040: chip found
+[ 5391.725790] x204y_24gt 6-0040: hwmon_device_register() is deprecated. Please convert the driver to use hwmon_device_register_with_info().
+[ 5391.725964] x204y_24gt 6-0040: hwmon1: 'x204y_24gt'
+### FIRMWARE
+ls: cannot access '/lib/firmware/idtcm.bin': No such file or directory
+ls: cannot access '/opt/marvell/firmware': No such file or directory
+### SERVICES
+  lm-sensors.service                          loaded active exited  Initialize hardware monitoring sensors
+### TOOLS
+/usr/bin/sensors
+/usr/sbin/ethtool
+/usr/sbin/modinfo
+/usr/sbin/depmod
+### ETH0
+	Supported link modes:   10baseT/Half 10baseT/Full
+	Advertised link modes:  10baseT/Half 10baseT/Full
+	Link partner advertised link modes:  10baseT/Half 10baseT/Full
+1000
+### DONE

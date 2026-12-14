@@ -446,6 +446,13 @@ kernel tree (no `/lib/modules/.../build` link, no headers on the device).
 4. **Modules**: rebuild `mvcpss.ko` and `x204y-24gt.ko` against the Ubuntu kernel
    (matching vermagic). Sources are not on the device; obtain them from Asterfusion
    or keep the vendor 5.10.34 kernel with the Ubuntu userland.
+   **Status 2026-12-14:** `asterfusion-cx204y-modules-7.0.0-1002-sonic` 1.0.2
+   (`mvcpss` CPSS 4.3.13 from mrvl-prestera, plus `x204y-24gt` and `x204y-48gt`)
+   is installed on the Ubuntu 26.04 / `7.0.0-1002-sonic` target; `mvcpss` and
+   `x204y-24gt` load and bind as on AsterNOS. The ported `x204y-24gt` comes from the
+   public 202311 source, so it lacks `fan_num`, `device_type` and `poe_percent`
+   and prints `CPLD version is 21` instead of `21`.
+   Details: `reports/cx204y-ubuntu-platform-drivers-verify.md`.
 5. **Platform scripts**: `asterProcess` and the sensors CLI are **Python 2**; install
    Python 2.7 (or containerize/port them) and keep the sysfs layout
    `6-0040/X204Y_24GT_*` (provided by `x204y-24gt.ko`).

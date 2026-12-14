@@ -1,0 +1,53 @@
+### RSMU detect (SMBus read-byte from 0x58 on i2c-8, like i2cdetect -y -r 8)
+bus 6 0x40=Device or resource busy 0x50=No such device or address 0x58=No such device or address 0x68=Device or resource busy
+bus 7 0x40=No such device or address 0x50=Device or resource busy 0x58=No such device or address 0x68=Device or resource busy
+bus 8 0x40=No such device or address 0x50=No such device or address 0x58=No such device or address 0x68=Device or resource busy
+bus 9 0x40=No such device or address 0x50=No such device or address 0x58=No such device or address 0x68=Device or resource busy
+### modprobe rsmu_i2c rsmu_core ptp_clockmatrix
+rsmu_i2c               12288  0
+rsmu_core              12288  1 rsmu_i2c
+ptp_clockmatrix        45056  0
+### new_device 8a34000 0x58 on i2c-8 (AsterNOS install_rsmu)
+8a34000 0x58
+[ 5281.755668] rsmu-i2c 8-0058: i2c_transfer failed at addr: 0024!
+[ 5281.761723] rsmu-i2c 8-0058: Failed to read offset address 0x24
+[ 5281.768434] rsmu-i2c 8-0058: i2c_transfer failed at addr: 0025!
+[ 5281.774458] rsmu-i2c 8-0058: Failed to read offset address 0x25
+[ 5281.781069] rsmu-i2c 8-0058: i2c_transfer failed at addr: 0026!
+[ 5281.787023] rsmu-i2c 8-0058: Failed to read offset address 0x26
+[ 5281.793567] rsmu-i2c 8-0058: i2c_transfer failed at addr: 0032!
+[ 5281.799569] rsmu-i2c 8-0058: Failed to read offset address 0x32
+[ 5281.806166] rsmu-i2c 8-0058: i2c_transfer failed at addr: 00fa!
+[ 5281.812154] rsmu-i2c 8-0058: Failed to read offset address 0xfa
+[ 5281.818729] rsmu-i2c 8-0058: i2c_transfer failed at addr: 0036!
+[ 5281.824711] rsmu-i2c 8-0058: Failed to read offset address 0x36
+[ 5281.830670] 8a3400x-phc 8a3400x-phc.0.auto: 0.0.0, Id: 0x0000  HW Rev: 0  OTP Config Select: 0
+[ 5281.830684] 8a3400x-phc 8a3400x-phc.0.auto: requesting firmware 'idtcm.bin'
+[ 5281.830921] 8a3400x-phc 8a3400x-phc.0.auto: Direct firmware load for idtcm.bin failed with error -2
+[ 5281.830943] 8a3400x-phc 8a3400x-phc.0.auto: Failed at line 1261 in idtcm_load_firmware!
+[ 5281.839038] 8a3400x-phc 8a3400x-phc.0.auto: loading firmware failed with -2
+[ 5281.839697] rsmu-i2c 8-0058: i2c_transfer failed at addr: 0014!
+[ 5281.845674] rsmu-i2c 8-0058: Failed to read offset address 0x14
+[ 5281.851650] 8a3400x-phc 8a3400x-phc.0.auto: BOOT_STATUS != 0xA0
+[ 5281.852289] rsmu-i2c 8-0058: i2c_transfer failed at addr: 005d!
+[ 5281.858280] rsmu-i2c 8-0058: Failed to read offset address 0x5d
+[ 5281.864237] 8a3400x-phc 8a3400x-phc.0.auto: Continuing while SYS APLL/DPLL is not locked
+[ 5281.864875] rsmu-i2c 8-0058: i2c_transfer failed at addr: 006f!
+[ 5281.870866] rsmu-i2c 8-0058: Failed to read offset address 0x6f
+[ 5281.876840] 8a3400x-phc 8a3400x-phc.0.auto: Unable to read pll mode!
+[ 5281.883291] 8a3400x-phc 8a3400x-phc.0.auto: idtcm_enable_channel 2 failed!
+[ 5281.891309] i2c i2c-8: new_device: Instantiated device 8a34000 at 0x58
+### 8-0058
+lrwxrwxrwx 1 root root    0 Dec 14 09:58 driver -> ../../../../../../../../bus/i2c/drivers/rsmu-i2c
+-r--r--r-- 1 root root 4096 Dec 14 09:58 modalias
+-r--r--r-- 1 root root 4096 Dec 14 09:58 name
+8a34000
+### clocks
+8a3400x-cdev.1.auto 8a3400x-phc.0.auto driver modalias name power subsystem uevent 
+### ptp
+ls: cannot access '/dev/ptp*': No such file or directory
+/sys/class/ptp/ptp* clock_name= enable=
+### hwmon
+hwmon0: name=7f022004mdiomii01
+hwmon1: name=cat: /sys/class/hwmon/hwmon1/name: No such file or directory
+### DONE

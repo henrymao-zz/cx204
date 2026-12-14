@@ -1,0 +1,112 @@
+### 0. pre-state
+dmesg_lines=702 tainted=2560 lsmod_lines=35
+### 1. modprobe mvcpss
+modprobe rc=0
+[ 5201.815009] mvcpss: loading out-of-tree module taints kernel.
+[ 5201.815057] mvcpss: module verification failed: signature and/or required key missing - tainting kernel
+[ 5201.817426] mvcpss: Function PCI loaded
+[ 5201.818713] mvMbusDrv mvMbusDrv: Device created, major 234, minor 1
+[ 5201.818790] mvcpss: Function MBUS loaded
+[ 5201.819170] mvIntDrv mvIntDrv: Device created, major 511, minor 1
+[ 5201.819193] mvcpss: Function INT loaded
+mvcpss                 32768  0
+crw------- 1 root root 511, 1 Dec 14 09:56 /dev/mvIntDrv
+crw------- 1 root root 234, 1 Dec 14 09:56 /dev/mvMbusDrv
+srcversion=pnaregundi@cpss-pnaregundi:/local/store/xps_wb/sai_cpss/cpss
+en_func_int=1
+en_func_mbus=1
+en_func_pci=1
+refcount=cat: /sys/module/mvcpss/refcount: No such file or directory taint=OE
+14848
+### 2. optoe + SFP EEPROM instantiations (i2c-10..13 <- mux 1-0076 chan 0..3)
+modprobe optoe rc=0
+chan0 rc=0
+chan1 rc=0
+chan2 rc=0
+chan3 rc=0
+[ 5202.289647] optoe 10-0050: 33152 byte optoe2 EEPROM, read/write
+[ 5202.289722] i2c i2c-10: new_device: Instantiated device optoe2 at 0x50
+[ 5202.357969] optoe 11-0050: 33152 byte optoe2 EEPROM, read/write
+[ 5202.358040] i2c i2c-11: new_device: Instantiated device optoe2 at 0x50
+[ 5202.417193] optoe 12-0050: 33152 byte optoe2 EEPROM, read/write
+[ 5202.417263] i2c i2c-12: new_device: Instantiated device optoe2 at 0x50
+[ 5202.476108] optoe 13-0050: 33152 byte optoe2 EEPROM, read/write
+[ 5202.476186] i2c i2c-13: new_device: Instantiated device optoe2 at 0x50
+/sys/bus/i2c/devices/10-0050 name=optoe2 eeprom=33152
+/sys/bus/i2c/devices/11-0050 name=optoe2 eeprom=33152
+/sys/bus/i2c/devices/12-0050 name=optoe2 eeprom=33152
+/sys/bus/i2c/devices/13-0050 name=optoe2 eeprom=33152
+### 3. modprobe x204y-24gt
+modprobe rc=0
+[ 5202.844555] x204y_24gt 6-0040: chip found
+[ 5202.844683] x204y_24gt 6-0040: hwmon_device_register() is deprecated. Please convert the driver to use hwmon_device_register_with_info().
+[ 5202.844872] x204y_24gt 6-0040: hwmon1: 'x204y_24gt'
+x204y_24gt             24576  0
+mvcpss                 32768  0
+total 0
+drwxr-xr-x 10 root root    0 Dec 14 09:56 .
+drwxr-xr-x  5 root root    0 Dec 14 08:30 ..
+drwxr-xr-x  2 root root    0 Dec 14 09:56 X204Y_24GT_FAN
+drwxr-xr-x  2 root root    0 Dec 14 09:56 X204Y_24GT_Led
+drwxr-xr-x  2 root root    0 Dec 14 09:56 X204Y_24GT_Reset
+drwxr-xr-x  2 root root    0 Dec 14 09:56 X204Y_24GT_SFP
+drwxr-xr-x  2 root root    0 Dec 14 09:56 X204Y_24GT_SYS
+drwxr-xr-x  2 root root    0 Dec 14 09:56 X204Y_24GT_Sensor
+lrwxrwxrwx  1 root root    0 Dec 14 09:56 driver -> ../../../../../../../../bus/i2c/drivers/x204y_24gt
+drwxr-xr-x  3 root root    0 Dec 14 09:56 hwmon
+-r--r--r--  1 root root 4096 Dec 14 09:56 modalias
+-r--r--r--  1 root root 4096 Dec 14 09:56 name
+drwxr-xr-x  2 root root    0 Dec 14 09:56 power
+lrwxrwxrwx  1 root root    0 Dec 14 09:56 subsystem -> ../../../../../../../../bus/i2c
+-rw-r--r--  1 root root 4096 Dec 14 09:56 uevent
+driver_link=../../../../../../../../bus/i2c/drivers/x204y_24gt
+hwmon0: name=7f022004mdiomii01 device=../../../7f022004.mdio-mii:01
+hwmon1: name=cat: /sys/class/hwmon/hwmon1/name: No such file or directory device=../../../6-0040
+--- sensors
+7f022004mdiomii01-mdio-1
+Adapter: MDIO adapter
+temp1:        +23.0°C  (crit = +100.0°C)
+
+--- X204Y sysfs values
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_FAN/fan1_outlet_rpm = 40|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_FAN/fan1_status = 0|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_FAN/fan2_outlet_rpm = 40|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_FAN/fan2_status = 0|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_FAN/fan3_outlet_rpm = 0|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_FAN/fan3_status = 0|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_FAN/fan_mode = 0|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_FAN/fan_speed = fan_mode_level is 4|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Led/led_loc = LOC LED is set to: off|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Led/led_sys = SYS LED is set to: green and blink|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Reset/hw_reset = LOC LED is set to: not set|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Reset/pca9548_rst_ctl = RESET_PCA9548 status =  0x1||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Reset/phy1_rst_ctl = RESET_PHY1 status =  0x1||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Reset/phy2_rst_ctl = RESET_PHY2 status =  0x1||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Reset/phy3_rst_ctl = RESET_PHY3 status =  0x1||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Reset/phy4_rst_ctl = RESET_PHY4 status =  0x1||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Reset/phy5_rst_ctl = RESET_PHY5 status =  0x1||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Reset/phy6_rst_ctl = RESET_PHY6 status =  0x1||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SFP/SFP_present = SFP 25 is present|SFP 26 is present|SFP 27 is not present|SFP 28 is not present||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SFP/SFP_rx_loss = SFP 25 signal detected|SFP 26 signal detected|SFP 27 loss of signal|SFP 28 loss of signal||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SFP/SFP_tx_ctrl_49 = SFP49 tx_disable =  0x0||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SFP/SFP_tx_ctrl_50 = SFP50 tx_disable =  0x0||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SFP/SFP_tx_ctrl_51 = SFP51 tx_disable =  0x0||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SFP/SFP_tx_ctrl_52 = SFP52 tx_disable =  0x0||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SFP/SFP_tx_fault = SFP 25 Tx ok|SFP 26 Tx ok|SFP 27 Tx failed|SFP 28 Tx failed||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SFP/SFP_tx_stat = SFP 25 Enable TX|SFP 26 Enable TX|SFP 27 Enable TX|SFP 28 Enable TX||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/adc_status = vdd_core_0v8_pg is normal|vcc3v3_pg       is normal|vcc1v2_pg       is normal|vcc1v15_pg      is normal|vcc1v5_pg       is normal|vcc2v5_pg       is normal|vcc5v_pg        is normal|vtt_ddr_pg      is normal||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/board_version = Board version is 11|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/cpld_version = CPLD version is 21|
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/eeprom_wp_ctrl = EEPROM_WP status =  0x0||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/over_temp_ctrl = OVER_TEMP status =  0x0||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_SYS/wdt_ctrl = WDT status =  0x0||
+/sys/bus/i2c/devices/6-0040/X204Y_24GT_Sensor/ac5x_lm75 = 61|
+14848
+### 4. RSMU (IDT 8A34000 @ i2c-8 0x58) detection
+modprobe ptp_clockmatrix rc=0
+ptp_clockmatrix        45056  0
+bus 6 0x40=Permission denied 0x50=Permission denied 0x58=Permission denied 0x68=Permission denied
+bus 7 0x40=Permission denied 0x50=Permission denied 0x58=Permission denied 0x68=Permission denied
+bus 8 0x40=Permission denied 0x50=Permission denied 0x58=Permission denied 0x68=Permission denied
+bus 9 0x40=Permission denied 0x50=Permission denied 0x58=Permission denied 0x68=Permission denied
+### DONE

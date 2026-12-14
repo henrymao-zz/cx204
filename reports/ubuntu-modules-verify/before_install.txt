@@ -1,0 +1,129 @@
+### HOST
+ubuntu
+7.0.0-1002-sonic
+ 09:53:40 up  1:23,  2 users,  load average: 0.00, 0.00, 0.00
+### DPKG
+ii linux-image-7.0.0-1002-sonic 7.0.0-1002.2+cx204y1 arm64
+ii linux-modules-7.0.0-1002-sonic 7.0.0-1002.2+cx204y1 arm64
+### EXTRA_MODULES
+(no extra dir)
+### DEPMOD_EXTRA
+### LSMOD_PLATFORM
+at24                   32768  0
+i2c_mux_pca954x        20480  0
+rtc_ds1307             45056  0
+mvneta                106496  0
+i2c_mv64xxx            32768  0
+marvell                53248  1
+sdhci_xenon_driver     40960  0
+### LSMOD_COUNT
+35
+### DEV_NODES
+ls: cannot access '/dev/mvIntDrv': No such file or directory
+ls: cannot access '/dev/mvMbusDrv': No such file or directory
+ls: cannot access '/dev/watchdog': No such file or directory
+### I2C_BUSES
+i2c-0 name=mv64xxx_i2c adapter
+i2c-1 name=mv64xxx_i2c adapter
+i2c-10 name=i2c-1-mux (chan_id 0)
+i2c-11 name=i2c-1-mux (chan_id 1)
+i2c-12 name=i2c-1-mux (chan_id 2)
+i2c-13 name=i2c-1-mux (chan_id 3)
+i2c-14 name=i2c-1-mux (chan_id 4)
+i2c-15 name=i2c-1-mux (chan_id 5)
+i2c-16 name=i2c-1-mux (chan_id 6)
+i2c-17 name=i2c-1-mux (chan_id 7)
+i2c-2 name=i2c-0-mux (chan_id 0)
+i2c-3 name=i2c-0-mux (chan_id 1)
+i2c-4 name=i2c-0-mux (chan_id 2)
+i2c-5 name=i2c-0-mux (chan_id 3)
+i2c-6 name=i2c-0-mux (chan_id 4)
+i2c-7 name=i2c-0-mux (chan_id 5)
+i2c-8 name=i2c-0-mux (chan_id 6)
+i2c-9 name=i2c-0-mux (chan_id 7)
+### I2C_DEVICES
+0-0068 name=ds1339
+0-0075 name=pca9548
+1-0076 name=pca9548
+7-0050 name=24c64
+### I2C_NEW_DEVICE_DIRS
+i2c-0 i2c-1 i2c-10 i2c-11 i2c-12 i2c-13 i2c-14 i2c-15 i2c-16 i2c-17 i2c-2 i2c-3 i2c-4 i2c-5 i2c-6 i2c-7 i2c-8 i2c-9 
+### HWMON
+hwmon0: name=7f022004mdiomii01 temp1=23000
+### THERMAL
+thermal_zone*:  
+### X204Y_SYSFS
+0
+### NETDEV
+eth0
+lo
+### SFP_SYSFS
+0-0068 0-0075 1-0076 7-0050 i2c-0 i2c-1 i2c-10 i2c-11 i2c-12 i2c-13 i2c-14 i2c-15 i2c-16 i2c-17 i2c-2 i2c-3 i2c-4 i2c-5 i2c-6 i2c-7 i2c-8 i2c-9 
+### PLATFORM_DEVICES
+7f011000.i2c 7f011100.i2c 7f012000.serial 7f012200.serial 7f018100.gpio 7f018140.gpio 7f020000.ethernet 7f022004.mdio 7f080000.usb 80020100.pinctrl 80500000.bus 805a0000.spi 805c0000.mmc efivars.0 kgdboc pmu psci rtc-efi.0 serial8250 soc soc:behind-32bit-controller@7f000000 soc:bus@7f000000 soc:prestera timer watchdog 
+### DT_COMPAT
+asterfusion,cx204y-48gt
+marvell,ac5x
+marvell,ac5
+### DT_MODEL
+Asterfusion CX204Y-48GT-M
+### I2C_MUX_CHANNELS
+/sys/bus/i2c/devices/0-0075: channels=88
+/sys/bus/i2c/devices/1-0076: channels=87
+### MODULE_PARAMS
+ls: cannot access '/sys/module/mvcpss/parameters': No such file or directory
+ls: cannot access '/sys/module/x204y_24gt/parameters': No such file or directory
+### DMESG_PLATFORM
+[    0.000000] Linux version 7.0.0-1002-sonic (buildd@bos03-arm64-109) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2+cx204y1-Ubuntu SMP PREEMPT_DYNAMIC Tue Dec  8 04:19:05 UTC 20 (Ubuntu 7.0.0-1002.2+cx204y1-sonic 7.0.0)
+[    0.000000] Machine model: Asterfusion CX204Y-48GT-M
+[    0.128601] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G          I         7.0.0-1002-sonic #2+cx204y1-Ubuntu PREEMPT(lazy) 
+[    0.128637] Hardware name: Asterfusion CX204Y-48GT-M (DT)
+[    1.953086] i2c_dev: i2c /dev entries driver
+[   21.967030] i2c i2c-0: using pinctrl states for GPIO recovery
+[   21.967210] i2c i2c-0: using generic GPIOs for recovery
+[   22.007539] i2c i2c-1: using pinctrl states for GPIO recovery
+[   22.007687] i2c i2c-1: using generic GPIOs for recovery
+[   22.092207] mvneta 7f020000.ethernet eth0: Using hardware mac address 00:51:82:11:22:00
+[   32.269325] pca954x 0-0075: supply vdd not found, using dummy regulator
+[   32.292199] rtc-ds1307 0-0068: registered as rtc0
+[   32.293905] rtc-ds1307 0-0068: setting system clock to 2026-12-14T08:30:37 UTC (1797237037)
+[   32.304146] i2c i2c-0: Added multiplexed i2c bus 2
+[   32.319002] i2c i2c-0: Added multiplexed i2c bus 3
+[   32.328651] i2c i2c-0: Added multiplexed i2c bus 4
+[   32.340651] i2c i2c-0: Added multiplexed i2c bus 5
+[   32.349231] i2c i2c-0: Added multiplexed i2c bus 6
+[   32.359761] i2c i2c-0: Added multiplexed i2c bus 7
+[   32.367284] i2c i2c-0: Added multiplexed i2c bus 8
+[   32.374445] i2c i2c-0: Added multiplexed i2c bus 9
+[   32.374490] pca954x 0-0075: registered 8 multiplexed busses for I2C switch pca9548
+[   32.374778] pca954x 1-0076: supply vdd not found, using dummy regulator
+[   32.379570] i2c i2c-1: Added multiplexed i2c bus 10
+[   32.393518] i2c i2c-1: Added multiplexed i2c bus 11
+[   32.399444] i2c i2c-1: Added multiplexed i2c bus 12
+[   32.402368] i2c i2c-1: Added multiplexed i2c bus 13
+[   32.405449] i2c i2c-1: Added multiplexed i2c bus 14
+[   32.418424] i2c i2c-1: Added multiplexed i2c bus 15
+[   32.432507] i2c i2c-1: Added multiplexed i2c bus 16
+[   32.438451] i2c i2c-1: Added multiplexed i2c bus 17
+[   32.438496] pca954x 1-0076: registered 8 multiplexed busses for I2C switch pca9548
+[   32.793499] mvneta 7f020000.ethernet eth0: PHY [7f022004.mdio-mii:01] driver [Marvell 88E1510] (irq=POLL)
+[   32.793949] mvneta 7f020000.ethernet eth0: configuring for phy/sgmii link mode
+[   33.399238] at24 7-0050: supply vcc not found, using dummy regulator
+[   33.406463] at24 7-0050: 8192 byte 24c64 EEPROM, read-only
+[   37.032431] mvneta 7f020000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+### FIRMWARE
+ls: cannot access '/lib/firmware/idtcm.bin': No such file or directory
+ls: cannot access '/opt/marvell/firmware': No such file or directory
+### SERVICES
+  lm-sensors.service                          loaded active exited  Initialize hardware monitoring sensors
+### TOOLS
+/usr/bin/sensors
+/usr/sbin/ethtool
+/usr/sbin/modinfo
+/usr/sbin/depmod
+### ETH0
+	Supported link modes:   10baseT/Half 10baseT/Full
+	Advertised link modes:  10baseT/Half 10baseT/Full
+	Link partner advertised link modes:  10baseT/Half 10baseT/Full
+1000
+### DONE

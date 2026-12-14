@@ -1,0 +1,182 @@
+### BOOT
+/boot/:
+total 92996
+drwxr-xr-x  4 root root     4096 Jan  1  1970 .
+drwxr-xr-x 19 root root     4096 Sep 16 14:55 ..
+-rw-------  1 root root  8791523 Dec  8 02:11 System.map-7.0.0-1002-sonic
+-rw-r--r--  1 root root   371629 Dec  8 02:11 config-7.0.0-1002-sonic
+-rw-r--r--  1 root root    10122 Jan  1  1970 cx204y-v3-DCA.dtb
+drwxr-xr-x  2 root root     4096 Jan  1  1970 efi
+drwxr-xr-x  3 root root     4096 Jan  1  1970 grub
+lrwxrwxrwx  1 root root       27 Jan  1  1970 initrd.img -> initrd.img-7.0.0-1002-sonic
+-rw-------  1 root root 68511512 Dec 14 04:46 initrd.img-7.0.0-1002-sonic
+lrwxrwxrwx  1 root root       27 Jan  1  1970 initrd.img.old -> initrd.img-7.0.0-1002-sonic
+lrwxrwxrwx  1 root root       24 Jan  1  1970 vmlinuz -> vmlinuz-7.0.0-1002-sonic
+-rw-------  1 root root 17515008 Dec  8 02:11 vmlinuz-7.0.0-1002-sonic
+lrwxrwxrwx  1 root root       24 Jan  1  1970 vmlinuz.old -> vmlinuz-7.0.0-1002-sonic
+### BOOT_CMDLINE
+BOOT_IMAGE=/boot/vmlinuz root=UUID=4deea6b8-43b6-4abf-9008-d33ddae3aa8a rw console=tty0 console=ttyS0,115200n8 net.ifnames=0 default_hugepagesz=32M hugepages=4
+### DT_I2C_NODES
+. [] -> asterfusion,cx204y-48gt marvell,ac5x marvell,ac5  reg= status=
+./soc/bus@7f000000/gpio@18100 [gpio] -> marvell,orion-gpio  reg= 00 01 81 00 00 00 00 40 status=
+./soc/bus@7f000000/gpio@18140 [gpio] -> marvell,orion-gpio  reg= 00 01 81 40 00 00 00 40 status=
+./soc/bus@7f000000/i2c@11000 [i2c] -> marvell,mv78230-a0-i2c  reg= 00 01 10 00 00 00 00 20 status=okay
+./soc/bus@7f000000/i2c@11000/i2c-mux@75 [i2c-mux] -> nxp,pca9548  reg= 00 00 00 75 status=
+./soc/bus@7f000000/i2c@11000/i2c-mux@75/i2c@5/eeprom@50 [eeprom] -> atmel,24c64  reg= 00 00 00 50 status=
+./soc/bus@7f000000/i2c@11000/rtc@68 [rtc] -> dallas,ds1339  reg= 00 00 00 68 status=
+./soc/bus@7f000000/i2c@11100 [i2c] -> marvell,mv78230-a0-i2c  reg= 00 01 11 00 00 00 00 20 status=okay
+./soc/bus@7f000000/i2c@11100/i2c-mux@76 [i2c-mux] -> nxp,pca9548  reg= 00 00 00 76 status=
+### DT_I2C_MUX_CHILDREN
+/proc/device-tree/soc/bus@7f000000/i2c@11000/#address-cells
+/proc/device-tree/soc/bus@7f000000/i2c@11000/#address-cells
+/proc/device-tree/soc/bus@7f000000/i2c@11000/#size-cells
+/proc/device-tree/soc/bus@7f000000/i2c@11000/#size-cells
+/proc/device-tree/soc/bus@7f000000/i2c@11000/clock-frequency
+/proc/device-tree/soc/bus@7f000000/i2c@11000/clock-frequency
+/proc/device-tree/soc/bus@7f000000/i2c@11000/clock-names
+/proc/device-tree/soc/bus@7f000000/i2c@11000/clock-names
+/proc/device-tree/soc/bus@7f000000/i2c@11000/clocks
+/proc/device-tree/soc/bus@7f000000/i2c@11000/clocks
+/proc/device-tree/soc/bus@7f000000/i2c@11000/compatible
+/proc/device-tree/soc/bus@7f000000/i2c@11000/compatible
+/proc/device-tree/soc/bus@7f000000/i2c@11000/i2c-mux@75
+/proc/device-tree/soc/bus@7f000000/i2c@11000/i2c-mux@75
+/proc/device-tree/soc/bus@7f000000/i2c@11000/interrupts
+/proc/device-tree/soc/bus@7f000000/i2c@11000/interrupts
+/proc/device-tree/soc/bus@7f000000/i2c@11000/name
+/proc/device-tree/soc/bus@7f000000/i2c@11000/name
+/proc/device-tree/soc/bus@7f000000/i2c@11000/pinctrl-0
+/proc/device-tree/soc/bus@7f000000/i2c@11000/pinctrl-0
+/proc/device-tree/soc/bus@7f000000/i2c@11000/pinctrl-1
+/proc/device-tree/soc/bus@7f000000/i2c@11000/pinctrl-1
+/proc/device-tree/soc/bus@7f000000/i2c@11000/pinctrl-names
+/proc/device-tree/soc/bus@7f000000/i2c@11000/pinctrl-names
+/proc/device-tree/soc/bus@7f000000/i2c@11000/reg
+/proc/device-tree/soc/bus@7f000000/i2c@11000/reg
+/proc/device-tree/soc/bus@7f000000/i2c@11000/rtc@68
+/proc/device-tree/soc/bus@7f000000/i2c@11000/rtc@68
+/proc/device-tree/soc/bus@7f000000/i2c@11000/scl-gpios
+/proc/device-tree/soc/bus@7f000000/i2c@11000/scl-gpios
+### USR_LOCAL_BIN
+total 8
+drwxr-xr-x  2 root root 4096 Dec 14 04:16 .
+drwxr-xr-x 11 root root 4096 Jan  1  1970 ..
+### SYSTEMD_CUSTOM
+/etc/systemd/system/chronyd.service
+/etc/systemd/system/dbus-com.ubuntu.Drivers.service
+/etc/systemd/system/dbus-org.freedesktop.network1.service
+/etc/systemd/system/dbus-org.freedesktop.resolve1.service
+/etc/systemd/system/dracut-cmdline.service
+/etc/systemd/system/dracut-initqueue.service
+/etc/systemd/system/dracut-mount.service
+/etc/systemd/system/dracut-pre-mount.service
+/etc/systemd/system/dracut-pre-pivot.service
+/etc/systemd/system/dracut-pre-trigger.service
+/etc/systemd/system/dracut-pre-udev.service
+/etc/systemd/system/dracut-shutdown-onfailure.service
+/etc/systemd/system/dracut-shutdown.service
+/etc/systemd/system/iscsi.service
+/etc/systemd/system/sshd.service
+### SYSTEMD_NOS_UNITS
+breakpoint-pre-switch-root.service
+halt.target
+initrd-switch-root.service
+initrd-switch-root.target
+systemd-halt.service
+breakpoint-pre-switch-root.service
+halt.target
+initrd-switch-root.service
+initrd-switch-root.target
+systemd-halt.service
+### PROCS
+      1 root     /usr/lib/systemd/systemd --switched-root --system --deserialize=54
+    484 root     /usr/lib/systemd/systemd-journald
+    515 root     /usr/sbin/multipathd -d -s
+    538 systemd+ /usr/lib/systemd/systemd-resolved
+    540 root     /usr/lib/systemd/systemd-udevd
+    856 systemd+ /usr/lib/systemd/systemd-networkd
+    910 root     /bin/sh /usr/lib/systemd/scripts/chronyd-starter.sh -n -F 1
+    914 message+ @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+    917 _lldpd   lldpd: monitor. 
+    922 root     /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+    924 root     /usr/lib/snapd/snapd
+    926 root     /usr/lib/systemd/systemd-logind
+    950 root     /usr/sbin/iscsid
+    953 root     /usr/sbin/iscsid
+    967 _lldpd   lldpd: connected to ubuntu.
+    969 root     login -- admin
+    973 root     /usr/sbin/agetty --noreset --noclear --issue-file=/etc/issue:/etc/issue.d:/run/issue.d:/usr/lib/issue.d - linux
+    985 _chrony  /usr/sbin/chronyd -n -F 1
+    986 root     /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+    988 _chrony  /usr/sbin/chronyd -n -F 1
+   1153 admin    /usr/lib/systemd/systemd --user
+   1155 admin    (sd-pam)
+   1429 admin    sh -s
+   1612 admin    head -30
+### NOS_PKGS
+Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend 
+apparmor 5.0.2-0ubuntu1~26.04.1
+libapparmor1:arm64 5.0.2-0ubuntu1~26.04.1
+linux-image-7.0.0-1002-sonic 7.0.0-1002.2+cx204y1
+linux-modules-7.0.0-1002-sonic 7.0.0-1002.2+cx204y1
+### APT_SOURCES
+tor-networking-team-ubuntu-nos-resolute.sources
+ubuntu.sources
+### KMOD_DIR
+initrd
+kernel
+modules.alias
+modules.alias.bin
+modules.builtin
+modules.builtin.alias.bin
+modules.builtin.bin
+modules.builtin.modinfo
+modules.dep
+modules.dep.bin
+initrd
+kernel
+modules.alias
+modules.alias.bin
+modules.builtin
+modules.builtin.alias.bin
+modules.builtin.bin
+modules.builtin.modinfo
+modules.dep
+modules.dep.bin
+modules.devname
+modules.order
+modules.softdep
+modules.symbols
+modules.symbols.bin
+modules.weakdep
+vdso
+### KERNEL_CFG
+### OPTOE_RSMU_AVAIL
+filename:       /lib/modules/7.0.0-1002-sonic/kernel/drivers/misc/eeprom/optoe.ko.zst
+name:           optoe
+filename:       /lib/modules/7.0.0-1002-sonic/kernel/drivers/mfd/rsmu_i2c.ko.zst
+name:           rsmu_i2c
+filename:       /lib/modules/7.0.0-1002-sonic/kernel/drivers/ptp/ptp_clockmatrix.ko.zst
+name:           ptp_clockmatrix
+### SYSTEM_MAP
+-rw------- 1 root root 8791523 Dec  8 02:11 /boot/System.map-7.0.0-1002-sonic
+### JOURNAL_PLATFORM
+[    4.358833] localhost kernel: Linux version 7.0.0-1002-sonic (buildd@bos03-arm64-109) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2+cx204y1-Ubuntu SMP PREEMPT_DYNAMIC Tue Dec  8 04:19:05 UTC 20 (Ubuntu 7.0.0-1002.2+cx204y1-sonic 7.0.0)
+[    4.358970] localhost kernel: Machine model: Asterfusion CX204Y-48GT-M
+[    4.367628] localhost kernel: CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G          I         7.0.0-1002-sonic #2+cx204y1-Ubuntu PREEMPT(lazy) 
+[    4.367722] localhost kernel: Hardware name: Asterfusion CX204Y-48GT-M (DT)
+[    4.371185] localhost kernel: integrity: Platform Keyring initialized
+[    4.475296] localhost kernel: i2c_dev: i2c /dev entries driver
+[    4.987074] localhost kernel: sdhci-pltfm: SDHCI platform and OF driver helper
+[   14.747265] ubuntu systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[   26.585317] ubuntu systemd[1]: Starting lm-sensors.service - Initialize hardware monitoring sensors...
+[   28.923351] ubuntu sensors[975]: 7f022004mdiomii01-mdio-1
+[   28.923351] ubuntu sensors[975]: Adapter: MDIO adapter
+[   28.923351] ubuntu sensors[975]: temp1:        +23.0°C  (crit = +100.0°C)
+[   28.934273] ubuntu audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=lm-sensors comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   28.925174] ubuntu systemd[1]: Finished lm-sensors.service - Initialize hardware monitoring sensors.
+[   32.266275] ubuntu kernel: pca954x 0-0075: supply vdd not found, using dummy regulator
+[   32.389856] ubuntu kernel: pca954x 0-0075: registered 8 multiplexed busses for I2C switch pca9548
+[   32.395135] ubuntu kernel: pca954x 1-0076: supply vdd not found, using dummy regulator
+[   32.455376] ubuntu kernel: pca954x 1-0076: registered 8 multiplexed busses for I2C switch pca9548
+### DONE
