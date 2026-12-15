@@ -6,105 +6,111 @@ Sources: the AsterNOS SAI 1.6.3 from the backup running on the board
 XPS board profile of `canonical/sonic-buildimage` branch
 `feat/resolute-cx204y`.
 
+> **Correction (2026-12-15, later the same day):** an earlier version of this
+> document claimed the branch profile had PHY groups 1 and 2 swapped and
+> shipped a patch script. That was a misreading of the AsterNOS log and is
+> withdrawn; see §3. The branch profile is correct and must stay as it is.
+
 ## 1. Topology
 
 The 24 copper ports (Ethernet1–24, CPSS ports 0/0–0/23, lanes 0–23) are served
-by three Marvell Alaska 88E1780 octal 10/100/1000BASE-T PHYs. Each PHY is
-addressed on one of the AC5X's two SMI (MDIO) interfaces; the port-to-PHY
-group, MDIO address and interface are what the XPS `ASK-Board` profile and the
-legacy CPSS board tables describe.
+by three Marvell Alaska 88E1780 octal 10/100/1000BASE-T PHYs, each addressed on
+one of the AC5X's two SMI (MDIO) interfaces:
 
-| PHY | Ports | Linux names | CPSS ports | AsterNOS: SMI / addresses |
+| PHY | CPSS ports | Linux names | SMI interface | MDIO addresses |
 |---|---|---|---|---|
-| 0 | 0–7 | Ethernet1–8 | 0/0–0/7 | SMI 0 / 8–15 |
-| 1 | 8–15 | Ethernet9–16 | 0/8–0/15 | SMI 0 / 16–23 |
-| 2 | 16–23 | Ethernet17–24 | 0/16–0/23 | SMI 1 / 8–15 |
+| 0 | 0/0–0/7 | Ethernet1–8 | 0 | 8–15 (0x08–0x0f) |
+| 1 | 0/8–0/15 | Ethernet9–16 | **1** | 8–15 (0x08–0x0f) |
+| 2 | 0/16–0/23 | Ethernet17–24 | **0** | 16–23 (0x10–0x17) |
 
 Host interface mode on every copper port: `USX_OUSGMII` at 1G (CPSS
 `CPSS_PORT_INTERFACE_MODE_USX_OUSGMII_E`, enum value 53 in CPSS 4.3.12);
 MAC-side `Autoneg No` is normal for OUSGMII — the copper autonegotiation is done
 by the PHY.
 
-## 2. Per-port mapping: AsterNOS vs. the branch profile
+## 2. Per-port mapping (branch profile = AsterNOS)
 
-`AsterNOS` is what the factory SAI programs on this board (legacy board tables,
-`hwId=alleyCat5x`); `branch` is `ASK-Board-ac5x-cx204y-24x1G-4x25G.xml` from
-`feat/resolute-cx204y`.
+`ASK-Board-ac5x-cx204y-24x1G-4x25G.xml` from `feat/resolute-cx204y`, identical
+to what the AsterNOS SAI programs on this board (its `Port Init:` lines, §3):
 
-| CPSS port | Linux name | phyType | AsterNOS: phyNum / phyAddr / smiItf | branch: phyNum / phyAddr / smiItf | |
+| CPSS port | Linux name | phyType | phyNumber | phyAddr | smiItf |
 |---|---|---|---|---|---|
-| 0/0 | Ethernet1 | alaska-88E1780 | 0 / 8 / 0 | 0 / 8 / 0 | same |
-| 0/1 | Ethernet2 | alaska-88E1780 | 0 / 9 / 0 | 0 / 9 / 0 | same |
-| 0/2 | Ethernet3 | alaska-88E1780 | 0 / 10 / 0 | 0 / 10 / 0 | same |
-| 0/3 | Ethernet4 | alaska-88E1780 | 0 / 11 / 0 | 0 / 11 / 0 | same |
-| 0/4 | Ethernet5 | alaska-88E1780 | 0 / 12 / 0 | 0 / 12 / 0 | same |
-| 0/5 | Ethernet6 | alaska-88E1780 | 0 / 13 / 0 | 0 / 13 / 0 | same |
-| 0/6 | Ethernet7 | alaska-88E1780 | 0 / 14 / 0 | 0 / 14 / 0 | same |
-| 0/7 | Ethernet8 | alaska-88E1780 | 0 / 15 / 0 | 0 / 15 / 0 | same |
-| 0/8 | Ethernet9 | alaska-88E1780 | 1 / 16 / 0 | 1 / **8 / 1** | differs |
-| 0/9 | Ethernet10 | alaska-88E1780 | 1 / 17 / 0 | 1 / **9 / 1** | differs |
-| 0/10 | Ethernet11 | alaska-88E1780 | 1 / 18 / 0 | 1 / **10 / 1** | differs |
-| 0/11 | Ethernet12 | alaska-88E1780 | 1 / 19 / 0 | 1 / **11 / 1** | differs |
-| 0/12 | Ethernet13 | alaska-88E1780 | 1 / 20 / 0 | 1 / **12 / 1** | differs |
-| 0/13 | Ethernet14 | alaska-88E1780 | 1 / 21 / 0 | 1 / **13 / 1** | differs |
-| 0/14 | Ethernet15 | alaska-88E1780 | 1 / 22 / 0 | 1 / **14 / 1** | differs |
-| 0/15 | Ethernet16 | alaska-88E1780 | 1 / 23 / 0 | 1 / **15 / 1** | differs |
-| 0/16 | Ethernet17 | alaska-88E1780 | 2 / 8 / 1 | 2 / **16 / 0** | differs |
-| 0/17 | Ethernet18 | alaska-88E1780 | 2 / 9 / 1 | 2 / **17 / 0** | differs |
-| 0/18 | Ethernet19 | alaska-88E1780 | 2 / 10 / 1 | 2 / **18 / 0** | differs |
-| 0/19 | Ethernet20 | alaska-88E1780 | 2 / 11 / 1 | 2 / **19 / 0** | differs |
-| 0/20 | Ethernet21 | alaska-88E1780 | 2 / 12 / 1 | 2 / **20 / 0** | differs |
-| 0/21 | Ethernet22 | alaska-88E1780 | 2 / 13 / 1 | 2 / **21 / 0** | differs |
-| 0/22 | Ethernet23 | alaska-88E1780 | 2 / 14 / 1 | 2 / **22 / 0** | differs |
-| 0/23 | Ethernet24 | alaska-88E1780 | 2 / 15 / 1 | 2 / **23 / 0** | differs |
+| 0/0–0/7 | Ethernet1–8 | alaska-88E1780 | 0 | 8–15 | 0 |
+| 0/8–0/15 | Ethernet9–16 | alaska-88E1780 | 1 | 8–15 | **1** |
+| 0/16–0/23 | Ethernet17–24 | alaska-88E1780 | 2 | 16–23 | **0** |
 
-PHY groups 1 and 2 are swapped between the two SMI interfaces in the branch
-profile: the branch puts PHY 1 on SMI 1 at addresses 8–15 and PHY 2 on SMI 0 at
-addresses 16–23, AsterNOS the other way around. The 25G ports 48–51
-(Ethernet25–28) have no PHY (`phyType NA`).
-
-## 3. Evidence
-
-AsterNOS CPSS initialisation on this board (`sai-sdk` 1.6.3, run on the Ubuntu
-testbed):
-
-```
-0)hostDevNum=0,portGroupId=0,phyAddr=0x8, smiInterface=0,phyType=0x2d   -> port 0
-1)hostDevNum=0,portGroupId=0,phyAddr=0x9, smiInterface=0,phyType=0x2d   -> port 1
-8)hostDevNum=0,portGroupId=0,phyAddr=0x10,smiInterface=0,phyType=0x2d   -> port 8
-16)hostDevNum=0,portGroupId=0,phyAddr=0x8, smiInterface=1,phyType=0x2d   -> port 16
-Port Init: portNum=0 Speed=2 IF=53 IsPhy=1 PhyAddr=8 smiIf=0 xsmiif=0
-```
-
-The branch XML for the same ports (`ASK-Board-ac5x-cx204y-24x1G-4x25G.xml`):
-
-```xml
-<!-- port 8 -->
-<askboardplt:phyNumber askboardplt:type="uint32">1</askboardplt:phyNumber>
-<askboardplt:phyAddr   askboardplt:type="uint32">8</askboardplt:phyAddr>
-<askboardplt:smiItf    askboardplt:type="phy-smi-interface-type">1</askboardplt:smiItf>
-
-<!-- port 16 -->
-<askboardplt:phyNumber askboardplt:type="uint32">2</askboardplt:phyNumber>
-<askboardplt:phyAddr   askboardplt:type="uint32">16</askboardplt:phyAddr>
-<askboardplt:smiItf    askboardplt:type="phy-smi-interface-type">0</askboardplt:smiItf>
-```
-
-Marvell's own AC5X-RD board profile (same SoC, same PHY) uses SMI interface 1
-for all of its 88E1780s, which does not match this board either: with the RD
+The 25G ports 48–51 (Ethernet25–28) have no PHY (`phyType NA`). Marvell's own
+AC5X-RD board profile (same SoC, same PHY) puts all of its 88E1780s on SMI
+interface 1 at addresses 0–31, which does not match this board: with the RD
 wiring MPD fails its init on ports 0/1.
 
-## 4. Corrected profile
+## 3. Evidence — and how the AsterNOS log must be read
 
-`cx204y-copper-phy-wiring.py` (next to this document) rewrites the `phyAddr`/`smiItf`
-of ports 8–23 to the AsterNOS mapping, keeps `phyNumber`, and regenerates the
-`.md5` sidecar (`md5(hex(md5(xml)) . "PresteraSaiMd5Secret")`). With the
-corrected profile the new SAI (1.18.1-11) loads the same PHY database as
-AsterNOS (`Port 0, Addr 0x8`, `Port 8, Addr 0x10`, `Port 16, Addr 0x8` on SMI 1)
-and MPD finishes without errors.
+The AsterNOS SAI's CPSS init on this board prints two different kinds of lines.
 
-Status: applied on the testbed only (`/usr/share/sonic/hwsku/`); the branch
-`feat/resolute-cx204y` and the PPA `device-data` package still carry the
-swapped mapping. The file in the branch to change:
-`device/asterfusion/arm64-asterfusion_cx204y_24gt_c-r0/CX204Y-24GT-M-S/ASK-Board-ac5x-cx204y-24x1G-4x25G.xml`
-(and its `.md5`).
+**(a) The MDIO blind scan** — an index, *not* a port number:
+
+```
+0)hostDevNum=0,portGroupId=0,phyAddr=0x8, smiInterface=0,phyType=0x2d
+...
+8)hostDevNum=0,portGroupId=0,phyAddr=0x10,smiInterface=0,phyType=0x2d
+...
+16)hostDevNum=0,portGroupId=0,phyAddr=0x8, smiInterface=1,phyType=0x2d
+```
+
+The vendor library (`cpssHalInit_gtAppDemoPhyMpdInit`, confirmed in the
+AsterNOS `libsai.so`) first scans `for smiInterface in 0..1 / for phyAddr in
+0..31`, and prints one line per PHY that answers with an 88E1780 ID
+(vendorId 0x141, phyId 0x2d) using an incrementing counter. Since SMI 0 is
+scanned before SMI 1, the three PHYs on the board appear as indices 0–7
+(SMI 0, 0x08–0x0f), 8–15 (SMI 0, 0x10–0x17) and 16–23 (SMI 1, 0x08–0x0f).
+This is valuable in itself — it is a direct proof of which PHYs the 24GT board
+carries — but the index says nothing about which ports they serve.
+
+**(b) The port mapping** — printed after the scan, when the ports are
+initialised from the static table for `hwId=alleyCat5x` (devType 5):
+
+```
+Port Init: portNum=0  Speed=2 IF=53 IsPhy=1 PhyAddr=8  smiIf=0 xsmiif=0
+Port Init: portNum=8  Speed=2 IF=53 IsPhy=1 PhyAddr=8  smiIf=1 xsmiif=0
+Port Init: portNum=16 Speed=2 IF=53 IsPhy=1 PhyAddr=16 smiIf=0 xsmiif=0
+Port Init: portNum=23 Speed=2 IF=53 IsPhy=1 PhyAddr=23 smiIf=0 xsmiif=0
+```
+
+This is the mapping that matters, and it is exactly the branch profile's:
+ports 8–15 → SMI 1 addresses 8–15, ports 16–23 → SMI 0 addresses 16–23. The
+disassembly of the same library confirms it
+(`cpssHalInit_gtAppDemoPhyStaticPhyInfoGet` → `cpssHalInit_portToPhyArrayAc5x_1780`;
+an unused `cpssHalInit_portToPhyArrayAc5x_24gt_1780` table with everything on
+SMI 1 at 0x00–0x17 does not match the hardware and is not selected by the
+factory `sai.profile`).
+
+With the branch profile, the new SAI (1.18.1-11) loads the same database:
+
+```
+SMI Phy Number 0, Addr 0x8,  Port 0,  Type 15
+SMI Phy Number 1, Addr 0x8,  Port 8,  Type 15
+SMI Phy Number 2, Addr 0x10, Port 16, Type 15
+```
+
+and MPD finishes without errors. Swapping PHY 1 and 2 in the profile (as the
+withdrawn "fix" did) is not detected by MPD — both groups reference PHYs that
+exist on the board — but it makes the SerDes lanes of ports 8–15 drive the
+PHYs of ports 16–23 and vice versa, so Ethernet9–24 would be controlled through
+the wrong PHY.
+
+## 4. Related facts confirmed on the 24GT
+
+- The clock-cascade register write from the profile works on the 24GT: `p28r0
+  = 0x0380` on every PHY group.
+- The host-side OUSGMII of the 88E1780 is healthy: `p30r5 = 0x41a1` on every
+  PHY group (MPD debug read, `shell-execute mpd_prvMpdMdioDebugCl22ReadRegister
+  0 <cpssPort+1> <page> <reg>`).
+
+## 5. Status
+
+- Branch `feat/resolute-cx204y` and the PPA `device-data` package: unchanged,
+  correct.
+- Testbed: the board profile and its `.md5` are the branch originals again
+  (sha256 `08d36e3c…`, sidecar `4d82681b…`); the withdrawn patch script was
+  removed from the report directories.

@@ -93,12 +93,14 @@ optics). Verified on the testbed: `p0r0` becomes `0x1140` (1G, AN on),
 carrier and a 10.255.255.1/30 ↔ 10.255.255.2/30 ping over the loopback succeeds
 (4/4, 0.13 ms). Admin down powers the PHY down again (`p0r0 = 0x1940`).
 
-Device data: the AsterNOS wiring confirmed in §6 (ports 8–15 on SMI0 16–23,
-ports 16–23 on SMI1 8–15) differs from the `feat/resolute-cx204y` board profile;
-the corrected profile is applied on the testbed only and should go into the
-branch (`patch_board_wiring.py`). The AsterNOS SAI run on Ubuntu (§6) failed for
-the same reason 1 plus its PTP dependency; it was not evidence of a host-link
-problem.
+Device data: the `feat/resolute-cx204y` board profile is correct. The earlier
+claim in this report that its PHY groups were swapped against AsterNOS was a
+misreading of the AsterNOS MDIO scan lines (discovery indices, not port
+numbers); the vendor's own `Port Init:` lines map ports 8–15 to SMI 1 addresses
+8–15 and ports 16–23 to SMI 0 addresses 16–23, exactly as in the branch. See
+`cx204y-copper-phy-wiring.md`. The testbed profile was restored to the branch
+original. The AsterNOS SAI run on Ubuntu (§6) failed for the same reason 1 plus
+its PTP dependency; it was not evidence of a host-link problem.
 
 ## 5. Side issue fixed during the investigation: platform drivers after reboot
 
@@ -125,15 +127,16 @@ and the same `mvcpss` module (test program `saitest_old.c`, dlopen + CPSS APIs).
 Findings:
 
 1. **Real PHY wiring of this board** (CPSS init log, legacy board tables):
-   ports 0–7 → SMI0 addresses 8–15, ports 8–15 → SMI0 addresses 16–23,
-   ports 16–23 → SMI1 addresses 8–15; `phyType 0x2d`, speed 1000, interface
-   mode 53 = `CPSS_PORT_INTERFACE_MODE_USX_OUSGMII_E` (decoded from the library's
-   enum table). The branch's `ASK-Board-ac5x-cx204y-24x1G-4x25G.xml` has the
-   second and third PHY groups swapped (ports 8–15 on SMI1 8–15, ports 16–23 on
-   SMI0 16–23), so 16 of the 24 copper ports can never work with that profile.
-   Applied the AsterNOS wiring to the testbed profile (signature regenerated):
-   the new SAI then loads the same PHY database as AsterNOS and MPD still
-   finishes without errors — but the copper ports remain in `Mac-Link-Down`.
+   three 88E1780s — SMI0 addresses 8–15, SMI0 addresses 16–23 and SMI1
+   addresses 8–15 (`phyType 0x2d`) — and the `Port Init:` lines map ports
+   0–7 → SMI0 8–15, ports 8–15 → SMI1 8–15, ports 16–23 → SMI0 16–23, with
+   speed 1000 and interface mode 53 =
+   `CPSS_PORT_INTERFACE_MODE_USX_OUSGMII_E` (decoded from the library's enum
+   table). This is exactly the branch's `ASK-Board-ac5x-cx204y-24x1G-4x25G.xml`.
+   (The scan lines `0)..23)` are discovery indices ordered SMI0-then-SMI1, not
+   port numbers; an earlier version of this report read them as ports and
+   wrongly derived a "swapped" wiring. That reading has been retracted and the
+   testbed profile restored — see `cx204y-copper-phy-wiring.md`.)
 2. **The AsterNOS SAI on Ubuntu shows the same failure**: after its init,
    `cpssDxChPortEnableGet`=1, speed 1000, ifMode USX_OUSGMII, PHY addresses as
    above, yet `cpssDxChPortLinkStatusGet` stays 0 for ports 0/1 while the MAC
@@ -148,9 +151,8 @@ Findings:
 
 ## 7. Remaining items
 
-1. Publish the corrected PHY wiring in the device-data branch (ports 8–15 →
-   `phyAddr` 16–23 on `smiItf` 0, ports 16–23 → `phyAddr` 8–15 on `smiItf` 1),
-   with regenerated `.md5` sidecars, and a new `device-data` build in the PPA.
+1. The device-data branch needs no change: its board profile matches the
+   AsterNOS port mapping (see `cx204y-copper-phy-wiring.md`).
 2. `cmd/switchdevd/main.go` still sets the Broadcom SAI vendor on Marvell
    (`VendorMarvell` exists); it only affects CoPP trap priority today.
 3. Keep the platform-init unit in sync between ubuntu-nos `feat-arm` and the
@@ -158,5 +160,6 @@ Findings:
 
 ## 8. Next steps
 
-Verify the remaining copper ports (3–24, including the rewired groups) and the
-25G SFP28 ports with the fixed switchdevd; then item 1 of §7.
+Verify the remaining copper ports (3–24) with the fixed switchdevd, ideally with
+loopback cables on Ethernet9/10 (PHY 1) and Ethernet17/18 (PHY 2); the SFP28
+ports are covered by `cx204y-sfp28-uplinks-bond-members.md`.

@@ -461,8 +461,8 @@ kernel tree (no `/lib/modules/.../build` link, no headers on the device).
    disabled, and switchdevd neither set `SAI_PORT_ATTR_AUTO_NEG_MODE` nor
    processed the tuntap link updates of the host interfaces, so admin up never
    reached the SAI. Both fixed in switchdevd `mrvl/prototype`; the loopback
-   now links (p0r0 0x1140, ping over the cable OK). The branch's board profile
-   also has the PHY wiring of ports 8–23 swapped against AsterNOS.
+   now links (p0r0 0x1140, ping over the cable OK). The device-data board profile of the
+   branch matches the AsterNOS port mapping and needs no change.
    Details: `reports/cx204y-copper-ports-link-down.md`.
 5. **Platform scripts**: `asterProcess` and the sensors CLI are **Python 2**; install
    Python 2.7 (or containerize/port them) and keep the sysfs layout
