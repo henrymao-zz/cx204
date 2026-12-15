@@ -453,6 +453,15 @@ kernel tree (no `/lib/modules/.../build` link, no headers on the device).
    public 202311 source, so it lacks `fan_num`, `device_type` and `poe_percent`
    and prints `CPLD version is 21` instead of `21`.
    Details: `reports/cx204y-ubuntu-platform-drivers-verify.md`.
+   **Status 2026-12-15:** with the device data from
+   `canonical/sonic-buildimage` branch `feat/resolute-cx204y` (XPS
+   `SAI/ASK-*.xml` profiles) the Marvell SAI creates the switch and 28 ports,
+   but the 24 copper ports never link: the AC5X↔88E1780 USX_OUSGMII host link
+   stays in `PCS_ALIGN_LOCK_LOST`/`Mac-Link-Down` (a loopback cable between
+   Ethernet1 and Ethernet2 does not come up). The host-interface settings for
+   this board still have to be confirmed against Asterfusion's working SAI
+   configuration.
+   Details: `reports/cx204y-copper-ports-link-down.md`.
 5. **Platform scripts**: `asterProcess` and the sensors CLI are **Python 2**; install
    Python 2.7 (or containerize/port them) and keep the sysfs layout
    `6-0040/X204Y_24GT_*` (provided by `x204y-24gt.ko`).
