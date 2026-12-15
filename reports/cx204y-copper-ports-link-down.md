@@ -58,20 +58,47 @@ link-up with the same values), in-band autoneg setting (CPSS shows the
 MAC-side `Autoneg No`, which is normal for OUSGMII; the copper autoneg is done
 by the PHY), port admin state and speed.
 
-## 4. Assessment
+## 4. Root cause (confirmed 2026-12-15 on the testbed)
 
-The copper PHY data path (AC5X MAC → USX_OUSGMII → 88E1780) does not come up
-with the `feat/resolute-cx204y` XPS profiles: the MAC sees signal but cannot
-align on it, on every copper port, independent of the cable. AsterNOS (SAI
-1.6.3 with Marvell's legacy `alleyCat5x` board tables) brings the same hardware
-up, so the host-interface parameters for this board (OUSGMII vs SGMII, SERDES
-type, lane polarity/swap, reference clock) exist in a working form somewhere
-in Asterfusion's/Marvell's configuration and need to be carried into the
-CX204Y `ASK-L1` / `ASK-Board` profiles, or validated by Marvell.
+The AC5X↔88E1780 USX_OUSGMII host link was never broken: `MAC_LINK_DOWN` is the
+normal state of a healthy copper port without a link partner, and the
+init-time `PCS_ALIGN_LOCK_LOST` is the port-manager CREATE event. The copper
+ports were down for two reasons, both on the switchdevd side, plus the way the
+Marvell SAI initialises copper ports:
 
-Related gap on the switchdevd side (not the cause here, but relevant): the
-daemon does not program port speed/autoneg from `port_config.ini`, so the
-ports run with the profile defaults (1G, autoneg off).
+1. **The Marvell SAI leaves copper ports with auto-negotiation disabled.**
+   `cpssHalInitializePort` runs `cpssHalMpdAutoNeg(enable=0)`, forces 1000M full
+   duplex and powers the PHY down; `cpssHalMacMgrPortEnable` only clears the
+   power-down bit. SONiC re-enables auto-negotiation through
+   `SAI_PORT_ATTR_AUTO_NEG_MODE` (portsorch, from `port_config.ini`), switchdevd
+   never did. Read over the MPD debug interface (`shell-execute
+   mpd_prvMpdMdioDebugCl22ReadRegister 0 <cpssPort+1> <page> <reg>`):
+   `p0r0 = 0x0940` (1000M forced, AN_EN=0, power down), `p0r1 = 0x7949`
+   (no link), while `p28r0 = 0x0380` (clock cascade) and `p30r5 = 0x41a1`
+   (host-side OUSGMII) were healthy on all four PHY groups. Two ports in
+   that state cannot link over a loopback cable: 1000BASE-T needs
+   auto-negotiation to pick the master/slave clock roles.
+2. **switchdevd ignored every link update of the Marvell host interfaces.**
+   The SAI creates `Ethernet1..28` as tuntap devices, and `netlinksync` only
+   dispatched link type `device`, so `ip link set EthernetN up` was logged as
+   "LinkUpdate unsupported" and the admin state never reached the SAI.
+
+Fix (switchdevd `mrvl/prototype`, commits `6cdb013`, `110dd55`): dispatch
+tuntap links to the physical-port handler; parse the `speed`/`autoneg` columns of
+`port_config.ini` (auto-negotiation defaults to on for ≤1G ports) and set
+`SAI_PORT_ATTR_AUTO_NEG_MODE=true` before the admin-state update of such ports
+(faster ports keep the SAI default, as Clause 73 autoneg on 25G breaks 10G
+optics). Verified on the testbed: `p0r0` becomes `0x1140` (1G, AN on),
+`p0r1 = 0x7969` (link up, AN complete), CPSS reports `Link-Up`, Ethernet1/2 show
+carrier and a 10.255.255.1/30 ↔ 10.255.255.2/30 ping over the loopback succeeds
+(4/4, 0.13 ms). Admin down powers the PHY down again (`p0r0 = 0x1940`).
+
+Device data: the AsterNOS wiring confirmed in §6 (ports 8–15 on SMI0 16–23,
+ports 16–23 on SMI1 8–15) differs from the `feat/resolute-cx204y` board profile;
+the corrected profile is applied on the testbed only and should go into the
+branch (`patch_board_wiring.py`). The AsterNOS SAI run on Ubuntu (§6) failed for
+the same reason 1 plus its PTP dependency; it was not evidence of a host-link
+problem.
 
 ## 5. Side issue fixed during the investigation: platform drivers after reboot
 
@@ -87,12 +114,49 @@ errors (28 ports). Loading `x204y-24gt` before I2C bus 6 exists oopses the
 driver (`i2c_get_adapter(6)` is not checked for NULL) and leaves the module
 stuck until the next reboot — the unit now waits for the bus.
 
-## 6. Next steps
+## 6. Cross-check with AsterNOS (2026-12-15, PHY wiring evidence)
 
-1. Obtain the 88E1780 host-interface settings for the CX204Y-24GT board from
-   Asterfusion (AsterNOS SAI board configuration) or Marvell, and apply them to
-   `ASK-L1-AC5X-CX204Y-24x1G-4x25G.xml` / `ASK-Board-ac5x-cx204y-24x1G-4x25G.xml`
-   (regenerate the `.md5` sidecars with the formula above); verify with
-   `show interfaces status all` (no `PCS_ALIGN_LOCK_LOST`) and a link on the loopback.
-2. Add speed/autoneg programming from `port_config.ini` to switchdevd.
-3. Keep the platform-init unit in sync between ubuntu-nos `feat-arm` and the testbed.
+The AsterNOS SAI from the backup (`mrvllibsai` 1.6.3 / CPSS 4.3.12,
+`backup/sai-sdk/sdk_libsai_extracts.tar.gz`) was run on the Ubuntu testbed with
+its own hwsku (`hwId=alleyCat5x`, `profile.ini`, `platform.ini`) and the
+Python 2.7/libnl runtime from `sai_runtime_deps.tar.gz`, using the same kernel
+and the same `mvcpss` module (test program `saitest_old.c`, dlopen + CPSS APIs).
+
+Findings:
+
+1. **Real PHY wiring of this board** (CPSS init log, legacy board tables):
+   ports 0–7 → SMI0 addresses 8–15, ports 8–15 → SMI0 addresses 16–23,
+   ports 16–23 → SMI1 addresses 8–15; `phyType 0x2d`, speed 1000, interface
+   mode 53 = `CPSS_PORT_INTERFACE_MODE_USX_OUSGMII_E` (decoded from the library's
+   enum table). The branch's `ASK-Board-ac5x-cx204y-24x1G-4x25G.xml` has the
+   second and third PHY groups swapped (ports 8–15 on SMI1 8–15, ports 16–23 on
+   SMI0 16–23), so 16 of the 24 copper ports can never work with that profile.
+   Applied the AsterNOS wiring to the testbed profile (signature regenerated):
+   the new SAI then loads the same PHY database as AsterNOS and MPD still
+   finishes without errors — but the copper ports remain in `Mac-Link-Down`.
+2. **The AsterNOS SAI on Ubuntu shows the same failure**: after its init,
+   `cpssDxChPortEnableGet`=1, speed 1000, ifMode USX_OUSGMII, PHY addresses as
+   above, yet `cpssDxChPortLinkStatusGet` stays 0 for ports 0/1 while the MAC
+   SERDES signal detect is 1 — identical to the new SAI. (Its
+   `sai_create_switch` fails separately in `xpSaiPtpInit` (#331), an AsterNOS
+   PTP dependency that Ubuntu cannot satisfy; irrelevant for the link.)
+3. The AsterNOS SAI on Ubuntu behaved the same way because my test program
+   enabled the ports through CPSS only (`cpssDxChPortEnableSet`), which — like
+   switchdevd before the fix — never re-enabled copper auto-negotiation. The
+   earlier conclusion that the host link itself was broken (drawn from
+   `MAC_LINK_DOWN`, `PCS_ALIGN_LOCK_LOST` and signal detect) was wrong; see §4.
+
+## 7. Remaining items
+
+1. Publish the corrected PHY wiring in the device-data branch (ports 8–15 →
+   `phyAddr` 16–23 on `smiItf` 0, ports 16–23 → `phyAddr` 8–15 on `smiItf` 1),
+   with regenerated `.md5` sidecars, and a new `device-data` build in the PPA.
+2. `cmd/switchdevd/main.go` still sets the Broadcom SAI vendor on Marvell
+   (`VendorMarvell` exists); it only affects CoPP trap priority today.
+3. Keep the platform-init unit in sync between ubuntu-nos `feat-arm` and the
+   testbed.
+
+## 8. Next steps
+
+Verify the remaining copper ports (3–24, including the rewired groups) and the
+25G SFP28 ports with the fixed switchdevd; then item 1 of §7.

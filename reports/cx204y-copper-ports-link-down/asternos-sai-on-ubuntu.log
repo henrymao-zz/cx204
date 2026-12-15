@@ -1,0 +1,883 @@
+AsterNOS libsai: sai_api_initialize status=0x0 (0.000s)
+Initializing Mrvl chip device type 5
+cpssHalSwitchUpdateSku profile id 0 devID 5
+Parsing platform configuration file [/tmp/asternos-sai/hwsku/platform.ini]
+cpssHalInitializeValidateProfile: 0
+cpssHalSimInit 0
+SHLIB                :N
+APP_REF              :N
+DMA mode (if KO needed):v2 (for mvDmaDrv.ko)
+MALLOC_MEMORY_SIZE_USE : 536870912
+PCI: 11ab : 9801 [65535:255]
+cpssDxChHwPpPhase1Init not success, try again 
+cpssHalResetDevice cpssDxChHwPpSoftResetSkipParamSet ret=0 dev=0
+cpssHalResetDevice cpssDxChHwPpSoftResetTrigger ret=0 dev=0
+cpssHalResetDevice cpssDxChCfgDevRemove ret=0 dev=0
+cpssDxChHwPpPhase1Init devType 0x982111ab success on retry 1 for dev, rc 0
+dmaLayer: Allocating from Huge Pages
+Configuring DMA Window with Start Address = 0x284000000 and Size = 0x400000
+0)hostDevNum=0,portGroupId=0,phyAddr=0x8,smiInterface=0,phyType=0x2d
+1)hostDevNum=0,portGroupId=0,phyAddr=0x9,smiInterface=0,phyType=0x2d
+2)hostDevNum=0,portGroupId=0,phyAddr=0xa,smiInterface=0,phyType=0x2d
+3)hostDevNum=0,portGroupId=0,phyAddr=0xb,smiInterface=0,phyType=0x2d
+4)hostDevNum=0,portGroupId=0,phyAddr=0xc,smiInterface=0,phyType=0x2d
+5)hostDevNum=0,portGroupId=0,phyAddr=0xd,smiInterface=0,phyType=0x2d
+6)hostDevNum=0,portGroupId=0,phyAddr=0xe,smiInterface=0,phyType=0x2d
+7)hostDevNum=0,portGroupId=0,phyAddr=0xf,smiInterface=0,phyType=0x2d
+8)hostDevNum=0,portGroupId=0,phyAddr=0x10,smiInterface=0,phyType=0x2d
+9)hostDevNum=0,portGroupId=0,phyAddr=0x11,smiInterface=0,phyType=0x2d
+10)hostDevNum=0,portGroupId=0,phyAddr=0x12,smiInterface=0,phyType=0x2d
+11)hostDevNum=0,portGroupId=0,phyAddr=0x13,smiInterface=0,phyType=0x2d
+12)hostDevNum=0,portGroupId=0,phyAddr=0x14,smiInterface=0,phyType=0x2d
+13)hostDevNum=0,portGroupId=0,phyAddr=0x15,smiInterface=0,phyType=0x2d
+14)hostDevNum=0,portGroupId=0,phyAddr=0x16,smiInterface=0,phyType=0x2d
+15)hostDevNum=0,portGroupId=0,phyAddr=0x17,smiInterface=0,phyType=0x2d
+16)hostDevNum=0,portGroupId=0,phyAddr=0x8,smiInterface=1,phyType=0x2d
+17)hostDevNum=0,portGroupId=0,phyAddr=0x9,smiInterface=1,phyType=0x2d
+18)hostDevNum=0,portGroupId=0,phyAddr=0xa,smiInterface=1,phyType=0x2d
+19)hostDevNum=0,portGroupId=0,phyAddr=0xb,smiInterface=1,phyType=0x2d
+20)hostDevNum=0,portGroupId=0,phyAddr=0xc,smiInterface=1,phyType=0x2d
+21)hostDevNum=0,portGroupId=0,phyAddr=0xd,smiInterface=1,phyType=0x2d
+22)hostDevNum=0,portGroupId=0,phyAddr=0xe,smiInterface=1,phyType=0x2d
+23)hostDevNum=0,portGroupId=0,phyAddr=0xf,smiInterface=1,phyType=0x2d
+MPD PHY initialize........ 
+MPD VERSION: MPD_V03_054
+MPD PHY initialize is finished 
+NOTE : task [portManagerTask] stated on itself to forbid CPSS-LOG indications 
+NOTE : task [portManagerTask] stated on itself to forbid register-access trace indications 
+cpssEventDeviceMaskSet cpss Event 415(PP_PORT_PCS_GB_LOCK_SYNC_CHANGE) device mask set failed 11
+cpssEventDeviceMaskSet cpss Event 52(PP_PORT_SYNC_STATUS_CHANGED) device mask set failed 11
+cpssEventDeviceMaskSet cpss Event 641(SRVCPU_PORT_LINK_STATUS_CHANGED) device mask set failed 11
+cpssEventDeviceMaskSet cpss Event 642(SRVCPU_PORT_802_3_AP) device mask set failed 11
+cpssEventDeviceMaskSet cpss Event 644(SRVCPU_PORT_AP_DISABLE) device mask set failed 11
+cpssEventDeviceMaskSet cpss Event 353(PP_PORT_MMPCS_SIGNAL_DETECT_CHANGE) device mask set failed 11
+Set CPSS event CREATE passed for cpssPortNum 0 
+cpssHalPortManagerEventSet devNum 0 portNum 0 speed 2, ifmode 53
+Port Init: portNum=0 Speed=2 IF=53 IsPhy=1 PhyAddr=8 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 1 
+cpssHalPortManagerEventSet devNum 0 portNum 1 speed 2, ifmode 53
+Port Init: portNum=1 Speed=2 IF=53 IsPhy=1 PhyAddr=9 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 2 
+cpssHalPortManagerEventSet devNum 0 portNum 2 speed 2, ifmode 53
+Port Init: portNum=2 Speed=2 IF=53 IsPhy=1 PhyAddr=10 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 3 
+cpssHalPortManagerEventSet devNum 0 portNum 3 speed 2, ifmode 53
+Port Init: portNum=3 Speed=2 IF=53 IsPhy=1 PhyAddr=11 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 4 
+cpssHalPortManagerEventSet devNum 0 portNum 4 speed 2, ifmode 53
+Port Init: portNum=4 Speed=2 IF=53 IsPhy=1 PhyAddr=12 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 5 
+cpssHalPortManagerEventSet devNum 0 portNum 5 speed 2, ifmode 53
+Port Init: portNum=5 Speed=2 IF=53 IsPhy=1 PhyAddr=13 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 6 
+cpssHalPortManagerEventSet devNum 0 portNum 6 speed 2, ifmode 53
+Port Init: portNum=6 Speed=2 IF=53 IsPhy=1 PhyAddr=14 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 7 
+cpssHalPortManagerEventSet devNum 0 portNum 7 speed 2, ifmode 53
+Port Init: portNum=7 Speed=2 IF=53 IsPhy=1 PhyAddr=15 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 8 
+cpssHalPortManagerEventSet devNum 0 portNum 8 speed 2, ifmode 53
+Port Init: portNum=8 Speed=2 IF=53 IsPhy=1 PhyAddr=8 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 9 
+cpssHalPortManagerEventSet devNum 0 portNum 9 speed 2, ifmode 53
+Port Init: portNum=9 Speed=2 IF=53 IsPhy=1 PhyAddr=9 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 10 
+cpssHalPortManagerEventSet devNum 0 portNum 10 speed 2, ifmode 53
+Port Init: portNum=10 Speed=2 IF=53 IsPhy=1 PhyAddr=10 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 11 
+cpssHalPortManagerEventSet devNum 0 portNum 11 speed 2, ifmode 53
+Port Init: portNum=11 Speed=2 IF=53 IsPhy=1 PhyAddr=11 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 12 
+cpssHalPortManagerEventSet devNum 0 portNum 12 speed 2, ifmode 53
+Port Init: portNum=12 Speed=2 IF=53 IsPhy=1 PhyAddr=12 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 13 
+cpssHalPortManagerEventSet devNum 0 portNum 13 speed 2, ifmode 53
+Port Init: portNum=13 Speed=2 IF=53 IsPhy=1 PhyAddr=13 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 14 
+cpssHalPortManagerEventSet devNum 0 portNum 14 speed 2, ifmode 53
+Port Init: portNum=14 Speed=2 IF=53 IsPhy=1 PhyAddr=14 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 15 
+cpssHalPortManagerEventSet devNum 0 portNum 15 speed 2, ifmode 53
+Port Init: portNum=15 Speed=2 IF=53 IsPhy=1 PhyAddr=15 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 16 
+cpssHalPortManagerEventSet devNum 0 portNum 16 speed 2, ifmode 53
+Port Init: portNum=16 Speed=2 IF=53 IsPhy=1 PhyAddr=16 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 17 
+cpssHalPortManagerEventSet devNum 0 portNum 17 speed 2, ifmode 53
+Port Init: portNum=17 Speed=2 IF=53 IsPhy=1 PhyAddr=17 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 18 
+cpssHalPortManagerEventSet devNum 0 portNum 18 speed 2, ifmode 53
+Port Init: portNum=18 Speed=2 IF=53 IsPhy=1 PhyAddr=18 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 19 
+cpssHalPortManagerEventSet devNum 0 portNum 19 speed 2, ifmode 53
+Port Init: portNum=19 Speed=2 IF=53 IsPhy=1 PhyAddr=19 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 20 
+cpssHalPortManagerEventSet devNum 0 portNum 20 speed 2, ifmode 53
+Port Init: portNum=20 Speed=2 IF=53 IsPhy=1 PhyAddr=20 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 21 
+cpssHalPortManagerEventSet devNum 0 portNum 21 speed 2, ifmode 53
+Port Init: portNum=21 Speed=2 IF=53 IsPhy=1 PhyAddr=21 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 22 
+cpssHalPortManagerEventSet devNum 0 portNum 22 speed 2, ifmode 53
+Port Init: portNum=22 Speed=2 IF=53 IsPhy=1 PhyAddr=22 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 23 
+cpssHalPortManagerEventSet devNum 0 portNum 23 speed 2, ifmode 53
+Port Init: portNum=23 Speed=2 IF=53 IsPhy=1 PhyAddr=23 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 24 
+cpssHalPortManagerEventSet devNum 0 portNum 24 speed 2, ifmode 53
+Port Init: portNum=24 Speed=2 IF=53 IsPhy=1 PhyAddr=16 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 25 
+cpssHalPortManagerEventSet devNum 0 portNum 25 speed 2, ifmode 53
+Port Init: portNum=25 Speed=2 IF=53 IsPhy=1 PhyAddr=17 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 26 
+cpssHalPortManagerEventSet devNum 0 portNum 26 speed 2, ifmode 53
+Port Init: portNum=26 Speed=2 IF=53 IsPhy=1 PhyAddr=18 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 27 
+cpssHalPortManagerEventSet devNum 0 portNum 27 speed 2, ifmode 53
+Port Init: portNum=27 Speed=2 IF=53 IsPhy=1 PhyAddr=19 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 28 
+cpssHalPortManagerEventSet devNum 0 portNum 28 speed 2, ifmode 53
+Port Init: portNum=28 Speed=2 IF=53 IsPhy=1 PhyAddr=20 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 29 
+cpssHalPortManagerEventSet devNum 0 portNum 29 speed 2, ifmode 53
+Port Init: portNum=29 Speed=2 IF=53 IsPhy=1 PhyAddr=21 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 30 
+cpssHalPortManagerEventSet devNum 0 portNum 30 speed 2, ifmode 53
+Port Init: portNum=30 Speed=2 IF=53 IsPhy=1 PhyAddr=22 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 31 
+cpssHalPortManagerEventSet devNum 0 portNum 31 speed 2, ifmode 53
+Port Init: portNum=31 Speed=2 IF=53 IsPhy=1 PhyAddr=23 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 32 
+cpssHalPortManagerEventSet devNum 0 portNum 32 speed 2, ifmode 53
+Port Init: portNum=32 Speed=2 IF=53 IsPhy=1 PhyAddr=24 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 33 
+cpssHalPortManagerEventSet devNum 0 portNum 33 speed 2, ifmode 53
+Port Init: portNum=33 Speed=2 IF=53 IsPhy=1 PhyAddr=25 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 34 
+cpssHalPortManagerEventSet devNum 0 portNum 34 speed 2, ifmode 53
+Port Init: portNum=34 Speed=2 IF=53 IsPhy=1 PhyAddr=26 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 35 
+cpssHalPortManagerEventSet devNum 0 portNum 35 speed 2, ifmode 53
+Port Init: portNum=35 Speed=2 IF=53 IsPhy=1 PhyAddr=27 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 36 
+cpssHalPortManagerEventSet devNum 0 portNum 36 speed 2, ifmode 53
+Port Init: portNum=36 Speed=2 IF=53 IsPhy=1 PhyAddr=28 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 37 
+cpssHalPortManagerEventSet devNum 0 portNum 37 speed 2, ifmode 53
+Port Init: portNum=37 Speed=2 IF=53 IsPhy=1 PhyAddr=29 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 38 
+cpssHalPortManagerEventSet devNum 0 portNum 38 speed 2, ifmode 53
+Port Init: portNum=38 Speed=2 IF=53 IsPhy=1 PhyAddr=30 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 39 
+cpssHalPortManagerEventSet devNum 0 portNum 39 speed 2, ifmode 53
+Port Init: portNum=39 Speed=2 IF=53 IsPhy=1 PhyAddr=31 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 40 
+cpssHalPortManagerEventSet devNum 0 portNum 40 speed 2, ifmode 53
+Port Init: portNum=40 Speed=2 IF=53 IsPhy=1 PhyAddr=24 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 41 
+cpssHalPortManagerEventSet devNum 0 portNum 41 speed 2, ifmode 53
+Port Init: portNum=41 Speed=2 IF=53 IsPhy=1 PhyAddr=25 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 42 
+cpssHalPortManagerEventSet devNum 0 portNum 42 speed 2, ifmode 53
+Port Init: portNum=42 Speed=2 IF=53 IsPhy=1 PhyAddr=26 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 43 
+cpssHalPortManagerEventSet devNum 0 portNum 43 speed 2, ifmode 53
+Port Init: portNum=43 Speed=2 IF=53 IsPhy=1 PhyAddr=27 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 44 
+cpssHalPortManagerEventSet devNum 0 portNum 44 speed 2, ifmode 53
+Port Init: portNum=44 Speed=2 IF=53 IsPhy=1 PhyAddr=28 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 45 
+cpssHalPortManagerEventSet devNum 0 portNum 45 speed 2, ifmode 53
+Port Init: portNum=45 Speed=2 IF=53 IsPhy=1 PhyAddr=29 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 46 
+cpssHalPortManagerEventSet devNum 0 portNum 46 speed 2, ifmode 53
+Port Init: portNum=46 Speed=2 IF=53 IsPhy=1 PhyAddr=30 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 47 
+cpssHalPortManagerEventSet devNum 0 portNum 47 speed 2, ifmode 53
+Port Init: portNum=47 Speed=2 IF=53 IsPhy=1 PhyAddr=31 smiIf=1 xsmiif=0
+Set CPSS event CREATE_AND_FORCE_LINK_DOWN passed for cpssPortNum 48 
+cpssHalPortManagerEventSet devNum 0 portNum 48 speed 21, ifmode 20
+Port Init: portNum=48 Speed=21 IF=20 IsPhy=0 PhyAddr=0 smiIf=0 xsmiif=0
+Set CPSS event CREATE_AND_FORCE_LINK_DOWN passed for cpssPortNum 49 
+cpssHalPortManagerEventSet devNum 0 portNum 49 speed 21, ifmode 20
+Port Init: portNum=49 Speed=21 IF=20 IsPhy=0 PhyAddr=0 smiIf=0 xsmiif=0
+Set CPSS event CREATE_AND_FORCE_LINK_DOWN passed for cpssPortNum 50 
+cpssHalPortManagerEventSet devNum 0 portNum 50 speed 21, ifmode 20
+Port Init: portNum=50 Speed=21 IF=20 IsPhy=0 PhyAddr=0 smiIf=0 xsmiif=0
+Set CPSS event CREATE_AND_FORCE_LINK_DOWN passed for cpssPortNum 51 
+cpssHalPortManagerEventSet devNum 0 portNum 51 speed 21, ifmode 20
+Port Init: portNum=51 Speed=21 IF=20 IsPhy=0 PhyAddr=0 smiIf=0 xsmiif=0
+Set CPSS event CREATE_AND_FORCE_LINK_DOWN passed for cpssPortNum 52 
+cpssHalPortManagerEventSet devNum 0 portNum 52 speed 21, ifmode 20
+Port Init: portNum=52 Speed=21 IF=20 IsPhy=0 PhyAddr=0 smiIf=0 xsmiif=0
+Set CPSS event CREATE_AND_FORCE_LINK_DOWN passed for cpssPortNum 53 
+cpssHalPortManagerEventSet devNum 0 portNum 53 speed 21, ifmode 20
+Port Init: portNum=53 Speed=21 IF=20 IsPhy=0 PhyAddr=0 smiIf=0 xsmiif=0
+prvCpssDxChEArchPhyPortSmiInit:349 - ---numOfPorts = 54.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 0, portGroupId = 0, localPort = 0, phyAddrReg = 8.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 1, portGroupId = 0, localPort = 1, phyAddrReg = 9.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 2, portGroupId = 0, localPort = 2, phyAddrReg = 10.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 3, portGroupId = 0, localPort = 3, phyAddrReg = 11.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 4, portGroupId = 0, localPort = 4, phyAddrReg = 12.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 5, portGroupId = 0, localPort = 5, phyAddrReg = 13.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 6, portGroupId = 0, localPort = 6, phyAddrReg = 14.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 7, portGroupId = 0, localPort = 7, phyAddrReg = 15.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 8, portGroupId = 0, localPort = 8, phyAddrReg = 16.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 9, portGroupId = 0, localPort = 9, phyAddrReg = 17.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 10, portGroupId = 0, localPort = 10, phyAddrReg = 18.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 11, portGroupId = 0, localPort = 11, phyAddrReg = 19.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 12, portGroupId = 0, localPort = 12, phyAddrReg = 20.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 13, portGroupId = 0, localPort = 13, phyAddrReg = 21.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 14, portGroupId = 0, localPort = 14, phyAddrReg = 22.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 15, portGroupId = 0, localPort = 15, phyAddrReg = 23.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 16, portGroupId = 0, localPort = 16, phyAddrReg = 24.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 17, portGroupId = 0, localPort = 17, phyAddrReg = 25.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 18, portGroupId = 0, localPort = 18, phyAddrReg = 26.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 19, portGroupId = 0, localPort = 19, phyAddrReg = 27.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 20, portGroupId = 0, localPort = 20, phyAddrReg = 28.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 21, portGroupId = 0, localPort = 21, phyAddrReg = 29.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 22, portGroupId = 0, localPort = 22, phyAddrReg = 30.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 23, portGroupId = 0, localPort = 23, phyAddrReg = 31.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 24, portGroupId = 0, localPort = 24, phyAddrReg = 8.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 25, portGroupId = 0, localPort = 25, phyAddrReg = 9.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 26, portGroupId = 0, localPort = 26, phyAddrReg = 10.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 27, portGroupId = 0, localPort = 27, phyAddrReg = 11.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 28, portGroupId = 0, localPort = 28, phyAddrReg = 12.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 29, portGroupId = 0, localPort = 29, phyAddrReg = 13.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 30, portGroupId = 0, localPort = 30, phyAddrReg = 14.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 31, portGroupId = 0, localPort = 31, phyAddrReg = 15.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 32, portGroupId = 0, localPort = 32, phyAddrReg = 16.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 33, portGroupId = 0, localPort = 33, phyAddrReg = 17.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 34, portGroupId = 0, localPort = 34, phyAddrReg = 18.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 35, portGroupId = 0, localPort = 35, phyAddrReg = 19.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 36, portGroupId = 0, localPort = 36, phyAddrReg = 20.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 37, portGroupId = 0, localPort = 37, phyAddrReg = 21.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 38, portGroupId = 0, localPort = 38, phyAddrReg = 22.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 39, portGroupId = 0, localPort = 39, phyAddrReg = 23.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 40, portGroupId = 0, localPort = 40, phyAddrReg = 24.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 41, portGroupId = 0, localPort = 41, phyAddrReg = 25.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 42, portGroupId = 0, localPort = 42, phyAddrReg = 26.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 43, portGroupId = 0, localPort = 43, phyAddrReg = 27.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 44, portGroupId = 0, localPort = 44, phyAddrReg = 28.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 45, portGroupId = 0, localPort = 45, phyAddrReg = 29.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 46, portGroupId = 0, localPort = 46, phyAddrReg = 30.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 47, portGroupId = 0, localPort = 47, phyAddrReg = 31.
+
+************ Device information dump ************
+
+HW device number: 0
+HW Core clock frequency: 510 Hz
+Device type: 982111AB
+Device revision: 1
+Device family: 27
+Device sub-family: 0
+Maximum number of ports in device: 54
+Maximum number of virtual ports in device: 54
+Existing ports bitmap: 0xFFFFFFFF003FFFFF
+HW device number mode: 0
+CPU port mode: 0
+
+********** End Of Device information dump **********
+
+cpssHalInitializeDeviceApi: 0
+cpssHalGetNumPorts: 0
+cpssHalAddDevice: Adding device 0 => ret 0
+cpssHalInitDevice startPort is 0
+cpssHalInitDevice: initializing device 0 => ret 0
+cpssHalDeviceMgr: Number of Devices 1
+cpssHalInitializeCmdInitApi: 0
+Global DevId 0 Port 0  => Cpss DevId 0 Port 0
+Global DevId 0 Port 1  => Cpss DevId 0 Port 1
+Global DevId 0 Port 2  => Cpss DevId 0 Port 2
+Global DevId 0 Port 3  => Cpss DevId 0 Port 3
+Global DevId 0 Port 4  => Cpss DevId 0 Port 4
+Global DevId 0 Port 5  => Cpss DevId 0 Port 5
+Global DevId 0 Port 6  => Cpss DevId 0 Port 6
+Global DevId 0 Port 7  => Cpss DevId 0 Port 7
+Global DevId 0 Port 8  => Cpss DevId 0 Port 8
+Global DevId 0 Port 9  => Cpss DevId 0 Port 9
+Global DevId 0 Port 10  => Cpss DevId 0 Port 10
+Global DevId 0 Port 11  => Cpss DevId 0 Port 11
+Global DevId 0 Port 12  => Cpss DevId 0 Port 12
+Global DevId 0 Port 13  => Cpss DevId 0 Port 13
+Global DevId 0 Port 14  => Cpss DevId 0 Port 14
+Global DevId 0 Port 15  => Cpss DevId 0 Port 15
+Global DevId 0 Port 16  => Cpss DevId 0 Port 16
+Global DevId 0 Port 17  => Cpss DevId 0 Port 17
+Global DevId 0 Port 18  => Cpss DevId 0 Port 18
+Global DevId 0 Port 19  => Cpss DevId 0 Port 19
+Global DevId 0 Port 20  => Cpss DevId 0 Port 20
+Global DevId 0 Port 21  => Cpss DevId 0 Port 21
+Global DevId 0 Port 22  => Cpss DevId 0 Port 22
+Global DevId 0 Port 23  => Cpss DevId 0 Port 23
+Global DevId 0 Port 24  => Cpss DevId 0 Port 24
+Global DevId 0 Port 25  => Cpss DevId 0 Port 25
+Global DevId 0 Port 26  => Cpss DevId 0 Port 26
+Global DevId 0 Port 27  => Cpss DevId 0 Port 27
+Global DevId 0 Port 28  => Cpss DevId 0 Port 28
+Global DevId 0 Port 29  => Cpss DevId 0 Port 29
+Global DevId 0 Port 30  => Cpss DevId 0 Port 30
+Global DevId 0 Port 31  => Cpss DevId 0 Port 31
+Global DevId 0 Port 32  => Cpss DevId 0 Port 32
+Global DevId 0 Port 33  => Cpss DevId 0 Port 33
+Global DevId 0 Port 34  => Cpss DevId 0 Port 34
+Global DevId 0 Port 35  => Cpss DevId 0 Port 35
+Global DevId 0 Port 36  => Cpss DevId 0 Port 36
+Global DevId 0 Port 37  => Cpss DevId 0 Port 37
+Global DevId 0 Port 38  => Cpss DevId 0 Port 38
+Global DevId 0 Port 39  => Cpss DevId 0 Port 39
+Global DevId 0 Port 40  => Cpss DevId 0 Port 40
+Global DevId 0 Port 41  => Cpss DevId 0 Port 41
+Global DevId 0 Port 42  => Cpss DevId 0 Port 42
+Global DevId 0 Port 43  => Cpss DevId 0 Port 43
+Global DevId 0 Port 44  => Cpss DevId 0 Port 44
+Global DevId 0 Port 45  => Cpss DevId 0 Port 45
+Global DevId 0 Port 46  => Cpss DevId 0 Port 46
+Global DevId 0 Port 47  => Cpss DevId 0 Port 47
+Global DevId 0 Port 48  => Cpss DevId 0 Port 48
+Global DevId 0 Port 49  => Cpss DevId 0 Port 49
+Global DevId 0 Port 50  => Cpss DevId 0 Port 50
+Global DevId 0 Port 51  => Cpss DevId 0 Port 51
+Global DevId 0 Port 52  => Cpss DevId 0 Port 52
+Global DevId 0 Port 53  => Cpss DevId 0 Port 53
+Global DevId 0 Ext Port 70  => Cpss DevId 0 Ext Port 70
+Global DevId 0 Ext Port 71  => Cpss DevId 0 Ext Port 71
+Global DevId 0 Ext Port 72  => Cpss DevId 0 Ext Port 72
+Global DevId 0 Ext Port 73  => Cpss DevId 0 Ext Port 73
+Global DevId 0 Ext Port 74  => Cpss DevId 0 Ext Port 74
+Global DevId 0 Ext Port 75  => Cpss DevId 0 Ext Port 75
+Global DevId 0 Ext Port 76  => Cpss DevId 0 Ext Port 76
+Global DevId 0 Ext Port 77  => Cpss DevId 0 Ext Port 77
+Global DevId 0 Ext Port 80  => Cpss DevId 0 Ext Port 80
+Global DevId 0 Ext Port 81  => Cpss DevId 0 Ext Port 81
+Global DevId 0 Ext Port 82  => Cpss DevId 0 Ext Port 82
+Global DevId 0 Ext Port 83  => Cpss DevId 0 Ext Port 83
+Global DevId 0 Ext Port 84  => Cpss DevId 0 Ext Port 84
+Global DevId 0 Ext Port 85  => Cpss DevId 0 Ext Port 85
+Global DevId 0 Ext Port 86  => Cpss DevId 0 Ext Port 86
+Global DevId 0 Ext Port 87  => Cpss DevId 0 Ext Port 87
+
++----+-----+------+-------+--------------+-----------------+------------------------------+
+| #  | Dev | Port | Speed |    IF        |   mapping Type  | rxdma txdma mac txq ilkn  tm |
++----+-----+------+-------+--------------+-----------------+------------------------------+
+|  0 |   0 |    0 | 1G    | USX_OUSGMII  | ETHERNET        |     0     0   0   0   -1  -1 |
+|  1 |   0 |    1 | 1G    | USX_OUSGMII  | ETHERNET        |     1     1   1   8   -1  -1 |
+|  2 |   0 |    2 | 1G    | USX_OUSGMII  | ETHERNET        |     2     2   2  16   -1  -1 |
+|  3 |   0 |    3 | 1G    | USX_OUSGMII  | ETHERNET        |     3     3   3  24   -1  -1 |
+|  4 |   0 |    4 | 1G    | USX_OUSGMII  | ETHERNET        |     4     4   4  32   -1  -1 |
+|  5 |   0 |    5 | 1G    | USX_OUSGMII  | ETHERNET        |     5     5   5  40   -1  -1 |
+|  6 |   0 |    6 | 1G    | USX_OUSGMII  | ETHERNET        |     6     6   6  48   -1  -1 |
+|  7 |   0 |    7 | 1G    | USX_OUSGMII  | ETHERNET        |     7     7   7  56   -1  -1 |
+|  8 |   0 |    8 | 1G    | USX_OUSGMII  | ETHERNET        |     8     8   8  64   -1  -1 |
+|  9 |   0 |    9 | 1G    | USX_OUSGMII  | ETHERNET        |     9     9   9  72   -1  -1 |
+| 10 |   0 |   10 | 1G    | USX_OUSGMII  | ETHERNET        |    10    10  10  80   -1  -1 |
+| 11 |   0 |   11 | 1G    | USX_OUSGMII  | ETHERNET        |    11    11  11  88   -1  -1 |
+| 12 |   0 |   12 | 1G    | USX_OUSGMII  | ETHERNET        |    12    12  12  96   -1  -1 |
+| 13 |   0 |   13 | 1G    | USX_OUSGMII  | ETHERNET        |    13    13  13 104   -1  -1 |
+| 14 |   0 |   14 | 1G    | USX_OUSGMII  | ETHERNET        |    14    14  14 112   -1  -1 |
+| 15 |   0 |   15 | 1G    | USX_OUSGMII  | ETHERNET        |    15    15  15 120   -1  -1 |
+| 16 |   0 |   16 | 1G    | USX_OUSGMII  | ETHERNET        |    16    16  16 128   -1  -1 |
+| 17 |   0 |   17 | 1G    | USX_OUSGMII  | ETHERNET        |    17    17  17 136   -1  -1 |
+| 18 |   0 |   18 | 1G    | USX_OUSGMII  | ETHERNET        |    18    18  18 144   -1  -1 |
+| 19 |   0 |   19 | 1G    | USX_OUSGMII  | ETHERNET        |    19    19  19 152   -1  -1 |
+| 20 |   0 |   20 | 1G    | USX_OUSGMII  | ETHERNET        |    20    20  20 160   -1  -1 |
+| 21 |   0 |   21 | 1G    | USX_OUSGMII  | ETHERNET        |    21    21  21 168   -1  -1 |
+| 22 |   0 |   22 | 1G    | USX_OUSGMII  | ETHERNET        |    22    22  22 176   -1  -1 |
+| 23 |   0 |   23 | 1G    | USX_OUSGMII  | ETHERNET        |    23    23  23 184   -1  -1 |
+| 24 |   0 |   24 | 1G    | USX_OUSGMII  | ETHERNET        |    24    24  24 192   -1  -1 |
+| 25 |   0 |   25 | 1G    | USX_OUSGMII  | ETHERNET        |    25    25  25 200   -1  -1 |
+| 26 |   0 |   26 | 1G    | USX_OUSGMII  | ETHERNET        |    26    26  26 208   -1  -1 |
+| 27 |   0 |   27 | 1G    | USX_OUSGMII  | ETHERNET        |    27    27  27 216   -1  -1 |
+| 28 |   0 |   28 | 1G    | USX_OUSGMII  | ETHERNET        |    28    28  28 224   -1  -1 |
+| 29 |   0 |   29 | 1G    | USX_OUSGMII  | ETHERNET        |    29    29  29 232   -1  -1 |
+| 30 |   0 |   30 | 1G    | USX_OUSGMII  | ETHERNET        |    30    30  30 240   -1  -1 |
+| 31 |   0 |   31 | 1G    | USX_OUSGMII  | ETHERNET        |    31    31  31 248   -1  -1 |
+| 32 |   0 |   32 | 1G    | USX_OUSGMII  | ETHERNET        |    32    32  32 256   -1  -1 |
+| 33 |   0 |   33 | 1G    | USX_OUSGMII  | ETHERNET        |    33    33  33 264   -1  -1 |
+| 34 |   0 |   34 | 1G    | USX_OUSGMII  | ETHERNET        |    34    34  34 272   -1  -1 |
+| 35 |   0 |   35 | 1G    | USX_OUSGMII  | ETHERNET        |    35    35  35 280   -1  -1 |
+| 36 |   0 |   36 | 1G    | USX_OUSGMII  | ETHERNET        |    36    36  36 288   -1  -1 |
+| 37 |   0 |   37 | 1G    | USX_OUSGMII  | ETHERNET        |    37    37  37 296   -1  -1 |
+| 38 |   0 |   38 | 1G    | USX_OUSGMII  | ETHERNET        |    38    38  38 304   -1  -1 |
+| 39 |   0 |   39 | 1G    | USX_OUSGMII  | ETHERNET        |    39    39  39 312   -1  -1 |
+| 40 |   0 |   40 | 1G    | USX_OUSGMII  | ETHERNET        |    40    40  40 320   -1  -1 |
+| 41 |   0 |   41 | 1G    | USX_OUSGMII  | ETHERNET        |    41    41  41 328   -1  -1 |
+| 42 |   0 |   42 | 1G    | USX_OUSGMII  | ETHERNET        |    42    42  42 336   -1  -1 |
+| 43 |   0 |   43 | 1G    | USX_OUSGMII  | ETHERNET        |    43    43  43 344   -1  -1 |
+| 44 |   0 |   44 | 1G    | USX_OUSGMII  | ETHERNET        |    44    44  44 352   -1  -1 |
+| 45 |   0 |   45 | 1G    | USX_OUSGMII  | ETHERNET        |    45    45  45 360   -1  -1 |
+| 46 |   0 |   46 | 1G    | USX_OUSGMII  | ETHERNET        |    46    46  46 368   -1  -1 |
+| 47 |   0 |   47 | 1G    | USX_OUSGMII  | ETHERNET        |    47    47  47 376   -1  -1 |
+| 48 |   0 |   48 | 25G   | SR_LR        | ETHERNET        |    48    48  48 384   -1  -1 |
+| 49 |   0 |   49 | 25G   | SR_LR        | ETHERNET        |    49    49  49 392   -1  -1 |
+| 50 |   0 |   50 | 25G   | SR_LR        | ETHERNET        |    50    50  50 400   -1  -1 |
+| 51 |   0 |   51 | 25G   | SR_LR        | ETHERNET        |    51    51  51 408   -1  -1 |
+| 52 |   0 |   52 | 25G   | SR_LR        | ETHERNET        |    52    52  52 416   -1  -1 |
+| 53 |   0 |   53 | 25G   | SR_LR        | ETHERNET        |    53    53  53 424   -1  -1 |
++----+------+-------+--------------+-----------------+------------------------------+
+cpssDxChBrgGenIgmpSnoopModeSet: 0!
+xpsCascadeMgrInitCascadeTrunk:  rc 0
+FIXED CPSS_PORT_MANAGER_EVENT_FORCE_LINK_DOWN_E disable dev 0 port 48
+Set CPSS event FORCE_LINK_DOWN passed for cpssPortNum 48 
+FIXED CPSS_PORT_MANAGER_EVENT_FORCE_LINK_DOWN_E disable dev 0 port 49
+Set CPSS event FORCE_LINK_DOWN passed for cpssPortNum 49 
+FIXED CPSS_PORT_MANAGER_EVENT_FORCE_LINK_DOWN_E disable dev 0 port 50
+Set CPSS event FORCE_LINK_DOWN passed for cpssPortNum 50 
+FIXED CPSS_PORT_MANAGER_EVENT_FORCE_LINK_DOWN_E disable dev 0 port 51
+Set CPSS event FORCE_LINK_DOWN passed for cpssPortNum 51 
+FIXED CPSS_PORT_MANAGER_EVENT_FORCE_LINK_DOWN_E disable dev 0 port 52
+Set CPSS event FORCE_LINK_DOWN passed for cpssPortNum 52 
+FIXED CPSS_PORT_MANAGER_EVENT_FORCE_LINK_DOWN_E disable dev 0 port 53
+Set CPSS event FORCE_LINK_DOWN passed for cpssPortNum 53 
+sai_create_switch status=0xffffffff (9.471s) switch_id=0x21000000000000
+AsterNOS libsai: sai_api_initialize status=0x0 (0.000s)
+Initializing Mrvl chip device type 5
+cpssHalSwitchUpdateSku profile id 0 devID 5
+Parsing platform configuration file [/tmp/asternos-sai/hwsku/platform.ini]
+cpssHalInitializeValidateProfile: 0
+cpssHalSimInit 0
+SHLIB                :N
+APP_REF              :N
+DMA mode (if KO needed):v2 (for mvDmaDrv.ko)
+MALLOC_MEMORY_SIZE_USE : 536870912
+PCI: 11ab : 9801 [65535:255]
+cpssDxChHwPpPhase1Init not success, try again 
+cpssHalResetDevice cpssDxChHwPpSoftResetSkipParamSet ret=0 dev=0
+cpssHalResetDevice cpssDxChHwPpSoftResetTrigger ret=0 dev=0
+cpssHalResetDevice cpssDxChCfgDevRemove ret=0 dev=0
+cpssDxChHwPpPhase1Init devType 0x982111ab success on retry 1 for dev, rc 0
+dmaLayer: Allocating from Huge Pages
+Configuring DMA Window with Start Address = 0x284000000 and Size = 0x400000
+0)hostDevNum=0,portGroupId=0,phyAddr=0x8,smiInterface=0,phyType=0x2d
+1)hostDevNum=0,portGroupId=0,phyAddr=0x9,smiInterface=0,phyType=0x2d
+2)hostDevNum=0,portGroupId=0,phyAddr=0xa,smiInterface=0,phyType=0x2d
+3)hostDevNum=0,portGroupId=0,phyAddr=0xb,smiInterface=0,phyType=0x2d
+4)hostDevNum=0,portGroupId=0,phyAddr=0xc,smiInterface=0,phyType=0x2d
+5)hostDevNum=0,portGroupId=0,phyAddr=0xd,smiInterface=0,phyType=0x2d
+6)hostDevNum=0,portGroupId=0,phyAddr=0xe,smiInterface=0,phyType=0x2d
+7)hostDevNum=0,portGroupId=0,phyAddr=0xf,smiInterface=0,phyType=0x2d
+8)hostDevNum=0,portGroupId=0,phyAddr=0x10,smiInterface=0,phyType=0x2d
+9)hostDevNum=0,portGroupId=0,phyAddr=0x11,smiInterface=0,phyType=0x2d
+10)hostDevNum=0,portGroupId=0,phyAddr=0x12,smiInterface=0,phyType=0x2d
+11)hostDevNum=0,portGroupId=0,phyAddr=0x13,smiInterface=0,phyType=0x2d
+12)hostDevNum=0,portGroupId=0,phyAddr=0x14,smiInterface=0,phyType=0x2d
+13)hostDevNum=0,portGroupId=0,phyAddr=0x15,smiInterface=0,phyType=0x2d
+14)hostDevNum=0,portGroupId=0,phyAddr=0x16,smiInterface=0,phyType=0x2d
+15)hostDevNum=0,portGroupId=0,phyAddr=0x17,smiInterface=0,phyType=0x2d
+16)hostDevNum=0,portGroupId=0,phyAddr=0x8,smiInterface=1,phyType=0x2d
+17)hostDevNum=0,portGroupId=0,phyAddr=0x9,smiInterface=1,phyType=0x2d
+18)hostDevNum=0,portGroupId=0,phyAddr=0xa,smiInterface=1,phyType=0x2d
+19)hostDevNum=0,portGroupId=0,phyAddr=0xb,smiInterface=1,phyType=0x2d
+20)hostDevNum=0,portGroupId=0,phyAddr=0xc,smiInterface=1,phyType=0x2d
+21)hostDevNum=0,portGroupId=0,phyAddr=0xd,smiInterface=1,phyType=0x2d
+22)hostDevNum=0,portGroupId=0,phyAddr=0xe,smiInterface=1,phyType=0x2d
+23)hostDevNum=0,portGroupId=0,phyAddr=0xf,smiInterface=1,phyType=0x2d
+MPD PHY initialize........ 
+MPD VERSION: MPD_V03_054
+MPD PHY initialize is finished 
+NOTE : task [portManagerTask] stated on itself to forbid CPSS-LOG indications 
+NOTE : task [portManagerTask] stated on itself to forbid register-access trace indications 
+cpssEventDeviceMaskSet cpss Event 415(PP_PORT_PCS_GB_LOCK_SYNC_CHANGE) device mask set failed 11
+cpssEventDeviceMaskSet cpss Event 52(PP_PORT_SYNC_STATUS_CHANGED) device mask set failed 11
+cpssEventDeviceMaskSet cpss Event 641(SRVCPU_PORT_LINK_STATUS_CHANGED) device mask set failed 11
+cpssEventDeviceMaskSet cpss Event 642(SRVCPU_PORT_802_3_AP) device mask set failed 11
+cpssEventDeviceMaskSet cpss Event 644(SRVCPU_PORT_AP_DISABLE) device mask set failed 11
+cpssEventDeviceMaskSet cpss Event 353(PP_PORT_MMPCS_SIGNAL_DETECT_CHANGE) device mask set failed 11
+Set CPSS event CREATE passed for cpssPortNum 0 
+cpssHalPortManagerEventSet devNum 0 portNum 0 speed 2, ifmode 53
+Port Init: portNum=0 Speed=2 IF=53 IsPhy=1 PhyAddr=8 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 1 
+cpssHalPortManagerEventSet devNum 0 portNum 1 speed 2, ifmode 53
+Port Init: portNum=1 Speed=2 IF=53 IsPhy=1 PhyAddr=9 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 2 
+cpssHalPortManagerEventSet devNum 0 portNum 2 speed 2, ifmode 53
+Port Init: portNum=2 Speed=2 IF=53 IsPhy=1 PhyAddr=10 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 3 
+cpssHalPortManagerEventSet devNum 0 portNum 3 speed 2, ifmode 53
+Port Init: portNum=3 Speed=2 IF=53 IsPhy=1 PhyAddr=11 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 4 
+cpssHalPortManagerEventSet devNum 0 portNum 4 speed 2, ifmode 53
+Port Init: portNum=4 Speed=2 IF=53 IsPhy=1 PhyAddr=12 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 5 
+cpssHalPortManagerEventSet devNum 0 portNum 5 speed 2, ifmode 53
+Port Init: portNum=5 Speed=2 IF=53 IsPhy=1 PhyAddr=13 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 6 
+cpssHalPortManagerEventSet devNum 0 portNum 6 speed 2, ifmode 53
+Port Init: portNum=6 Speed=2 IF=53 IsPhy=1 PhyAddr=14 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 7 
+cpssHalPortManagerEventSet devNum 0 portNum 7 speed 2, ifmode 53
+Port Init: portNum=7 Speed=2 IF=53 IsPhy=1 PhyAddr=15 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 8 
+cpssHalPortManagerEventSet devNum 0 portNum 8 speed 2, ifmode 53
+Port Init: portNum=8 Speed=2 IF=53 IsPhy=1 PhyAddr=8 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 9 
+cpssHalPortManagerEventSet devNum 0 portNum 9 speed 2, ifmode 53
+Port Init: portNum=9 Speed=2 IF=53 IsPhy=1 PhyAddr=9 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 10 
+cpssHalPortManagerEventSet devNum 0 portNum 10 speed 2, ifmode 53
+Port Init: portNum=10 Speed=2 IF=53 IsPhy=1 PhyAddr=10 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 11 
+cpssHalPortManagerEventSet devNum 0 portNum 11 speed 2, ifmode 53
+Port Init: portNum=11 Speed=2 IF=53 IsPhy=1 PhyAddr=11 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 12 
+cpssHalPortManagerEventSet devNum 0 portNum 12 speed 2, ifmode 53
+Port Init: portNum=12 Speed=2 IF=53 IsPhy=1 PhyAddr=12 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 13 
+cpssHalPortManagerEventSet devNum 0 portNum 13 speed 2, ifmode 53
+Port Init: portNum=13 Speed=2 IF=53 IsPhy=1 PhyAddr=13 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 14 
+cpssHalPortManagerEventSet devNum 0 portNum 14 speed 2, ifmode 53
+Port Init: portNum=14 Speed=2 IF=53 IsPhy=1 PhyAddr=14 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 15 
+cpssHalPortManagerEventSet devNum 0 portNum 15 speed 2, ifmode 53
+Port Init: portNum=15 Speed=2 IF=53 IsPhy=1 PhyAddr=15 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 16 
+cpssHalPortManagerEventSet devNum 0 portNum 16 speed 2, ifmode 53
+Port Init: portNum=16 Speed=2 IF=53 IsPhy=1 PhyAddr=16 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 17 
+cpssHalPortManagerEventSet devNum 0 portNum 17 speed 2, ifmode 53
+Port Init: portNum=17 Speed=2 IF=53 IsPhy=1 PhyAddr=17 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 18 
+cpssHalPortManagerEventSet devNum 0 portNum 18 speed 2, ifmode 53
+Port Init: portNum=18 Speed=2 IF=53 IsPhy=1 PhyAddr=18 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 19 
+cpssHalPortManagerEventSet devNum 0 portNum 19 speed 2, ifmode 53
+Port Init: portNum=19 Speed=2 IF=53 IsPhy=1 PhyAddr=19 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 20 
+cpssHalPortManagerEventSet devNum 0 portNum 20 speed 2, ifmode 53
+Port Init: portNum=20 Speed=2 IF=53 IsPhy=1 PhyAddr=20 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 21 
+cpssHalPortManagerEventSet devNum 0 portNum 21 speed 2, ifmode 53
+Port Init: portNum=21 Speed=2 IF=53 IsPhy=1 PhyAddr=21 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 22 
+cpssHalPortManagerEventSet devNum 0 portNum 22 speed 2, ifmode 53
+Port Init: portNum=22 Speed=2 IF=53 IsPhy=1 PhyAddr=22 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 23 
+cpssHalPortManagerEventSet devNum 0 portNum 23 speed 2, ifmode 53
+Port Init: portNum=23 Speed=2 IF=53 IsPhy=1 PhyAddr=23 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 24 
+cpssHalPortManagerEventSet devNum 0 portNum 24 speed 2, ifmode 53
+Port Init: portNum=24 Speed=2 IF=53 IsPhy=1 PhyAddr=16 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 25 
+cpssHalPortManagerEventSet devNum 0 portNum 25 speed 2, ifmode 53
+Port Init: portNum=25 Speed=2 IF=53 IsPhy=1 PhyAddr=17 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 26 
+cpssHalPortManagerEventSet devNum 0 portNum 26 speed 2, ifmode 53
+Port Init: portNum=26 Speed=2 IF=53 IsPhy=1 PhyAddr=18 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 27 
+cpssHalPortManagerEventSet devNum 0 portNum 27 speed 2, ifmode 53
+Port Init: portNum=27 Speed=2 IF=53 IsPhy=1 PhyAddr=19 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 28 
+cpssHalPortManagerEventSet devNum 0 portNum 28 speed 2, ifmode 53
+Port Init: portNum=28 Speed=2 IF=53 IsPhy=1 PhyAddr=20 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 29 
+cpssHalPortManagerEventSet devNum 0 portNum 29 speed 2, ifmode 53
+Port Init: portNum=29 Speed=2 IF=53 IsPhy=1 PhyAddr=21 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 30 
+cpssHalPortManagerEventSet devNum 0 portNum 30 speed 2, ifmode 53
+Port Init: portNum=30 Speed=2 IF=53 IsPhy=1 PhyAddr=22 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 31 
+cpssHalPortManagerEventSet devNum 0 portNum 31 speed 2, ifmode 53
+Port Init: portNum=31 Speed=2 IF=53 IsPhy=1 PhyAddr=23 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 32 
+cpssHalPortManagerEventSet devNum 0 portNum 32 speed 2, ifmode 53
+Port Init: portNum=32 Speed=2 IF=53 IsPhy=1 PhyAddr=24 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 33 
+cpssHalPortManagerEventSet devNum 0 portNum 33 speed 2, ifmode 53
+Port Init: portNum=33 Speed=2 IF=53 IsPhy=1 PhyAddr=25 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 34 
+cpssHalPortManagerEventSet devNum 0 portNum 34 speed 2, ifmode 53
+Port Init: portNum=34 Speed=2 IF=53 IsPhy=1 PhyAddr=26 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 35 
+cpssHalPortManagerEventSet devNum 0 portNum 35 speed 2, ifmode 53
+Port Init: portNum=35 Speed=2 IF=53 IsPhy=1 PhyAddr=27 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 36 
+cpssHalPortManagerEventSet devNum 0 portNum 36 speed 2, ifmode 53
+Port Init: portNum=36 Speed=2 IF=53 IsPhy=1 PhyAddr=28 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 37 
+cpssHalPortManagerEventSet devNum 0 portNum 37 speed 2, ifmode 53
+Port Init: portNum=37 Speed=2 IF=53 IsPhy=1 PhyAddr=29 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 38 
+cpssHalPortManagerEventSet devNum 0 portNum 38 speed 2, ifmode 53
+Port Init: portNum=38 Speed=2 IF=53 IsPhy=1 PhyAddr=30 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 39 
+cpssHalPortManagerEventSet devNum 0 portNum 39 speed 2, ifmode 53
+Port Init: portNum=39 Speed=2 IF=53 IsPhy=1 PhyAddr=31 smiIf=0 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 40 
+cpssHalPortManagerEventSet devNum 0 portNum 40 speed 2, ifmode 53
+Port Init: portNum=40 Speed=2 IF=53 IsPhy=1 PhyAddr=24 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 41 
+cpssHalPortManagerEventSet devNum 0 portNum 41 speed 2, ifmode 53
+Port Init: portNum=41 Speed=2 IF=53 IsPhy=1 PhyAddr=25 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 42 
+cpssHalPortManagerEventSet devNum 0 portNum 42 speed 2, ifmode 53
+Port Init: portNum=42 Speed=2 IF=53 IsPhy=1 PhyAddr=26 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 43 
+cpssHalPortManagerEventSet devNum 0 portNum 43 speed 2, ifmode 53
+Port Init: portNum=43 Speed=2 IF=53 IsPhy=1 PhyAddr=27 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 44 
+cpssHalPortManagerEventSet devNum 0 portNum 44 speed 2, ifmode 53
+Port Init: portNum=44 Speed=2 IF=53 IsPhy=1 PhyAddr=28 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 45 
+cpssHalPortManagerEventSet devNum 0 portNum 45 speed 2, ifmode 53
+Port Init: portNum=45 Speed=2 IF=53 IsPhy=1 PhyAddr=29 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 46 
+cpssHalPortManagerEventSet devNum 0 portNum 46 speed 2, ifmode 53
+Port Init: portNum=46 Speed=2 IF=53 IsPhy=1 PhyAddr=30 smiIf=1 xsmiif=0
+Set CPSS event CREATE passed for cpssPortNum 47 
+cpssHalPortManagerEventSet devNum 0 portNum 47 speed 2, ifmode 53
+Port Init: portNum=47 Speed=2 IF=53 IsPhy=1 PhyAddr=31 smiIf=1 xsmiif=0
+Set CPSS event CREATE_AND_FORCE_LINK_DOWN passed for cpssPortNum 48 
+cpssHalPortManagerEventSet devNum 0 portNum 48 speed 21, ifmode 20
+Port Init: portNum=48 Speed=21 IF=20 IsPhy=0 PhyAddr=0 smiIf=0 xsmiif=0
+Set CPSS event CREATE_AND_FORCE_LINK_DOWN passed for cpssPortNum 49 
+cpssHalPortManagerEventSet devNum 0 portNum 49 speed 21, ifmode 20
+Port Init: portNum=49 Speed=21 IF=20 IsPhy=0 PhyAddr=0 smiIf=0 xsmiif=0
+Set CPSS event CREATE_AND_FORCE_LINK_DOWN passed for cpssPortNum 50 
+cpssHalPortManagerEventSet devNum 0 portNum 50 speed 21, ifmode 20
+Port Init: portNum=50 Speed=21 IF=20 IsPhy=0 PhyAddr=0 smiIf=0 xsmiif=0
+Set CPSS event CREATE_AND_FORCE_LINK_DOWN passed for cpssPortNum 51 
+cpssHalPortManagerEventSet devNum 0 portNum 51 speed 21, ifmode 20
+Port Init: portNum=51 Speed=21 IF=20 IsPhy=0 PhyAddr=0 smiIf=0 xsmiif=0
+Set CPSS event CREATE_AND_FORCE_LINK_DOWN passed for cpssPortNum 52 
+cpssHalPortManagerEventSet devNum 0 portNum 52 speed 21, ifmode 20
+Port Init: portNum=52 Speed=21 IF=20 IsPhy=0 PhyAddr=0 smiIf=0 xsmiif=0
+Set CPSS event CREATE_AND_FORCE_LINK_DOWN passed for cpssPortNum 53 
+cpssHalPortManagerEventSet devNum 0 portNum 53 speed 21, ifmode 20
+Port Init: portNum=53 Speed=21 IF=20 IsPhy=0 PhyAddr=0 smiIf=0 xsmiif=0
+prvCpssDxChEArchPhyPortSmiInit:349 - ---numOfPorts = 54.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 0, portGroupId = 0, localPort = 0, phyAddrReg = 8.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 1, portGroupId = 0, localPort = 1, phyAddrReg = 9.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 2, portGroupId = 0, localPort = 2, phyAddrReg = 10.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 3, portGroupId = 0, localPort = 3, phyAddrReg = 11.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 4, portGroupId = 0, localPort = 4, phyAddrReg = 12.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 5, portGroupId = 0, localPort = 5, phyAddrReg = 13.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 6, portGroupId = 0, localPort = 6, phyAddrReg = 14.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 7, portGroupId = 0, localPort = 7, phyAddrReg = 15.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 8, portGroupId = 0, localPort = 8, phyAddrReg = 16.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 9, portGroupId = 0, localPort = 9, phyAddrReg = 17.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 10, portGroupId = 0, localPort = 10, phyAddrReg = 18.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 11, portGroupId = 0, localPort = 11, phyAddrReg = 19.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 12, portGroupId = 0, localPort = 12, phyAddrReg = 20.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 13, portGroupId = 0, localPort = 13, phyAddrReg = 21.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 14, portGroupId = 0, localPort = 14, phyAddrReg = 22.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 15, portGroupId = 0, localPort = 15, phyAddrReg = 23.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 16, portGroupId = 0, localPort = 16, phyAddrReg = 24.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 17, portGroupId = 0, localPort = 17, phyAddrReg = 25.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 18, portGroupId = 0, localPort = 18, phyAddrReg = 26.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 19, portGroupId = 0, localPort = 19, phyAddrReg = 27.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 20, portGroupId = 0, localPort = 20, phyAddrReg = 28.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 21, portGroupId = 0, localPort = 21, phyAddrReg = 29.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 22, portGroupId = 0, localPort = 22, phyAddrReg = 30.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 23, portGroupId = 0, localPort = 23, phyAddrReg = 31.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 24, portGroupId = 0, localPort = 24, phyAddrReg = 8.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 25, portGroupId = 0, localPort = 25, phyAddrReg = 9.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 26, portGroupId = 0, localPort = 26, phyAddrReg = 10.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 27, portGroupId = 0, localPort = 27, phyAddrReg = 11.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 28, portGroupId = 0, localPort = 28, phyAddrReg = 12.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 29, portGroupId = 0, localPort = 29, phyAddrReg = 13.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 30, portGroupId = 0, localPort = 30, phyAddrReg = 14.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 31, portGroupId = 0, localPort = 31, phyAddrReg = 15.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 32, portGroupId = 0, localPort = 32, phyAddrReg = 16.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 33, portGroupId = 0, localPort = 33, phyAddrReg = 17.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 34, portGroupId = 0, localPort = 34, phyAddrReg = 18.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 35, portGroupId = 0, localPort = 35, phyAddrReg = 19.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 36, portGroupId = 0, localPort = 36, phyAddrReg = 20.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 37, portGroupId = 0, localPort = 37, phyAddrReg = 21.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 38, portGroupId = 0, localPort = 38, phyAddrReg = 22.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 39, portGroupId = 0, localPort = 39, phyAddrReg = 23.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 40, portGroupId = 0, localPort = 40, phyAddrReg = 24.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 41, portGroupId = 0, localPort = 41, phyAddrReg = 25.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 42, portGroupId = 0, localPort = 42, phyAddrReg = 26.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 43, portGroupId = 0, localPort = 43, phyAddrReg = 27.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 44, portGroupId = 0, localPort = 44, phyAddrReg = 28.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 45, portGroupId = 0, localPort = 45, phyAddrReg = 29.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 46, portGroupId = 0, localPort = 46, phyAddrReg = 30.
+prvCpssDxChEArchPhyPortSmiInit:398, ---portMacNum = 47, portGroupId = 0, localPort = 47, phyAddrReg = 31.
+
+************ Device information dump ************
+
+HW device number: 0
+HW Core clock frequency: 510 Hz
+Device type: 982111AB
+Device revision: 1
+Device family: 27
+Device sub-family: 0
+Maximum number of ports in device: 54
+Maximum number of virtual ports in device: 54
+Existing ports bitmap: 0xFFFFFFFF003FFFFF
+HW device number mode: 0
+CPU port mode: 0
+
+********** End Of Device information dump **********
+
+cpssHalInitializeDeviceApi: 0
+cpssHalGetNumPorts: 0
+cpssHalAddDevice: Adding device 0 => ret 0
+cpssHalInitDevice startPort is 0
+cpssHalInitDevice: initializing device 0 => ret 0
+cpssHalDeviceMgr: Number of Devices 1
+cpssHalInitializeCmdInitApi: 0
+Global DevId 0 Port 0  => Cpss DevId 0 Port 0
+Global DevId 0 Port 1  => Cpss DevId 0 Port 1
+Global DevId 0 Port 2  => Cpss DevId 0 Port 2
+Global DevId 0 Port 3  => Cpss DevId 0 Port 3
+Global DevId 0 Port 4  => Cpss DevId 0 Port 4
+Global DevId 0 Port 5  => Cpss DevId 0 Port 5
+Global DevId 0 Port 6  => Cpss DevId 0 Port 6
+Global DevId 0 Port 7  => Cpss DevId 0 Port 7
+Global DevId 0 Port 8  => Cpss DevId 0 Port 8
+Global DevId 0 Port 9  => Cpss DevId 0 Port 9
+Global DevId 0 Port 10  => Cpss DevId 0 Port 10
+Global DevId 0 Port 11  => Cpss DevId 0 Port 11
+Global DevId 0 Port 12  => Cpss DevId 0 Port 12
+Global DevId 0 Port 13  => Cpss DevId 0 Port 13
+Global DevId 0 Port 14  => Cpss DevId 0 Port 14
+Global DevId 0 Port 15  => Cpss DevId 0 Port 15
+Global DevId 0 Port 16  => Cpss DevId 0 Port 16
+Global DevId 0 Port 17  => Cpss DevId 0 Port 17
+Global DevId 0 Port 18  => Cpss DevId 0 Port 18
+Global DevId 0 Port 19  => Cpss DevId 0 Port 19
+Global DevId 0 Port 20  => Cpss DevId 0 Port 20
+Global DevId 0 Port 21  => Cpss DevId 0 Port 21
+Global DevId 0 Port 22  => Cpss DevId 0 Port 22
+Global DevId 0 Port 23  => Cpss DevId 0 Port 23
+Global DevId 0 Port 24  => Cpss DevId 0 Port 24
+Global DevId 0 Port 25  => Cpss DevId 0 Port 25
+Global DevId 0 Port 26  => Cpss DevId 0 Port 26
+Global DevId 0 Port 27  => Cpss DevId 0 Port 27
+Global DevId 0 Port 28  => Cpss DevId 0 Port 28
+Global DevId 0 Port 29  => Cpss DevId 0 Port 29
+Global DevId 0 Port 30  => Cpss DevId 0 Port 30
+Global DevId 0 Port 31  => Cpss DevId 0 Port 31
+Global DevId 0 Port 32  => Cpss DevId 0 Port 32
+Global DevId 0 Port 33  => Cpss DevId 0 Port 33
+Global DevId 0 Port 34  => Cpss DevId 0 Port 34
+Global DevId 0 Port 35  => Cpss DevId 0 Port 35
+Global DevId 0 Port 36  => Cpss DevId 0 Port 36
+Global DevId 0 Port 37  => Cpss DevId 0 Port 37
+Global DevId 0 Port 38  => Cpss DevId 0 Port 38
+Global DevId 0 Port 39  => Cpss DevId 0 Port 39
+Global DevId 0 Port 40  => Cpss DevId 0 Port 40
+Global DevId 0 Port 41  => Cpss DevId 0 Port 41
+Global DevId 0 Port 42  => Cpss DevId 0 Port 42
+Global DevId 0 Port 43  => Cpss DevId 0 Port 43
+Global DevId 0 Port 44  => Cpss DevId 0 Port 44
+Global DevId 0 Port 45  => Cpss DevId 0 Port 45
+Global DevId 0 Port 46  => Cpss DevId 0 Port 46
+Global DevId 0 Port 47  => Cpss DevId 0 Port 47
+Global DevId 0 Port 48  => Cpss DevId 0 Port 48
+Global DevId 0 Port 49  => Cpss DevId 0 Port 49
+Global DevId 0 Port 50  => Cpss DevId 0 Port 50
+Global DevId 0 Port 51  => Cpss DevId 0 Port 51
+Global DevId 0 Port 52  => Cpss DevId 0 Port 52
+Global DevId 0 Port 53  => Cpss DevId 0 Port 53
+Global DevId 0 Ext Port 70  => Cpss DevId 0 Ext Port 70
+Global DevId 0 Ext Port 71  => Cpss DevId 0 Ext Port 71
+Global DevId 0 Ext Port 72  => Cpss DevId 0 Ext Port 72
+Global DevId 0 Ext Port 73  => Cpss DevId 0 Ext Port 73
+Global DevId 0 Ext Port 74  => Cpss DevId 0 Ext Port 74
+Global DevId 0 Ext Port 75  => Cpss DevId 0 Ext Port 75
+Global DevId 0 Ext Port 76  => Cpss DevId 0 Ext Port 76
+Global DevId 0 Ext Port 77  => Cpss DevId 0 Ext Port 77
+Global DevId 0 Ext Port 80  => Cpss DevId 0 Ext Port 80
+Global DevId 0 Ext Port 81  => Cpss DevId 0 Ext Port 81
+Global DevId 0 Ext Port 82  => Cpss DevId 0 Ext Port 82
+Global DevId 0 Ext Port 83  => Cpss DevId 0 Ext Port 83
+Global DevId 0 Ext Port 84  => Cpss DevId 0 Ext Port 84
+Global DevId 0 Ext Port 85  => Cpss DevId 0 Ext Port 85
+Global DevId 0 Ext Port 86  => Cpss DevId 0 Ext Port 86
+Global DevId 0 Ext Port 87  => Cpss DevId 0 Ext Port 87
+
++----+-----+------+-------+--------------+-----------------+------------------------------+
+| #  | Dev | Port | Speed |    IF        |   mapping Type  | rxdma txdma mac txq ilkn  tm |
++----+-----+------+-------+--------------+-----------------+------------------------------+
+|  0 |   0 |    0 | 1G    | USX_OUSGMII  | ETHERNET        |     0     0   0   0   -1  -1 |
+|  1 |   0 |    1 | 1G    | USX_OUSGMII  | ETHERNET        |     1     1   1   8   -1  -1 |
+|  2 |   0 |    2 | 1G    | USX_OUSGMII  | ETHERNET        |     2     2   2  16   -1  -1 |
+|  3 |   0 |    3 | 1G    | USX_OUSGMII  | ETHERNET        |     3     3   3  24   -1  -1 |
+|  4 |   0 |    4 | 1G    | USX_OUSGMII  | ETHERNET        |     4     4   4  32   -1  -1 |
+|  5 |   0 |    5 | 1G    | USX_OUSGMII  | ETHERNET        |     5     5   5  40   -1  -1 |
+|  6 |   0 |    6 | 1G    | USX_OUSGMII  | ETHERNET        |     6     6   6  48   -1  -1 |
+|  7 |   0 |    7 | 1G    | USX_OUSGMII  | ETHERNET        |     7     7   7  56   -1  -1 |
+|  8 |   0 |    8 | 1G    | USX_OUSGMII  | ETHERNET        |     8     8   8  64   -1  -1 |
+|  9 |   0 |    9 | 1G    | USX_OUSGMII  | ETHERNET        |     9     9   9  72   -1  -1 |
+| 10 |   0 |   10 | 1G    | USX_OUSGMII  | ETHERNET        |    10    10  10  80   -1  -1 |
+| 11 |   0 |   11 | 1G    | USX_OUSGMII  | ETHERNET        |    11    11  11  88   -1  -1 |
+| 12 |   0 |   12 | 1G    | USX_OUSGMII  | ETHERNET        |    12    12  12  96   -1  -1 |
+| 13 |   0 |   13 | 1G    | USX_OUSGMII  | ETHERNET        |    13    13  13 104   -1  -1 |
+| 14 |   0 |   14 | 1G    | USX_OUSGMII  | ETHERNET        |    14    14  14 112   -1  -1 |
+| 15 |   0 |   15 | 1G    | USX_OUSGMII  | ETHERNET        |    15    15  15 120   -1  -1 |
+| 16 |   0 |   16 | 1G    | USX_OUSGMII  | ETHERNET        |    16    16  16 128   -1  -1 |
+| 17 |   0 |   17 | 1G    | USX_OUSGMII  | ETHERNET        |    17    17  17 136   -1  -1 |
+| 18 |   0 |   18 | 1G    | USX_OUSGMII  | ETHERNET        |    18    18  18 144   -1  -1 |
+| 19 |   0 |   19 | 1G    | USX_OUSGMII  | ETHERNET        |    19    19  19 152   -1  -1 |
+| 20 |   0 |   20 | 1G    | USX_OUSGMII  | ETHERNET        |    20    20  20 160   -1  -1 |
+| 21 |   0 |   21 | 1G    | USX_OUSGMII  | ETHERNET        |    21    21  21 168   -1  -1 |
+| 22 |   0 |   22 | 1G    | USX_OUSGMII  | ETHERNET        |    22    22  22 176   -1  -1 |
+| 23 |   0 |   23 | 1G    | USX_OUSGMII  | ETHERNET        |    23    23  23 184   -1  -1 |
+| 24 |   0 |   24 | 1G    | USX_OUSGMII  | ETHERNET        |    24    24  24 192   -1  -1 |
+| 25 |   0 |   25 | 1G    | USX_OUSGMII  | ETHERNET        |    25    25  25 200   -1  -1 |
+| 26 |   0 |   26 | 1G    | USX_OUSGMII  | ETHERNET        |    26    26  26 208   -1  -1 |
+| 27 |   0 |   27 | 1G    | USX_OUSGMII  | ETHERNET        |    27    27  27 216   -1  -1 |
+| 28 |   0 |   28 | 1G    | USX_OUSGMII  | ETHERNET        |    28    28  28 224   -1  -1 |
+| 29 |   0 |   29 | 1G    | USX_OUSGMII  | ETHERNET        |    29    29  29 232   -1  -1 |
+| 30 |   0 |   30 | 1G    | USX_OUSGMII  | ETHERNET        |    30    30  30 240   -1  -1 |
+| 31 |   0 |   31 | 1G    | USX_OUSGMII  | ETHERNET        |    31    31  31 248   -1  -1 |
+| 32 |   0 |   32 | 1G    | USX_OUSGMII  | ETHERNET        |    32    32  32 256   -1  -1 |
+| 33 |   0 |   33 | 1G    | USX_OUSGMII  | ETHERNET        |    33    33  33 264   -1  -1 |
+| 34 |   0 |   34 | 1G    | USX_OUSGMII  | ETHERNET        |    34    34  34 272   -1  -1 |
+| 35 |   0 |   35 | 1G    | USX_OUSGMII  | ETHERNET        |    35    35  35 280   -1  -1 |
+| 36 |   0 |   36 | 1G    | USX_OUSGMII  | ETHERNET        |    36    36  36 288   -1  -1 |
+| 37 |   0 |   37 | 1G    | USX_OUSGMII  | ETHERNET        |    37    37  37 296   -1  -1 |
+| 38 |   0 |   38 | 1G    | USX_OUSGMII  | ETHERNET        |    38    38  38 304   -1  -1 |
+| 39 |   0 |   39 | 1G    | USX_OUSGMII  | ETHERNET        |    39    39  39 312   -1  -1 |
+| 40 |   0 |   40 | 1G    | USX_OUSGMII  | ETHERNET        |    40    40  40 320   -1  -1 |
+| 41 |   0 |   41 | 1G    | USX_OUSGMII  | ETHERNET        |    41    41  41 328   -1  -1 |
+| 42 |   0 |   42 | 1G    | USX_OUSGMII  | ETHERNET        |    42    42  42 336   -1  -1 |
+| 43 |   0 |   43 | 1G    | USX_OUSGMII  | ETHERNET        |    43    43  43 344   -1  -1 |
+| 44 |   0 |   44 | 1G    | USX_OUSGMII  | ETHERNET        |    44    44  44 352   -1  -1 |
+| 45 |   0 |   45 | 1G    | USX_OUSGMII  | ETHERNET        |    45    45  45 360   -1  -1 |
+| 46 |   0 |   46 | 1G    | USX_OUSGMII  | ETHERNET        |    46    46  46 368   -1  -1 |
+| 47 |   0 |   47 | 1G    | USX_OUSGMII  | ETHERNET        |    47    47  47 376   -1  -1 |
+| 48 |   0 |   48 | 25G   | SR_LR        | ETHERNET        |    48    48  48 384   -1  -1 |
+| 49 |   0 |   49 | 25G   | SR_LR        | ETHERNET        |    49    49  49 392   -1  -1 |
+| 50 |   0 |   50 | 25G   | SR_LR        | ETHERNET        |    50    50  50 400   -1  -1 |
+| 51 |   0 |   51 | 25G   | SR_LR        | ETHERNET        |    51    51  51 408   -1  -1 |
+| 52 |   0 |   52 | 25G   | SR_LR        | ETHERNET        |    52    52  52 416   -1  -1 |
+| 53 |   0 |   53 | 25G   | SR_LR        | ETHERNET        |    53    53  53 424   -1  -1 |
++----+------+-------+--------------+-----------------+------------------------------+
+cpssDxChBrgGenIgmpSnoopModeSet: 0!
+xpsCascadeMgrInitCascadeTrunk:  rc 0
+FIXED CPSS_PORT_MANAGER_EVENT_FORCE_LINK_DOWN_E disable dev 0 port 48
+Set CPSS event FORCE_LINK_DOWN passed for cpssPortNum 48 
+FIXED CPSS_PORT_MANAGER_EVENT_FORCE_LINK_DOWN_E disable dev 0 port 49
+Set CPSS event FORCE_LINK_DOWN passed for cpssPortNum 49 
+FIXED CPSS_PORT_MANAGER_EVENT_FORCE_LINK_DOWN_E disable dev 0 port 50
+Set CPSS event FORCE_LINK_DOWN passed for cpssPortNum 50 
+FIXED CPSS_PORT_MANAGER_EVENT_FORCE_LINK_DOWN_E disable dev 0 port 51
+Set CPSS event FORCE_LINK_DOWN passed for cpssPortNum 51 
+FIXED CPSS_PORT_MANAGER_EVENT_FORCE_LINK_DOWN_E disable dev 0 port 52
+Set CPSS event FORCE_LINK_DOWN passed for cpssPortNum 52 
+FIXED CPSS_PORT_MANAGER_EVENT_FORCE_LINK_DOWN_E disable dev 0 port 53
+Set CPSS event FORCE_LINK_DOWN passed for cpssPortNum 53 
+sai_create_switch status=0xffffffff (9.666s) switch_id=0x21000000000000
+ports: 0
+all ports set admin up
+t+ 0s: port0 link=0 port1 link=0 port0 signal=1
+t+ 2s: port0 link=0 port1 link=0 port0 signal=1
+t+ 4s: port0 link=0 port1 link=0 port0 signal=1
+t+ 6s: port0 link=0 port1 link=0 port0 signal=1
+t+ 8s: port0 link=0 port1 link=0 port0 signal=1
+t+10s: port0 link=0 port1 link=0 port0 signal=1
+t+12s: port0 link=0 port1 link=0 port0 signal=1
+t+14s: port0 link=0 port1 link=0 port0 signal=1
+t+16s: port0 link=0 port1 link=0 port0 signal=1
+t+18s: port0 link=0 port1 link=0 port0 signal=1
+t+20s: port0 link=0 port1 link=0 port0 signal=1
+t+22s: port0 link=0 port1 link=0 port0 signal=1
+t+24s: port0 link=0 port1 link=0 port0 signal=1
+t+26s: port0 link=0 port1 link=0 port0 signal=1
+t+28s: port0 link=0 port1 link=0 port0 signal=1
+cpss port 0: enable=1 speed=2 ifmode=53
+cpss port 1: enable=1 speed=2 ifmode=53
