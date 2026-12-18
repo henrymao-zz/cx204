@@ -464,6 +464,14 @@ kernel tree (no `/lib/modules/.../build` link, no headers on the device).
    now links (p0r0 0x1140, ping over the cable OK). The device-data board profile of the
    branch matches the AsterNOS port mapping and needs no change.
    Details: `reports/cx204y-copper-ports-link-down.md`.
+   **Status 2026-12-18:** the Marvell SAI pre-creates a bridge port for every
+   port on the default 1Q bridge at switch init (and adds none to the default
+   VLAN); switchdevd now discovers those in `loadDefaultVLANMembers` and removes
+   them at port creation, so VLAN bridges program cleanly on Marvell. Verified
+   with a TRex (Mellanox ConnectX-4 Lx, 2x25G, `--mlx5-so`) snake test through
+   all 24 copper ports across 13 VLAN bridges and 12 loopback cables:
+   ~27M packets per port per iteration, zero bridge drops.
+   Details: `reports/cx204y-snake-test.md`.
 5. **Platform scripts**: `asterProcess` and the sensors CLI are **Python 2**; install
    Python 2.7 (or containerize/port them) and keep the sysfs layout
    `6-0040/X204Y_24GT_*` (provided by `x204y-24gt.ko`).
