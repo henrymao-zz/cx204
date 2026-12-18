@@ -30,62 +30,6 @@ TRex server is running as:
 ./t-rex-64 --no-ofed-check --no-scapy-server -i --mlx5-so
 ```
 
-x99 netplan (`/etc/netplan/50-cloud-init.yaml`, cloud-init generated; the
-Mellanox 25G ports are `enp2s0f0np0`/`enp2s0f1np1`, bonded as `PortChannel100`
-for the management/peer link, MTU 9000):
-
-```yaml
-# This file is generated from information provided by the datasource.  Changes
-# to it will not persist across an instance reboot.  To disable cloud-init's
-# network configuration capabilities, write a file
-# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
-# network: {config: disabled}
-network:
-    ethernets:
-        enp3s0:
-          match:
-            macaddress: 22:b1:e1:01:25:fd
-          set-name: enp3s0
-          dhcp4: true 
-          #addresses: 
-          #  - 172.17.1.2/24
-          #nameservers:
-          #  addresses:
-          #    - 1.1.1.1
-          #    - 8.8.8.8
-          #routes:
-          #  - to: 0.0.0.0/0
-          #    via: 172.17.1.1
-          dhcp6: true
-        enp4s0:
-          match:
-            macaddress: 22:b1:e1:01:25:fe
-          set-name: enp4s0
-          dhcp4: true
-          dhcp6: true
-        enp5s0: {}
-        enp6s0: {}
-        enp9s0: {}
-        enp10s0: {}
-        enp2s0f0np0:
-          mtu: 9000
-        enp2s0f1np1:
-          mtu: 9000
-    bonds:
-      PortChannel100:
-        interfaces: [enp2s0f0np0, enp2s0f1np1]
-        parameters:
-          mode: 802.3ad
-          lacp-rate: fast
-          mii-monitor-interval: 100
-          transmit-hash-policy: layer3+4
-        mtu: 9100
-        addresses:
-          - 172.17.0.6/31
-          - fd00:1000::ac11:0006/127
-    version: 2
-```
-
 ### 2.2 Switch under test
 
 | Item | Value |
@@ -136,6 +80,140 @@ Loopback cables on the copper ports, odd→even: (1,2), (3,4), (5,6), (7,8),
 (9,10), (11,12), (13,14), (15,16), (17,18), (19,20), (21,22), (23,24).
 The two Mellanox 25G ports are connected to SFP28 cages Ethernet25 and
 Ethernet26. Ethernet27/28 are unused (link down).
+
+### 3.4 Switch netplan (`/etc/netplan/`)
+
+```yaml
+### /etc/netplan/50-cloud-init.yaml
+network:
+  version: 2
+  ethernets:
+    eth0:
+      match:
+        macaddress: "00:51:82:11:22:00"
+      dhcp4: true
+      dhcp6: true
+      set-name: "eth0"
+
+### /etc/netplan/90-nos.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    Ethernet1:
+       link-local: []
+    Ethernet2:
+       link-local: []
+    Ethernet3:
+       link-local: []
+    Ethernet4:
+       link-local: []
+    Ethernet5:
+       link-local: []
+    Ethernet6:
+       link-local: []
+    Ethernet7:
+       link-local: []
+    Ethernet8:
+       link-local: []
+    Ethernet9:
+       link-local: []
+    Ethernet10:
+       link-local: []
+    Ethernet11:
+       link-local: []
+    Ethernet12:
+       link-local: []
+    Ethernet13:
+       link-local: []
+    Ethernet14:
+       link-local: []
+    Ethernet15:
+       link-local: []
+    Ethernet16:
+       link-local: []
+    Ethernet17:
+       link-local: []
+    Ethernet18:
+       link-local: []
+    Ethernet19:
+       link-local: []
+    Ethernet20:
+       link-local: []
+    Ethernet21:
+       link-local: []
+    Ethernet22:
+       link-local: []
+    Ethernet23:
+       link-local: []
+    Ethernet24:
+       link-local: []
+    Ethernet25:
+       link-local: []
+    Ethernet26:
+       link-local: []
+    Ethernet27:
+       link-local: []
+    Ethernet28:
+       link-local: []
+  bridges:
+    Vlan1000: 
+      interfaces:
+           - Ethernet1
+           - Ethernet25
+    Vlan2000:
+      interfaces:
+           - Ethernet24
+           - Ethernet26
+    Vlan101: 
+      interfaces:
+           - Ethernet2
+           - Ethernet3
+    Vlan102: 
+      interfaces:
+           - Ethernet4
+           - Ethernet5
+    Vlan103: 
+      interfaces:
+           - Ethernet6
+           - Ethernet7
+    Vlan104: 
+      interfaces:
+           - Ethernet8
+           - Ethernet9
+    Vlan105: 
+      interfaces:
+           - Ethernet10
+           - Ethernet11          
+    Vlan106: 
+      interfaces:
+           - Ethernet12
+           - Ethernet13
+    Vlan107: 
+      interfaces:
+           - Ethernet14
+           - Ethernet15
+    Vlan108: 
+      interfaces:
+           - Ethernet16
+           - Ethernet17
+    Vlan109: 
+      interfaces:
+           - Ethernet18
+           - Ethernet19
+    Vlan110: 
+      interfaces:
+           - Ethernet20
+           - Ethernet21   
+    Vlan111: 
+      interfaces:
+           - Ethernet22
+           - Ethernet23
+```
+
+`90-nos.yaml` defines the 28 Ethernet ports (link-local disabled) and the 13
+VLAN-unaware bridges; switchdevd maps each `Vlan<VID>` bridge name to VLAN
+`<VID>`. `50-cloud-init.yaml` configures `eth0` (management) via DHCP.
 
 ## 4. Snake topology
 
