@@ -230,7 +230,42 @@ link except the 25G SFP28 entry/exit.
 
 ## 5. Results
 
-### 5.1 Link status
+### 5.1 TRex port statistics (authoritative)
+
+`trex-console` `stats` (captured while the stream was running):
+
+```
+Global Statistics
+connection   : localhost, Port 4501     total_tx_L2  : 2.18 Gbps
+version      : STL @ v3.06              total_tx_L1  : 2.3 Gbps
+cpu_util.    : 12.64% @ 1 cores         total_rx     : 2.07 Gbps
+total_pps    : 750.6 Kpps               drop_rate    : 0 bps
+                                        queue_full   : 0 pkts
+
+Port Statistics
+port    | 0 | 1 | total
+link    | UP | UP
+state   | TRANSMITTING | TRANSMITTING
+speed   | 25 Gb/s | 25 Gb/s
+Tx bps L2 | 1.09 Gbps | 1.09 Gbps | 2.18 Gbps
+Tx pps    | 375.29 Kpps | 375.3 Kpps | 750.6 Kpps
+Rx bps    | 1.03 Gbps | 1.03 Gbps | 2.07 Gbps
+Rx pps    | 356.02 Kpps | 355.79 Kpps | 711.81 Kpps
+opackets  | 12068 | 12068 | 24136
+ipackets  | 11437 | 11467 | 22904
+oerrors   | 0 | 0
+ierrors   | 0 | 0
+```
+
+- Both ports UP and `TRANSMITTING` at 25G; `oerrors`/`ierrors` = 0 and TRex
+  `drop_rate` = 0, `queue_full` = 0.
+- TX 750.6 Kpps (2.18 Gbps) vs RX 711.8 Kpps (2.07 Gbps) — a ~5 % TX/RX gap,
+  matching the switch-side 25G-ingress-vs-copper delta: TRex paces at ~1.09 Gbps
+  per port, slightly above what the 1G copper snake drains, so the excess is
+  dropped at the 25G-to-1G ingress. The copper snake itself is lossless
+  (uniform per-hop counts, zero bridge drops).
+
+### 5.2 Link status
 
 | Ports | Mode | Speed | Link |
 |---|---|---|---|
@@ -238,7 +273,7 @@ link except the 25G SFP28 entry/exit.
 | 0/48, 0/49 (Ethernet25, 26) | SR_LR | 25G | Up |
 | 0/50, 0/51 (Ethernet27, 28) | SR_LR | 25G | Down (unused) |
 
-### 5.2 Forwarding counters (Marvell MIB, one iteration)
+### 5.3 Forwarding counters (Marvell MIB, one iteration)
 
 | Port | UC received | UC sent | Octets received |
 |---|---|---|---|
@@ -261,12 +296,12 @@ Key points:
   a small excess at the entry 25G port does not make it into the snake
   (25G → 1G rate mismatch; not observed inside the copper chain).
 
-### 5.3 Drops / errors
+### 5.4 Drops / errors
 
 - `show counters bridge-drop device 0`: **Bridge Ingress Drop Counter = 0**.
 - No bridge-port/VLAN programming errors from switchdevd.
 
-### 5.4 Marvell diag shell capture (raw)
+### 5.5 Marvell diag shell capture (raw)
 
 The full `mrvlcmd` output — `show interfaces status all`,
 `show interfaces link-UP-status all`, the raw `show interfaces mac counters
