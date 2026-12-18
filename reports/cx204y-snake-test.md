@@ -30,6 +30,62 @@ TRex server is running as:
 ./t-rex-64 --no-ofed-check --no-scapy-server -i --mlx5-so
 ```
 
+x99 netplan (`/etc/netplan/50-cloud-init.yaml`, cloud-init generated; the
+Mellanox 25G ports are `enp2s0f0np0`/`enp2s0f1np1`, bonded as `PortChannel100`
+for the management/peer link, MTU 9000):
+
+```yaml
+# This file is generated from information provided by the datasource.  Changes
+# to it will not persist across an instance reboot.  To disable cloud-init's
+# network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+network:
+    ethernets:
+        enp3s0:
+          match:
+            macaddress: 22:b1:e1:01:25:fd
+          set-name: enp3s0
+          dhcp4: true 
+          #addresses: 
+          #  - 172.17.1.2/24
+          #nameservers:
+          #  addresses:
+          #    - 1.1.1.1
+          #    - 8.8.8.8
+          #routes:
+          #  - to: 0.0.0.0/0
+          #    via: 172.17.1.1
+          dhcp6: true
+        enp4s0:
+          match:
+            macaddress: 22:b1:e1:01:25:fe
+          set-name: enp4s0
+          dhcp4: true
+          dhcp6: true
+        enp5s0: {}
+        enp6s0: {}
+        enp9s0: {}
+        enp10s0: {}
+        enp2s0f0np0:
+          mtu: 9000
+        enp2s0f1np1:
+          mtu: 9000
+    bonds:
+      PortChannel100:
+        interfaces: [enp2s0f0np0, enp2s0f1np1]
+        parameters:
+          mode: 802.3ad
+          lacp-rate: fast
+          mii-monitor-interval: 100
+          transmit-hash-policy: layer3+4
+        mtu: 9100
+        addresses:
+          - 172.17.0.6/31
+          - fd00:1000::ac11:0006/127
+    version: 2
+```
+
 ### 2.2 Switch under test
 
 | Item | Value |
@@ -131,6 +187,30 @@ Key points:
 
 - `show counters bridge-drop device 0`: **Bridge Ingress Drop Counter = 0**.
 - No bridge-port/VLAN programming errors from switchdevd.
+
+### 5.4 Marvell diag shell capture (raw)
+
+The full `mrvlcmd` output — `show interfaces status all`,
+`show interfaces link-UP-status all`, the raw `show interfaces mac counters
+all` tables, and the per-VLAN `cpssDxChBrgVlanEntryRead` results — is in
+`reports/cx204y-snake-test-diag.log`. The VLAN member bitmaps decode to the
+same pairs as the Linux bridges (all untagged):
+
+| VLAN | CPSS ports | Linux ports |
+|---|---|---|
+| Vlan1000 | 0, 48 | Ethernet1, Ethernet25 |
+| Vlan101  | 1, 2  | Ethernet2, Ethernet3 |
+| Vlan102  | 3, 4  | Ethernet4, Ethernet5 |
+| Vlan103  | 5, 6  | Ethernet6, Ethernet7 |
+| Vlan104  | 7, 8  | Ethernet8, Ethernet9 |
+| Vlan105  | 9, 10 | Ethernet10, Ethernet11 |
+| Vlan106  | 11, 12 | Ethernet12, Ethernet13 |
+| Vlan107  | 13, 14 | Ethernet14, Ethernet15 |
+| Vlan108  | 15, 16 | Ethernet16, Ethernet17 |
+| Vlan109  | 17, 18 | Ethernet18, Ethernet19 |
+| Vlan110  | 19, 20 | Ethernet20, Ethernet21 |
+| Vlan111  | 21, 22 | Ethernet22, Ethernet23 |
+| Vlan2000 | 23, 49 | Ethernet24, Ethernet26 |
 
 ## 6. Notes
 

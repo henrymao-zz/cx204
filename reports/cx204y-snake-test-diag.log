@@ -1,0 +1,153 @@
+CX204Y snake test - Marvell diag shell capture (mrvlcmd, CPSS commander)
+CPSS port N = Ethernet(N+1) for N=0..23; SFP28 = cpss 48..51 = Ethernet25..28
+
+===== show interfaces status all =====
+
+Dev/Port     Mode    Link   Speed  Duplex    Loopback      Autoneg      FEC        Link Scan   Port Manager
+---------  --------  -----  -----  ------  -------------  ---------  ----------   -----------  ------------
+
+0/0        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/1        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/2        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/3        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/4        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/5        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/6        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/7        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/8        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/9        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/10       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/11       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/12       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/13       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/14       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/15       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/16       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/17       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/18       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/19       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/20       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/21       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/22       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/23       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/48         SR_LR    Up     25G    Full        None        No         None          None       Link-Up      
+0/49         SR_LR    Up     25G    Full        None        No         None          None       Link-Up      
+0/50         SR_LR   Down    25G    Full        None        No         None          None      Link-Down     
+0/51         SR_LR   Down    25G    Full        None        No         None          None      Link-Down
+
+===== show interfaces link-UP-status all =====
+
+Dev/Port     Mode    Link   Speed  Duplex    Loopback      Autoneg      FEC        Link Scan   Port Manager
+---------  --------  -----  -----  ------  -------------  ---------  ----------   -----------  ------------
+
+0/0        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/1        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/2        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/3        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/4        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/5        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/6        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/7        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/8        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/9        USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/10       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/11       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/12       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/13       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/14       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/15       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/16       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/17       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/18       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/19       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/20       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/21       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/22       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/23       USX_OUSGMII Up     1G     Full        None        No         None          None       Link-Up      
+0/48         SR_LR    Up     25G    Full        None        No         None          None       Link-Up      
+0/49         SR_LR    Up     25G    Full        None        No         None          None       Link-Up
+
+===== show interfaces mac counters all (raw) =====
+
+Interface      UC Received          MC Received          BC Received       Octets Received  
+--------- -------------------- -------------------- -------------------- -------------------
+
+   0/0          65199453                19                   4               23571192759      
+   0/1          65218040                6                    0               23570775496      
+   0/2          65198927                19                   4               23571004909      
+   0/3          65217497                7                    0               23570574525      
+   0/4          65198746                19                   4               23570934209      
+   0/5          65217451                7                    0               23570550553      
+   0/6          65198663                19                   4               23570902783      
+   0/7          65217371                7                    0               23570522745      
+   0/8          65198640                19                   4               23570893114      
+   0/9          65217367                7                    0               23570516689      
+  0/10          65198653                19                   4               23570893716      
+  0/11          65217380                7                    0               23570522038      
+  0/12          65198651                19                   4               23570896874      
+  0/13          65217369                7                    0               23570520126      
+  0/14          65198657                19                   4               23570892542      
+  0/15          65217368                7                    0               23570519134      
+  0/16          65198656                19                   4               23570894844      
+  0/17          65217364                7                    0               23570520068      
+  0/18          65198646                19                   4               23570894968      
+  0/19          65217357                7                    0               23570515776      
+  0/20          65198649                19                   4               23570890432      
+  0/21          65217368                7                    0               23570515600      
+  0/22          65198652                19                   4               23570889994      
+  0/23          65217361                7                    0               23570515004      
+  0/48          68454450                6                    0               24814738170      
+  0/49          68454450                18                   4               24814744306      
+  0/50             0                    0                    0                    0           
+  0/51             0                    0                    0                    0           
+  0/63            231                  n/a                  n/a                 62892         
+
+
+
+Interface        UC Sent              MC Sent             BRDC Sent           Octets Sent     
+--------- -------------------- -------------------- --------------------- --------------------
+
+   0/0          65218158                6                    0               23570819904      
+   0/1          65199334                19                   4               23571146957      
+   0/2          65217648                7                    0               23570631659      
+   0/3          65198777                19                   4               23570946919      
+   0/4          65217470                7                    0               23570561283      
+   0/5          65198718                19                   4               23570923671      
+   0/6          65217383                7                    0               23570529987      
+   0/7          65198653                19                   4               23570898569      
+   0/8          65217366                7                    0               23570518991      
+   0/9          65198641                19                   4               23570890290      
+  0/10          65217369                7                    0               23570522094      
+  0/11          65198648                19                   4               23570896148      
+  0/12          65217380                7                    0               23570524810      
+  0/13          65198654                19                   4               23570896154      
+  0/14          65217373                7                    0               23570519474      
+  0/15          65198654                19                   4               23570892740      
+  0/16          65217360                7                    0               23570517828      
+  0/17          65198646                19                   4               23570894446      
+  0/18          65217366                7                    0               23570520324      
+  0/19          65198637                19                   4               23570890420      
+  0/20          65217363                7                    0               23570516304      
+  0/21          65198655                19                   4               23570890318      
+  0/22          65217364                7                    0               23570516654      
+  0/23          65198652                19                   4               23570891440      
+  0/48          65198623                18                   4               23570880186      
+  0/49          65217329                6                    0               23570502622      
+  0/50             0                    0                    0                    0           
+  0/51             0                    0                    0                    0           
+  0/63            n/a                  n/a                  n/a                  n/a
+
+===== VLAN members (decoded from cpssDxChBrgVlanEntryRead; all untagged) =====
+vlan 1000: cpss [0, 48] -> ['Ethernet1', 'Ethernet25']
+vlan 101: cpss [1, 2] -> ['Ethernet2', 'Ethernet3']
+vlan 102: cpss [3, 4] -> ['Ethernet4', 'Ethernet5']
+vlan 103: cpss [5, 6] -> ['Ethernet6', 'Ethernet7']
+vlan 104: cpss [7, 8] -> ['Ethernet8', 'Ethernet9']
+vlan 105: cpss [9, 10] -> ['Ethernet10', 'Ethernet11']
+vlan 106: cpss [11, 12] -> ['Ethernet12', 'Ethernet13']
+vlan 107: cpss [13, 14] -> ['Ethernet14', 'Ethernet15']
+vlan 108: cpss [15, 16] -> ['Ethernet16', 'Ethernet17']
+vlan 109: cpss [17, 18] -> ['Ethernet18', 'Ethernet19']
+vlan 110: cpss [19, 20] -> ['Ethernet20', 'Ethernet21']
+vlan 111: cpss [21, 22] -> ['Ethernet22', 'Ethernet23']
+vlan 2000: cpss [23, 49] -> ['Ethernet24', 'Ethernet26']
