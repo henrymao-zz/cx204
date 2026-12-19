@@ -1,4 +1,4 @@
-# CX204Y on Ubuntu 26.04 — `platform-modules-asterfusion-ac5x` install and platform driver verification
+# CX204Y on Ubuntu 26.04 — `asterfusion-ac5x-modules-7.0.0-1002-sonic` install and platform driver verification
 
 Executed 2026-12-14 against the target switch `admin@172.17.1.122` and compared with the
 AsterNOS backup taken from the same unit on 2026-12-08 (serial `F03716BC349`; paths below
@@ -11,8 +11,8 @@ are relative to the backup root `backup/`).
 | Item | Value |
 |---|---|
 | Target | `ubuntu` (172.17.1.122), Ubuntu 26.04.1 LTS (resolute), kernel `7.0.0-1002-sonic` #2+cx204y1 (`7.0.0-1002.2+cx204y1`), aarch64 |
-| Package | `platform-modules-asterfusion-ac5x` **1.0.2** (local file `/tmp/opencode/cx204y-debs/…_1.0.2_arm64.deb`, md5 `3dcbcd9337e0baf59f35dacc824c916a` — identical to the PPA build in `ppa-arm64-Packages.gz`, `tor-networking-team/nos`) |
-| Install | `sudo apt-get install /tmp/platform-modules-asterfusion-ac5x_1.0.2_arm64.deb` → `Status: install ok installed`; dep ran in postinst |
+| Package | `asterfusion-ac5x-modules-7.0.0-1002-sonic` **1.0.2** (local file `/tmp/opencode/cx204y-debs/…_1.0.2_arm64.deb`, md5 `3dcbcd9337e0baf59f35dacc824c916a` — identical to the PPA build in `ppa-arm64-Packages.gz`, `tor-networking-team/nos`) |
+| Install | `sudo apt-get install /tmp/asterfusion-ac5x-modules-7.0.0-1002-sonic_1.0.2_arm64.deb` → `Status: install ok installed`; dep ran in postinst |
 | Files | `/usr/lib/modules/7.0.0-1002-sonic/extra/{mvcpss.ko,x204y-24gt.ko,x204y-48gt.ko}` (md5 verified against the deb); listed in `modules.dep`; `modprobe -n -v` resolves them |
 | Signing | `CONFIG_MODULE_SIG_FORCE` off → the unsigned modules load, kernel tainted `O` + `E` |
 

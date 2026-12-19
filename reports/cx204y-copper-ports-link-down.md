@@ -1,7 +1,7 @@
 # CX204Y-24GT-M-S on Ubuntu 26.04 — copper ports (Ethernet1/Ethernet2 loopback) never link
 
 Investigated 2026-12-15 on the testbed `admin@172.17.1.122` (Ubuntu 26.04.1,
-kernel `7.0.0-1002-sonic`, `platform-modules-asterfusion-ac5x` 1.0.2, `mrvllibsai`
+kernel `7.0.0-1002-sonic`, `asterfusion-ac5x-modules-7.0.0-1002-sonic` 1.0.2, `mrvllibsai`
 1.18.1-11 / CPSS 4.5.11 "P8.0.1", device data from
 `canonical/sonic-buildimage` branch `feat/resolute-cx204y`, switchdevd branch
 `mrvl/prototype`).
